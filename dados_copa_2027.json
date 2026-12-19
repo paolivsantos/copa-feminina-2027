@@ -11,29 +11,295 @@
     "origem_snapshot": "historico/teste_info_copa_v2_2.html"
   },
   "fifa_ranking": [
-    { "rank": 1, "team": "Espanha", "confed": "UEFA", "points": 2120.53, "diff": 0.0, "group": "Grupo C", "in2027": true },
-    { "rank": 2, "team": "Inglaterra", "confed": "UEFA", "points": 2029.92, "diff": 5.0, "group": "Grupo B", "in2027": true },
-    { "rank": 3, "team": "Alemanha", "confed": "UEFA", "points": 2025.08, "diff": -10.0, "group": "Grupo E", "in2027": true },
-    { "rank": 4, "team": "Estados Unidos", "confed": "CONCACAF", "points": 2005.84, "diff": -36.0, "group": "Grupo H", "in2027": true },
-    { "rank": 5, "team": "Japão", "confed": "AFC", "points": 1994.49, "diff": 0.0, "group": "Grupo G", "in2027": true },
-    { "rank": 6, "team": "França", "confed": "UEFA", "points": 1982.70, "diff": -1.0, "group": "Grupo F", "in2027": true },
-    { "rank": 7, "team": "Brasil", "confed": "CONMEBOL", "points": 1971.41, "diff": 0.0, "group": "Grupo A", "in2027": true }
+    {
+      "rank": 1,
+      "team": "Espanha",
+      "confed": "UEFA",
+      "points": 2120.53,
+      "diff": 0.0,
+      "group": "Grupo C",
+      "in2027": true
+    },
+    {
+      "rank": 2,
+      "team": "Inglaterra",
+      "confed": "UEFA",
+      "points": 2029.92,
+      "diff": 5.0,
+      "group": "Grupo B",
+      "in2027": true
+    },
+    {
+      "rank": 3,
+      "team": "Alemanha",
+      "confed": "UEFA",
+      "points": 2025.08,
+      "diff": -10.0,
+      "group": "Grupo E",
+      "in2027": true
+    },
+    {
+      "rank": 4,
+      "team": "Estados Unidos",
+      "confed": "CONCACAF",
+      "points": 2005.84,
+      "diff": -36.0,
+      "group": "Grupo H",
+      "in2027": true
+    },
+    {
+      "rank": 5,
+      "team": "Japão",
+      "confed": "AFC",
+      "points": 1994.49,
+      "diff": 0.0,
+      "group": "Grupo G",
+      "in2027": true
+    },
+    {
+      "rank": 6,
+      "team": "França",
+      "confed": "UEFA",
+      "points": 1982.7,
+      "diff": -1.0,
+      "group": "Grupo F",
+      "in2027": true
+    },
+    {
+      "rank": 7,
+      "team": "Brasil",
+      "confed": "CONMEBOL",
+      "points": 1971.41,
+      "diff": 0.0,
+      "group": "Grupo A",
+      "in2027": true
+    }
   ],
   "campeoes_historicos": [
-    { "country": "Estados Unidos", "titles": 4, "years": "1991, 1999, 2015, 2019" },
-    { "country": "Alemanha", "titles": 2, "years": "2003, 2007" },
-    { "country": "Noruega", "titles": 1, "years": "1995" },
-    { "country": "Japão", "titles": 1, "years": "2011" },
-    { "country": "Espanha", "titles": 1, "years": "2023" }
+    {
+      "country": "Estados Unidos",
+      "titles": 4,
+      "years": "1991, 1999, 2015, 2019"
+    },
+    {
+      "country": "Alemanha",
+      "titles": 2,
+      "years": "2003, 2007"
+    },
+    {
+      "country": "Noruega",
+      "titles": 1,
+      "years": "1995"
+    },
+    {
+      "country": "Japão",
+      "titles": 1,
+      "years": "2011"
+    },
+    {
+      "country": "Espanha",
+      "titles": 1,
+      "years": "2023"
+    }
   ],
   "sedes_resumo": [
-    { "id": "rio", "city": "Rio de Janeiro", "uf": "RJ", "stadium": "Estádio do Maracanã", "capacity": 73139, "matches": 8 },
-    { "id": "sp", "city": "São Paulo", "uf": "SP", "stadium": "Neo Química Arena", "capacity": 48905, "matches": 8 },
-    { "id": "bh", "city": "Belo Horizonte", "uf": "MG", "stadium": "Estádio Mineirão", "capacity": 61927, "matches": 8 },
-    { "id": "bsb", "city": "Brasília", "uf": "DF", "stadium": "Estádio Nacional Mané Garrincha", "capacity": 69910, "matches": 8 },
-    { "id": "for", "city": "Fortaleza", "uf": "CE", "stadium": "Arena Castelão", "capacity": 60342, "matches": 8 },
-    { "id": "poa", "city": "Porto Alegre", "uf": "RS", "stadium": "Estádio Beira-Rio", "capacity": 50848, "matches": 8 },
-    { "id": "rec", "city": "Recife", "uf": "PE", "stadium": "Arena de Pernambuco", "capacity": 45440, "matches": 8 },
-    { "id": "ssa", "city": "Salvador", "uf": "BA", "stadium": "Arena Fonte Nova", "capacity": 47915, "matches": 8 }
-  ]
+    {
+      "id": "rio",
+      "city": "Rio de Janeiro",
+      "uf": "RJ",
+      "stadium": "Estádio do Maracanã",
+      "capacity": 73139,
+      "matches": 8
+    },
+    {
+      "id": "sp",
+      "city": "São Paulo",
+      "uf": "SP",
+      "stadium": "Neo Química Arena",
+      "capacity": 48905,
+      "matches": 8
+    },
+    {
+      "id": "bh",
+      "city": "Belo Horizonte",
+      "uf": "MG",
+      "stadium": "Estádio Mineirão",
+      "capacity": 61927,
+      "matches": 8
+    },
+    {
+      "id": "bsb",
+      "city": "Brasília",
+      "uf": "DF",
+      "stadium": "Estádio Nacional Mané Garrincha",
+      "capacity": 69910,
+      "matches": 8
+    },
+    {
+      "id": "for",
+      "city": "Fortaleza",
+      "uf": "CE",
+      "stadium": "Arena Castelão",
+      "capacity": 60342,
+      "matches": 8
+    },
+    {
+      "id": "poa",
+      "city": "Porto Alegre",
+      "uf": "RS",
+      "stadium": "Estádio Beira-Rio",
+      "capacity": 50848,
+      "matches": 8
+    },
+    {
+      "id": "rec",
+      "city": "Recife",
+      "uf": "PE",
+      "stadium": "Arena de Pernambuco",
+      "capacity": 45440,
+      "matches": 8
+    },
+    {
+      "id": "ssa",
+      "city": "Salvador",
+      "uf": "BA",
+      "stadium": "Arena Fonte Nova",
+      "capacity": 47915,
+      "matches": 8
+    }
+  ],
+  "regras": {
+    "grupos_texto": "8 grupos de 4 seleções (3 jogos por seleção; 2 melhores avançam).",
+    "mata_mata_texto": "16 classificadas em jogo único; prorrogação (2x15 min) e pênaltis em caso de empate.",
+    "elenco_texto": "23 jogadoras por seleção (3 goleiras); até 5 substituições em 3 paradas (+1 na prorrogação).",
+    "desempate": [
+      "Maior número de pontos",
+      "Melhor saldo de gols",
+      "Maior número de gols marcados",
+      "Confronto direto",
+      "Fair Play",
+      "Sorteio da FIFA"
+    ],
+    "arbitragem": [
+      "VAR e impedimento semiautomático com anúncio no estádio",
+      "Substituição por concussão (1 troca adicional)",
+      "Acréscimos rigorosos"
+    ]
+  },
+  "campeoes": [
+    {
+      "country": "Estados Unidos",
+      "titles": 4,
+      "years": "1991, 1999, 2015, 2019",
+      "runnersUp": 1,
+      "third": 3,
+      "appearances": 9
+    },
+    {
+      "country": "Alemanha",
+      "titles": 2,
+      "years": "2003, 2007",
+      "runnersUp": 1,
+      "third": 0,
+      "appearances": 9
+    },
+    {
+      "country": "Noruega",
+      "titles": 1,
+      "years": "1995",
+      "runnersUp": 1,
+      "third": 0,
+      "appearances": 9
+    },
+    {
+      "country": "Japão",
+      "titles": 1,
+      "years": "2011",
+      "runnersUp": 1,
+      "third": 0,
+      "appearances": 9
+    },
+    {
+      "country": "Espanha",
+      "titles": 1,
+      "years": "2023",
+      "runnersUp": 0,
+      "third": 0,
+      "appearances": 3
+    }
+  ],
+  "edicoes": [
+    {
+      "year": "1991",
+      "host": "China",
+      "champion": "Estados Unidos",
+      "score": "2–1",
+      "runnerUp": "Noruega"
+    },
+    {
+      "year": "1995",
+      "host": "Suécia",
+      "champion": "Noruega",
+      "score": "2–0",
+      "runnerUp": "Alemanha"
+    },
+    {
+      "year": "1999",
+      "host": "EUA",
+      "champion": "Estados Unidos",
+      "score": "0–0 (5–4 pên.)",
+      "runnerUp": "China"
+    },
+    {
+      "year": "2003",
+      "host": "EUA",
+      "champion": "Alemanha",
+      "score": "2–1 (g.o.)",
+      "runnerUp": "Suécia"
+    },
+    {
+      "year": "2007",
+      "host": "China",
+      "champion": "Alemanha",
+      "score": "2–0",
+      "runnerUp": "Brasil"
+    },
+    {
+      "year": "2011",
+      "host": "Alemanha",
+      "champion": "Japão",
+      "score": "2–2 (3–1 pên.)",
+      "runnerUp": "Estados Unidos"
+    },
+    {
+      "year": "2015",
+      "host": "Canadá",
+      "champion": "Estados Unidos",
+      "score": "5–2",
+      "runnerUp": "Japão"
+    },
+    {
+      "year": "2019",
+      "host": "França",
+      "champion": "Estados Unidos",
+      "score": "2–0",
+      "runnerUp": "Holanda"
+    },
+    {
+      "year": "2023",
+      "host": "Austrália / N. Zelândia",
+      "champion": "Espanha",
+      "score": "1–0",
+      "runnerUp": "Inglaterra"
+    },
+    {
+      "year": "2027",
+      "host": "Brasil",
+      "champion": "Em disputa",
+      "score": "24/06 – 25/07",
+      "runnerUp": "10ª edição"
+    }
+  ],
+  "grupos": [],
+  "sedes": []
 }
