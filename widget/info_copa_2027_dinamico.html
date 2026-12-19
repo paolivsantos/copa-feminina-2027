@@ -42,6 +42,13 @@
       padding: 16px;
     }
 
+    .topbar-stripe {
+      height: 4px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #0ea66b 0% 34%, #f5b727 34% 68%, #2563eb 68% 100%);
+    }
+
     .topbar {
       background: linear-gradient(180deg, #0f1726 0%, #0a101b 100%);
       border: 1px solid var(--border);
@@ -505,6 +512,7 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="topbar-stripe" aria-hidden="true"></div>
     <header class="topbar">
       <div class="brand-block">
         <div class="trophy-box" aria-hidden="true">
@@ -576,8 +584,8 @@
         ranking: "#7 FIFA",
         participacoes: "10ª (100%)",
         melhor_marca: "Vice (2007)",
-        primeiro_lugar: "Enfrenta o 2º do Grupo B em 11/07/2027 (17:00), no Maracanã.",
-        segundo_lugar: "Enfrenta o 1º do Grupo B em 11/07/2027 (21:00), na Arena Castelão."
+        primeiro_lugar: "Enfrenta o 2º colocado do Grupo B em 11/07/2027 (17:00), no Estádio do Maracanã (Rio de Janeiro).",
+        segundo_lugar: "Enfrenta o 1º colocado do Grupo B em 11/07/2027 (21:00), na Arena Castelão (Fortaleza)."
       },
       regras: {
         grupos_texto: "8 grupos de 4 seleções (3 jogos por seleção; 2 melhores avançam).",
@@ -612,6 +620,17 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function flagFor(name) {
+      const map = {
+        "brasil": "🇧🇷",
+        "nova zelândia": "🇳🇿",
+        "nova zelandia": "🇳🇿",
+        "coreia do norte": "🇰🇵",
+        "aut/slv": "🏳️"
+      };
+      return map[String(name || "").trim().toLowerCase()] || "🏳️";
     }
 
     function mergeData(base, remote) {
@@ -678,19 +697,27 @@
         });
       });
 
+      jogos.sort((a, b) => {
+        const parse = (d) => String(d || "").split("/").reverse().join("-");
+        return parse(a.date).localeCompare(parse(b.date)) || String(a.time).localeCompare(String(b.time));
+      });
+
       const abertura = jogos[0] || {
         date: "24/06/2027",
         time: "17:00",
         sides: ["Brasil", "Nova Zelândia"],
-        venue: "Rio de Janeiro (RJ) — Estádio do Maracanã"
+        venue: "Rio de Janeiro (RJ) • Estádio do Maracanã"
       };
+
+      const homeSide = abertura.sides[0] || "Brasil";
+      const awaySide = abertura.sides[1] || "A definir";
 
       el.innerHTML = `
         <div class="card brasil-hero">
           <div class="brasil-top">
             <div>
               <div class="brasil-title-row">
-                <div class="flag-badge">🇧🇷</div>
+                <div class="flag-badge" aria-hidden="true">🇧🇷</div>
                 <h2>Brasil na Copa 2027</h2>
                 <span class="tag-host">${esc(info.grupo || "Grupo A • País-sede")}</span>
               </div>
@@ -714,9 +741,9 @@
               <span style="font-size:0.84rem;color:var(--muted)">${esc(abertura.date)} • ${esc(abertura.time)} (BRT)</span>
             </div>
             <div class="opening-match">
-              <span>${esc(abertura.sides[0] || "Brasil")}</span>
+              <span>${flagFor(homeSide)} ${esc(homeSide)}</span>
               <span class="vs">x</span>
-              <span>${esc(abertura.sides[1] || "A definir")}</span>
+              <span>${flagFor(awaySide)} ${esc(awaySide)}</span>
             </div>
             <div class="opening-venue">${esc(abertura.venue)}</div>
           </div>
@@ -736,10 +763,12 @@
               <tbody>
                 ${jogos.map((j) => {
                   const ok = String(j.status).toLowerCase().includes("confirm");
+                  const t1 = j.sides[0] || "";
+                  const t2 = j.sides[1] || "";
                   return `
                     <tr>
                       <td><strong>${esc(j.date)}</strong> <span style="color:var(--muted)">• ${esc(j.time)}</span></td>
-                      <td><strong>${esc(j.sides[0] || "")}</strong> <span style="color:var(--muted)">x</span> <strong>${esc(j.sides[1] || "")}</strong></td>
+                      <td>${flagFor(t1)} <strong>${esc(t1)}</strong> <span style="color:var(--muted)">x</span> ${flagFor(t2)} <strong>${esc(t2)}</strong></td>
                       <td style="color:var(--muted)">${esc(j.venue)}</td>
                       <td><span class="pill ${ok ? "ok" : "pending"}">${esc(j.status)}</span></td>
                     </tr>`;
@@ -749,14 +778,19 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <h4 style="color:var(--amber);margin-bottom:6px;">Se avançar em 1º do Grupo A</h4>
-            <p style="font-size:0.88rem;color:var(--muted)">${esc(info.primeiro_lugar || "")}</p>
+        <div class="card">
+          <div class="section-head">
+            <h3><span style="color:#60a5fa;margin-right:6px;">●</span>Cenário de classificação nas oitavas</h3>
           </div>
-          <div class="card">
-            <h4 style="color:#34d399;margin-bottom:6px;">Se avançar em 2º do Grupo A</h4>
-            <p style="font-size:0.88rem;color:var(--muted)">${esc(info.segundo_lugar || "")}</p>
+          <div class="grid-2">
+            <div class="subcard" style="border-left: 3px solid var(--brand);">
+              <h4 style="color:#34d399;text-transform:uppercase;font-size:0.76rem;">Se passar em 1º do Grupo A</h4>
+              <p style="font-size:0.86rem;color:var(--muted)">${esc(info.primeiro_lugar || "")}</p>
+            </div>
+            <div class="subcard" style="border-left: 3px solid var(--amber);">
+              <h4 style="color:var(--amber);text-transform:uppercase;font-size:0.76rem;">Se passar em 2º do Grupo A</h4>
+              <p style="font-size:0.86rem;color:var(--muted)">${esc(info.segundo_lugar || "")}</p>
+            </div>
           </div>
         </div>
       `;
