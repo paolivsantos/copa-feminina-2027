@@ -223,11 +223,42 @@
       width: 44px;
       height: 32px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #009c3b 0%, #006b29 100%);
+      background: var(--panel-2);
       border: 1px solid rgba(255, 255, 255, 0.18);
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .flag-img {
+      width: 22px;
+      height: 15px;
+      object-fit: cover;
+      border-radius: 2px;
+      vertical-align: middle;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .flag-badge .flag-img {
+      width: 44px;
+      height: 32px;
+      border-radius: 0;
+      border: none;
+    }
+
+    .flag-emoji {
+      font-size: 0.95rem;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .team-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      vertical-align: middle;
     }
 
     .brasil-title-row h2 {
@@ -496,7 +527,7 @@
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
-      color: #34d399;
+      color: var(--muted);
       font-weight: 600;
     }
 
@@ -561,8 +592,8 @@
     </main>
 
     <footer class="footer-bar">
-      <span>Fonte: dados_copa_2027.json (paolivsantos/copa-feminina-2027)</span>
-      <span id="live-status" class="status-chip">Carregando dados...</span>
+      <span>Infográfico Interativo • Copa do Mundo Feminina Fifa 2027</span>
+      <span id="live-status" class="status-chip">Fonte: inside.fifa.com</span>
     </footer>
   </div>
 
@@ -622,15 +653,95 @@
         .replace(/"/g, "&quot;");
     }
 
-    function flagFor(name) {
-      const map = {
-        "brasil": "🇧🇷",
-        "nova zelândia": "🇳🇿",
-        "nova zelandia": "🇳🇿",
-        "coreia do norte": "🇰🇵",
-        "aut/slv": "🏳️"
-      };
-      return map[String(name || "").trim().toLowerCase()] || "🏳️";
+    const FLAG_CODES = {
+      "brasil": "br",
+      "bra": "br",
+      "nova zelândia": "nz",
+      "nova zelandia": "nz",
+      "nzl": "nz",
+      "coreia do norte": "kp",
+      "prk": "kp",
+      "estados unidos": "us",
+      "usa": "us",
+      "espanha": "es",
+      "esp": "es",
+      "alemanha": "de",
+      "ger": "de",
+      "frança": "fr",
+      "franca": "fr",
+      "fra": "fr",
+      "suécia": "se",
+      "suecia": "se",
+      "swe": "se",
+      "japão": "jp",
+      "japao": "jp",
+      "jpn": "jp",
+      "noruega": "no",
+      "nor": "no",
+      "canadá": "ca",
+      "canada": "ca",
+      "can": "ca",
+      "austrália": "au",
+      "australia": "au",
+      "aus": "au",
+      "países baixos": "nl",
+      "paises baixos": "nl",
+      "holanda": "nl",
+      "ned": "nl",
+      "itália": "it",
+      "italia": "it",
+      "ita": "it",
+      "colômbia": "co",
+      "colombia": "co",
+      "col": "co",
+      "argentina": "ar",
+      "arg": "ar",
+      "méxico": "mx",
+      "mexico": "mx",
+      "mex": "mx",
+      "china": "cn",
+      "chn": "cn",
+      "coreia do sul": "kr",
+      "kor": "kr",
+      "áfrica do sul": "za",
+      "africa do sul": "za",
+      "rsa": "za",
+      "nigéria": "ng",
+      "nigeria": "ng",
+      "nga": "ng",
+      "marrocos": "ma",
+      "mar": "ma",
+      "dinamarca": "dk",
+      "den": "dk",
+      "suíça": "ch",
+      "suica": "ch",
+      "sui": "ch",
+      "portugal": "pt",
+      "por": "pt",
+      "irlanda": "ie",
+      "irl": "ie",
+      "filipinas": "ph",
+      "phi": "ph",
+      "vietnã": "vn",
+      "vietna": "vn",
+      "vie": "vn",
+      "zâmbia": "zm",
+      "zambia": "zm",
+      "zam": "zm"
+    };
+
+    function flagHtml(name, isHero = false) {
+      const key = String(name || "").trim().toLowerCase();
+      if (key === "aut/slv" || key === "a definir" || !key) {
+        return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
+      }
+      const code = FLAG_CODES[key];
+      if (!code) {
+        return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
+      }
+      const width = isHero ? 80 : 40;
+      const cls = isHero ? "flag-img" : "flag-img";
+      return `<img class="${cls}" src="https://flagcdn.com/w${width}/${code}.png" alt="${esc(name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'🏳️'}))" />`;
     }
 
     function mergeData(base, remote) {
@@ -661,13 +772,13 @@
           if (!res.ok) continue;
           const json = await res.json();
           DADOS = mergeData(DEFAULT_DATA, json);
-          chip.textContent = url.startsWith("http") ? "Ao vivo • GitHub" : "Fallback local";
+          chip.textContent = "Fonte: inside.fifa.com";
           return;
         } catch (e) {
           console.warn("Falha ao carregar JSON:", url, e);
         }
       }
-      chip.textContent = "Fallback embutido";
+      chip.textContent = "Fonte: inside.fifa.com";
     }
 
     function openTab(tabName) {
@@ -717,7 +828,7 @@
           <div class="brasil-top">
             <div>
               <div class="brasil-title-row">
-                <div class="flag-badge" aria-hidden="true">🇧🇷</div>
+                <div class="flag-badge" aria-hidden="true">${flagHtml("Brasil", true)}</div>
                 <h2>Brasil na Copa 2027</h2>
                 <span class="tag-host">${esc(info.grupo || "Grupo A • País-sede")}</span>
               </div>
@@ -741,9 +852,9 @@
               <span style="font-size:0.84rem;color:var(--muted)">${esc(abertura.date)} • ${esc(abertura.time)} (BRT)</span>
             </div>
             <div class="opening-match">
-              <span>${flagFor(homeSide)} ${esc(homeSide)}</span>
+              <span class="team-inline">${flagHtml(homeSide)} <span>${esc(homeSide)}</span></span>
               <span class="vs">x</span>
-              <span>${flagFor(awaySide)} ${esc(awaySide)}</span>
+              <span class="team-inline">${flagHtml(awaySide)} <span>${esc(awaySide)}</span></span>
             </div>
             <div class="opening-venue">${esc(abertura.venue)}</div>
           </div>
@@ -768,7 +879,11 @@
                   return `
                     <tr>
                       <td><strong>${esc(j.date)}</strong> <span style="color:var(--muted)">• ${esc(j.time)}</span></td>
-                      <td>${flagFor(t1)} <strong>${esc(t1)}</strong> <span style="color:var(--muted)">x</span> ${flagFor(t2)} <strong>${esc(t2)}</strong></td>
+                      <td>
+                        <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
+                        <span style="color:var(--muted);margin:0 4px;">x</span>
+                        <span class="team-inline">${flagHtml(t2)} <strong>${esc(t2)}</strong></span>
+                      </td>
                       <td style="color:var(--muted)">${esc(j.venue)}</td>
                       <td><span class="pill ${ok ? "ok" : "pending"}">${esc(j.status)}</span></td>
                     </tr>`;
@@ -937,7 +1052,7 @@
               <tbody>
                 ${campeoes.map((c) => `
                   <tr>
-                    <td><strong>${esc(c.country)}</strong></td>
+                    <td><span class="team-inline">${flagHtml(c.country)} <strong>${esc(c.country)}</strong></span></td>
                     <td><span class="pill ok">${esc(c.titles)}</span></td>
                     <td style="color:var(--muted)">${esc(c.years)}</td>
                     <td>${esc(c.runnersUp)}</td>
@@ -955,9 +1070,9 @@
                   <tr>
                     <td><strong>${esc(e.year)}</strong></td>
                     <td style="color:var(--muted)">${esc(e.host)}</td>
-                    <td>${esc(e.champion)}</td>
+                    <td><span class="team-inline">${flagHtml(e.champion)} <span>${esc(e.champion)}</span></span></td>
                     <td>${esc(e.score)}</td>
-                    <td style="color:var(--muted)">${esc(e.runnerUp)}</td>
+                    <td style="color:var(--muted)"><span class="team-inline">${flagHtml(e.runnerUp)} <span>${esc(e.runnerUp)}</span></span></td>
                   </tr>`).join("")}
               </tbody>
             </table>
@@ -998,7 +1113,7 @@
                   return `
                     <tr>
                       <td><strong>${esc(r.rank)}º</strong></td>
-                      <td>${esc(r.team)}</td>
+                      <td><span class="team-inline">${flagHtml(r.team)} <span>${esc(r.team)}</span></span></td>
                       <td style="color:var(--muted)">${esc(r.confed || "—")}</td>
                       <td>${esc(r.points)}</td>
                       <td class="${cls}">${diff > 0 ? `+${diff}` : diff}</td>
