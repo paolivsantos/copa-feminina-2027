@@ -3205,5 +3205,9 @@
         }
       ]
     }
-  ]
+  ],
+  "brasil_cenario": {
+    "primeiro_lugar": "Enfrenta o 2º do Grupo B em 11/07/2027 (17:00)",
+    "segundo_lugar": "Enfrenta o 1º do Grupo B em 11/07/2027 (21:00), na Arena Castelão."
+  }
 }
