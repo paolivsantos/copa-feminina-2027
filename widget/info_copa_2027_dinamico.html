@@ -1,1 +1,24 @@
+<script>
+const JSON_URL = "https://raw.githubusercontent.com/paolivsantos/copa-feminina-2027/main/dados_copa_2027.json";
+const FALLBACK_URL = "../dados_copa_2027.json";
 
+async function carregarDadosCopa(fallbackData) {
+  const urls = [
+    `${JSON_URL}?t=${Date.now()}`,
+    FALLBACK_URL,
+  ];
+
+  for (const url of urls) {
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) continue;
+      const remoto = await resp.json();
+      return mesclarDadosCopa(fallbackData, remoto);
+    } catch (err) {
+      console.warn("Falha ao buscar JSON em", url, err);
+    }
+  }
+
+  return fallbackData;
+}
+</script>
