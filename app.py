@@ -7,8 +7,8 @@ st.set_page_config(page_title="Copa Feminina 2027 — Histórico", layout="wide"
 
 BASE_DIR = Path(__file__).resolve().parent
 HTML_CANDIDATES = [
-    BASE_DIR / "historico" / "teste_info_copa_v2_2.html",
-    BASE_DIR / "teste_info_copa_v2_2.html",
+    BASE_DIR / "historico" / "base_info_copa_feminina",
+    BASE_DIR / "base_info_copa_feminina",
 ]
 JSON_PATH = BASE_DIR / "dados_copa_2027.json"
 
