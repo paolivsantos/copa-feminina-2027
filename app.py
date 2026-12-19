@@ -1,6 +1,5 @@
 import base64
 import json
-import re
 from pathlib import Path
 import pandas as pd
 import requests
@@ -45,37 +44,6 @@ DEFAULT_REGRAS = {
     ],
 }
 
-DEFAULT_CAMPEOES = [
-    {"country": "Estados Unidos", "titles": 4, "years": "1991, 1999, 2015, 2019", "runnersUp": 1, "third": 3, "appearances": 9},
-    {"country": "Alemanha", "titles": 2, "years": "2003, 2007", "runnersUp": 1, "third": 0, "appearances": 9},
-    {"country": "Noruega", "titles": 1, "years": "1995", "runnersUp": 1, "third": 0, "appearances": 9},
-    {"country": "Japão", "titles": 1, "years": "2011", "runnersUp": 1, "third": 0, "appearances": 9},
-    {"country": "Espanha", "titles": 1, "years": "2023", "runnersUp": 0, "third": 0, "appearances": 3},
-]
-
-DEFAULT_EDICOES = [
-    {"year": "1991", "host": "China", "champion": "Estados Unidos", "score": "2–1", "runnerUp": "Noruega"},
-    {"year": "1995", "host": "Suécia", "champion": "Noruega", "score": "2–0", "runnerUp": "Alemanha"},
-    {"year": "1999", "host": "EUA", "champion": "Estados Unidos", "score": "0–0 (5–4 pên.)", "runnerUp": "China"},
-    {"year": "2003", "host": "EUA", "champion": "Alemanha", "score": "2–1 (g.o.)", "runnerUp": "Suécia"},
-    {"year": "2007", "host": "China", "champion": "Alemanha", "score": "2–0", "runnerUp": "Brasil"},
-    {"year": "2011", "host": "Alemanha", "champion": "Japão", "score": "2–2 (3–1 pên.)", "runnerUp": "Estados Unidos"},
-    {"year": "2015", "host": "Canadá", "champion": "Estados Unidos", "score": "5–2", "runnerUp": "Japão"},
-    {"year": "2019", "host": "França", "champion": "Estados Unidos", "score": "2–0", "runnerUp": "Holanda"},
-    {"year": "2023", "host": "Austrália / N. Zelândia", "champion": "Espanha", "score": "1–0", "runnerUp": "Inglaterra"},
-    {"year": "2027", "host": "Brasil", "champion": "Em disputa", "score": "24/06 – 25/07", "runnerUp": "10ª edição"},
-]
-
-DEFAULT_RANKING = [
-    {"rank": 1, "team": "Espanha", "confed": "UEFA", "points": 2120.53, "diff": 0.0, "group": "Grupo C", "in2027": True},
-    {"rank": 2, "team": "Inglaterra", "confed": "UEFA", "points": 2029.92, "diff": 5.0, "group": "Grupo B", "in2027": True},
-    {"rank": 3, "team": "Alemanha", "confed": "UEFA", "points": 2025.08, "diff": -10.0, "group": "Grupo E", "in2027": True},
-    {"rank": 4, "team": "Estados Unidos", "confed": "CONCACAF", "points": 2005.84, "diff": -36.0, "group": "Grupo H", "in2027": True},
-    {"rank": 5, "team": "Japão", "confed": "AFC", "points": 1994.49, "diff": 0.0, "group": "Grupo G", "in2027": True},
-    {"rank": 6, "team": "França", "confed": "UEFA", "points": 1982.70, "diff": -1.0, "group": "Grupo F", "in2027": True},
-    {"rank": 7, "team": "Brasil", "confed": "CONMEBOL", "points": 1971.41, "diff": 0.0, "group": "Grupo A", "in2027": True},
-]
-
 PLAYER_COLS = ["num", "name", "pos", "club", "cups", "tone"]
 CAMP_COLS = ["country", "titles", "years", "runnersUp", "third", "appearances"]
 ED_COLS = ["year", "host", "champion", "score", "runnerUp"]
@@ -84,6 +52,139 @@ RANK_COLS = ["rank", "team", "confed", "points", "diff", "group", "in2027"]
 
 def find_html() -> Path | None:
     return next((p for p in HTML_CANDIDATES if p.exists()), None)
+
+
+def js_array_to_python(html_text: str, var_name: str) -> list:
+    """Extrai `const VAR = [...];` do HTML respeitando strings com aspas/apóstrofos."""
+    marker = f"const {var_name} ="
+    start = html_text.find(marker)
+    if start == -1:
+        return []
+    bracket_start = html_text.find("[", start)
+    if bracket_start == -1:
+        return []
+
+    depth = 0
+    in_quote = None
+    escaped = False
+    end = None
+
+    for i in range(bracket_start, len(html_text)):
+        ch = html_text[i]
+        if in_quote:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == in_quote:
+                in_quote = None
+        else:
+            if ch in ("'", '"'):
+                in_quote = ch
+            elif ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+
+    if end is None:
+        return []
+
+    snippet = html_text[bracket_start:end]
+
+    # Converte literais JS simples para JSON válido sem quebrar apóstrofos internos
+    out = []
+    i = 0
+    n = len(snippet)
+    in_quote = None
+    escaped = False
+
+    while i < n:
+        ch = snippet[i]
+        if in_quote:
+            if escaped:
+                out.append(ch)
+                escaped = False
+            elif ch == "\\":
+                out.append(ch)
+                escaped = True
+            elif ch == in_quote:
+                out.append('"')
+                in_quote = None
+            else:
+                if ch == '"':
+                    out.append('\\"')
+                else:
+                    out.append(ch)
+            i += 1
+        else:
+            if ch in ("'", '"'):
+                in_quote = ch
+                out.append('"')
+                i += 1
+            elif ch.isalpha() or ch == "_":
+                j = i
+                while j < n and (snippet[j].isalnum() or snippet[j] == "_"):
+                    j += 1
+                token = snippet[i:j]
+                k = j
+                while k < n and snippet[k].isspace():
+                    k += 1
+                if k < n and snippet[k] == ":":
+                    out.append(f'"{token}"')
+                elif token in ("true", "false", "null"):
+                    out.append(token)
+                else:
+                    out.append(f'"{token}"')
+                i = j
+            else:
+                out.append(ch)
+                i += 1
+
+    json_candidate = "".join(out)
+    # Remove vírgulas sobrando antes de ] ou }
+    cleaned = []
+    in_str = False
+    esc = False
+    for idx, ch in enumerate(json_candidate):
+        if in_str:
+            cleaned.append(ch)
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+                cleaned.append(ch)
+            elif ch == ",":
+                rest = json_candidate[idx + 1 :].lstrip()
+                if rest.startswith(("]", "}")):
+                    continue
+                cleaned.append(ch)
+            else:
+                cleaned.append(ch)
+
+    try:
+        return json.loads("".join(cleaned))
+    except json.JSONDecodeError:
+        return []
+
+
+def extract_seed_from_html(html_text: str) -> dict:
+    if not html_text:
+        return {}
+    return {
+        "grupos": js_array_to_python(html_text, "GROUPS"),
+        "sedes": js_array_to_python(html_text, "VENUES"),
+        "fifa_ranking": js_array_to_python(html_text, "FIFA_RANKING"),
+        "campeoes": js_array_to_python(html_text, "CHAMPIONS"),
+        "edicoes": js_array_to_python(html_text, "EDITIONS"),
+    }
 
 
 def load_json_from_github_if_present() -> dict:
@@ -157,23 +258,40 @@ def to_df(rows: list | None, cols: list[str]) -> pd.DataFrame:
     return df[cols]
 
 
+html_path = find_html()
+html_text = html_path.read_text(encoding="utf-8") if html_path else ""
+seed = extract_seed_from_html(html_text)
+
 if "dados_copa" not in st.session_state:
     loaded = load_json_from_github_if_present()
     loaded.setdefault("meta", dict(DEFAULT_META))
     loaded.setdefault("regras", dict(DEFAULT_REGRAS))
-    loaded.setdefault("campeoes", list(DEFAULT_CAMPEOES))
-    loaded.setdefault("edicoes", list(DEFAULT_EDICOES))
-    loaded.setdefault("fifa_ranking", list(DEFAULT_RANKING))
-    loaded.setdefault("grupos", [])
-    loaded.setdefault("sedes", [])
+
+    if not loaded.get("grupos") and seed.get("grupos"):
+        loaded["grupos"] = seed["grupos"]
+    if not loaded.get("sedes") and seed.get("sedes"):
+        loaded["sedes"] = seed["sedes"]
+    if len(loaded.get("fifa_ranking") or []) < 10 and seed.get("fifa_ranking"):
+        loaded["fifa_ranking"] = seed["fifa_ranking"]
+    if not loaded.get("campeoes") and seed.get("campeoes"):
+        loaded["campeoes"] = seed["campeoes"]
+    if not loaded.get("edicoes") and seed.get("edicoes"):
+        loaded["edicoes"] = seed["edicoes"]
+
     st.session_state["dados_copa"] = loaded
 
 dados = st.session_state["dados_copa"]
-html_path = find_html()
-html_text = html_path.read_text(encoding="utf-8") if html_path else ""
 
 st.title("Copa do Mundo Feminina 2027 — Painel Editorial")
 st.caption("Edição persistida em dados_copa_2027.json via GitHub API • Snapshot original preservado.")
+
+if seed and (not dados.get("grupos") or len(dados.get("fifa_ranking") or []) < 10):
+    if st.button("Importar grupos, sedes e ranking completos do HTML e salvar no GitHub", key="btn_seed_html"):
+        for k in ("grupos", "sedes", "fifa_ranking", "campeoes", "edicoes"):
+            if seed.get(k):
+                dados[k] = seed[k]
+        persist_data(dados, "Importa dados completos do HTML histórico para dados_copa_2027.json")
+        st.rerun()
 
 (
     tab_brasil,
@@ -193,7 +311,6 @@ st.caption("Edição persistida em dados_copa_2027.json via GitHub API • Snaps
     "Preview & JSON",
 ])
 
-# 1. BRASIL NA COPA
 with tab_brasil:
     st.subheader("Brasil na Copa")
     cenario = dados.get("brasil_cenario", {
@@ -207,21 +324,11 @@ with tab_brasil:
         dados["brasil_cenario"] = {"primeiro_lugar": p1, "segundo_lugar": p2}
         persist_data(dados, "Atualiza cenário do Brasil")
 
-# 2. SEDES & JOGOS
 with tab_sedes:
     st.subheader("Sedes & Jogos")
     sedes = dados.get("sedes", [])
     if not sedes:
-        st.info("Nenhuma sede carregada em `sedes` no JSON. Você pode adicionar abaixo ou importar o JSON completo.")
-        sedes_df = st.data_editor(
-            pd.DataFrame(columns=["id", "city", "uf", "stadium", "capacity", "totalMatches"]),
-            num_rows="dynamic",
-            width="stretch",
-            key="editor_sedes_vazio",
-        )
-        if st.button("Salvar sedes no GitHub", type="primary", key="btn_sedes_vazio"):
-            dados["sedes"] = sedes_df.to_dict(orient="records")
-            persist_data(dados, "Inicializa sedes da Copa 2027")
+        st.info("Nenhuma sede carregada.")
     else:
         idx_sede = st.selectbox(
             "Cidade-sede",
@@ -230,7 +337,6 @@ with tab_sedes:
             key="sel_sede",
         )
         sede = sedes[idx_sede]
-        jogos = sede.get("matches", [])
         rows = [
             {
                 "date": m.get("date", ""),
@@ -239,7 +345,7 @@ with tab_sedes:
                 "sides_str": " | ".join(m.get("sides", [])) if isinstance(m.get("sides"), list) else str(m.get("sides", "")),
                 "status": m.get("status", "A definir"),
             }
-            for m in jogos
+            for m in sede.get("matches", [])
         ]
         m_df = to_df(rows, ["date", "time", "stage", "sides_str", "status"])
         edited_m = st.data_editor(m_df, num_rows="dynamic", width="stretch", key=f"ed_sede_{idx_sede}")
@@ -257,15 +363,11 @@ with tab_sedes:
             dados["sedes"][idx_sede]["matches"] = novos
             persist_data(dados, f"Atualiza jogos: {sede.get('city', '')}")
 
-# 3. SELEÇÕES & ELENCOS
 with tab_selecoes:
     st.subheader("Seleções & Elencos")
     grupos = dados.get("grupos", [])
     if not grupos:
-        st.warning("O array `grupos` ainda não está presente no `dados_copa_2027.json`.")
-        if st.button("Criar estrutura inicial de grupos (A–H)", key="btn_init_grupos"):
-            dados["grupos"] = [{"id": ch, "label": f"Grupo {ch}", "teams": []} for ch in "ABCDEFGH"]
-            persist_data(dados, "Cria estrutura inicial dos grupos A-H")
+        st.warning("Sem grupos carregados.")
     else:
         col_g, col_t = st.columns(2)
         g_idx = col_g.selectbox("Grupo", range(len(grupos)), format_func=lambda i: grupos[i]["label"], key="sel_grp")
@@ -302,23 +404,14 @@ with tab_selecoes:
                 dados["grupos"][g_idx]["teams"][t_idx] = team
                 persist_data(dados, f"Atualiza seleção: {team.get('name', '')}")
 
-# 4. REGRAS & FORMATO
 with tab_regras:
     st.subheader("Regras & Formato")
     regras = dados.get("regras", dict(DEFAULT_REGRAS))
     g_txt = st.text_area("Fase 1 • Grupos", value=regras.get("grupos_texto", ""), key="rg_grp")
     m_txt = st.text_area("Fase 2 • Mata-Mata", value=regras.get("mata_mata_texto", ""), key="rg_mat")
     e_txt = st.text_area("Elencos & Substituições", value=regras.get("elenco_texto", ""), key="rg_el")
-    desempate_txt = st.text_area(
-        "Critérios de desempate (1 por linha)",
-        value="\n".join(regras.get("desempate", [])),
-        key="rg_des",
-    )
-    arb_txt = st.text_area(
-        "Tecnologia & Arbitragem (1 por linha)",
-        value="\n".join(regras.get("arbitragem", [])),
-        key="rg_arb",
-    )
+    desempate_txt = st.text_area("Critérios de desempate (1 por linha)", value="\n".join(regras.get("desempate", [])), key="rg_des")
+    arb_txt = st.text_area("Tecnologia & Arbitragem (1 por linha)", value="\n".join(regras.get("arbitragem", [])), key="rg_arb")
     if st.button("Salvar regras no GitHub", type="primary", key="btn_regras"):
         dados["regras"] = {
             "grupos_texto": g_txt,
@@ -329,39 +422,32 @@ with tab_regras:
         }
         persist_data(dados, "Atualiza regras e formato")
 
-# 5. QUADRO DE CAMPEÃS
 with tab_campeas:
     st.subheader("Quadro de Campeãs")
     camp_df = to_df(dados.get("campeoes"), CAMP_COLS)
     edited_camp = st.data_editor(camp_df, num_rows="dynamic", width="stretch", key="ed_campeoes")
-
     st.markdown("#### Finais / Edições")
     ed_df = to_df(dados.get("edicoes"), ED_COLS)
     edited_ed = st.data_editor(ed_df, num_rows="dynamic", width="stretch", key="ed_edicoes")
-
     if st.button("Salvar quadro de campeãs", type="primary", key="btn_campeas"):
         dados["campeoes"] = edited_camp.dropna(how="all").to_dict(orient="records")
         dados["edicoes"] = edited_ed.dropna(how="all").to_dict(orient="records")
         persist_data(dados, "Atualiza quadro de campeãs e edições")
 
-# 6. RANKING FIFA
 with tab_ranking:
     st.subheader("Ranking FIFA")
     meta = dados.get("meta", dict(DEFAULT_META))
     c1, c2 = st.columns(2)
     ref_date = c1.text_input("Data de referência", value=meta.get("ranking_ref", "07/12/2026"), key="rk_ref")
     next_date = c2.text_input("Próxima atualização", value=meta.get("ranking_proxima", "08/03/2027"), key="rk_next")
-
     rank_df = to_df(dados.get("fifa_ranking"), RANK_COLS)
     edited_rank = st.data_editor(rank_df, num_rows="dynamic", width="stretch", key="ed_ranking")
-
     if st.button("Salvar Ranking FIFA", type="primary", key="btn_ranking"):
         dados["meta"]["ranking_ref"] = ref_date
         dados["meta"]["ranking_proxima"] = next_date
         dados["fifa_ranking"] = edited_rank.dropna(how="all").to_dict(orient="records")
         persist_data(dados, f"Atualiza Ranking FIFA ({ref_date})")
 
-# 7. PREVIEW & JSON
 with tab_historico:
     st.subheader("Preview do HTML & JSON")
     if html_path:
