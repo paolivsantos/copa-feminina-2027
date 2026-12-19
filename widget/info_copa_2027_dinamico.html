@@ -1,24 +1,802 @@
-<script>
-const JSON_URL = "https://raw.githubusercontent.com/paolivsantos/copa-feminina-2027/main/dados_copa_2027.json";
-const FALLBACK_URL = "../dados_copa_2027.json";
-
-async function carregarDadosCopa(fallbackData) {
-  const urls = [
-    `${JSON_URL}?t=${Date.now()}`,
-    FALLBACK_URL,
-  ];
-
-  for (const url of urls) {
-    try {
-      const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) continue;
-      const remoto = await resp.json();
-      return mesclarDadosCopa(fallbackData, remoto);
-    } catch (err) {
-      console.warn("Falha ao buscar JSON em", url, err);
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copa do Mundo Feminina 2027 — Guia Interativo</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #14213d;
+      --muted: #5c6b7a;
+      --border: #dce3ea;
+      --primary: #0b6e4f;
+      --primary-light: #e6f4ef;
+      --accent: #f4b400;
+      --accent-dark: #9a6e00;
+      --danger: #b42318;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 33, 61, 0.06);
     }
-  }
 
-  return fallbackData;
-}
-</script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .widget {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b6e4f 0%, #074c36 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .badge-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .card.highlight {
+      background: #fff9e6;
+      border-color: #f3d26a;
+    }
+
+    .card h3 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .card.highlight h3 {
+      color: var(--accent-dark);
+    }
+
+    .card p, .card li {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    select, input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+      min-width: 190px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .pill.warn {
+      background: #fff4d6;
+      color: var(--accent-dark);
+    }
+
+    .pill.muted {
+      background: #eef2f6;
+      color: var(--muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stat .value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .diff-up { color: #0b6e4f; font-weight: 700; }
+    .diff-down { color: var(--danger); font-weight: 700; }
+    .diff-eq { color: var(--muted); }
+
+    .loading, .empty {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .widget {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <header class="hero">
+      <div>
+        <h1 id="hero-title">Copa do Mundo Feminina FIFA 2027</h1>
+        <p id="hero-subtitle">Brasil • 24/06/2027 a 25/07/2027</p>
+      </div>
+      <span id="data-status" class="badge-status">Carregando dados...</span>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Seções do infográfico">
+      <button class="tab-btn active" data-tab="brasil">Brasil na Copa</button>
+      <button class="tab-btn" data-tab="sedes">Sedes & Jogos</button>
+      <button class="tab-btn" data-tab="selecoes">Seleções & Elencos</button>
+      <button class="tab-btn" data-tab="regras">Regras & Formato</button>
+      <button class="tab-btn" data-tab="campeas">Quadro de Campeãs</button>
+      <button class="tab-btn" data-tab="ranking">Ranking FIFA</button>
+    </nav>
+
+    <main>
+      <section id="tab-brasil" class="panel active">
+        <div class="loading">Carregando dados do Brasil...</div>
+      </section>
+
+      <section id="tab-sedes" class="panel">
+        <div class="loading">Carregando sedes e jogos...</div>
+      </section>
+
+      <section id="tab-selecoes" class="panel">
+        <div class="loading">Carregando grupos e elencos...</div>
+      </section>
+
+      <section id="tab-regras" class="panel">
+        <div class="loading">Carregando regras e formato...</div>
+      </section>
+
+      <section id="tab-campeas" class="panel">
+        <div class="loading">Carregando quadro de campeãs...</div>
+      </section>
+
+      <section id="tab-ranking" class="panel">
+        <div class="loading">Carregando Ranking FIFA...</div>
+      </section>
+    </main>
+
+    <p class="footer-note" id="footer-note">Fonte: dados_copa_2027.json (paolivsantos/copa-feminina-2027)</p>
+  </div>
+
+  <script>
+    const JSON_URL = "https://raw.githubusercontent.com/paolivsantos/copa-feminina-2027/main/dados_copa_2027.json";
+    const FALLBACK_URL = "../dados_copa_2027.json";
+
+    const DEFAULT_DATA = {
+      meta: {
+        torneio: "Copa do Mundo Feminina FIFA 2027",
+        sede: "Brasil",
+        periodo: "24/06/2027 a 25/07/2027",
+        ranking_ref: "07/12/2026",
+        ranking_proxima: "08/03/2027"
+      },
+      brasil_cenario: {
+        primeiro_lugar: "Enfrenta o 2º do Grupo B em 11/07/2027 (17:00), no Maracanã.",
+        segundo_lugar: "Enfrenta o 1º do Grupo B em 11/07/2027 (21:00), na Arena Castelão."
+      },
+      regras: {
+        grupos_texto: "8 grupos de 4 seleções (3 jogos por seleção; 2 melhores avançam).",
+        mata_mata_texto: "16 classificadas em jogo único; prorrogação (2x15 min) e pênaltis em caso de empate.",
+        elenco_texto: "23 jogadoras por seleção (3 goleiras); até 5 substituições em 3 paradas (+1 na prorrogação).",
+        desempate: [
+          "Maior número de pontos",
+          "Melhor saldo de gols",
+          "Maior número de gols marcados",
+          "Confronto direto",
+          "Fair Play",
+          "Sorteio da FIFA"
+        ],
+        arbitragem: [
+          "VAR e impedimento semiautomático com anúncio no estádio",
+          "Substituição por concussão (1 troca adicional)",
+          "Acréscimos rigorosos"
+        ]
+      },
+      grupos: [],
+      sedes: [],
+      campeoes: [],
+      edicoes: [],
+      fifa_ranking: []
+    };
+
+    let DADOS = { ...DEFAULT_DATA };
+
+    function esc(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function mesclarDadosCopa(base, remoto) {
+      if (!remoto || typeof remoto !== "object") return base;
+      return {
+        ...base,
+        ...remoto,
+        meta: { ...(base.meta || {}), ...(remoto.meta || {}) },
+        regras: { ...(base.regras || {}), ...(remoto.regras || {}) },
+        brasil_cenario: { ...(base.brasil_cenario || {}), ...(remoto.brasil_cenario || {}) },
+        grupos: Array.isArray(remoto.grupos) && remoto.grupos.length ? remoto.grupos : base.grupos,
+        sedes: Array.isArray(remoto.sedes) && remoto.sedes.length ? remoto.sedes : base.sedes,
+        campeoes: Array.isArray(remoto.campeoes) && remoto.campeoes.length ? remoto.campeoes : base.campeoes,
+        edicoes: Array.isArray(remoto.edicoes) && remoto.edicoes.length ? remoto.edicoes : base.edicoes,
+        fifa_ranking: Array.isArray(remoto.fifa_ranking) && remoto.fifa_ranking.length ? remoto.fifa_ranking : base.fifa_ranking
+      };
+    }
+
+    async function carregarDadosCopa() {
+      const urls = [`${JSON_URL}?t=${Date.now()}`, FALLBACK_URL];
+      const statusEl = document.getElementById("data-status");
+
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const remoto = await resp.json();
+          DADOS = mesclarDadosCopa(DEFAULT_DATA, remoto);
+          statusEl.textContent = url.startsWith("http") ? "Dados ao vivo • GitHub" : "Dados locais (fallback)";
+          return;
+        } catch (err) {
+          console.warn("Falha ao buscar JSON em:", url, err);
+        }
+      }
+
+      statusEl.textContent = "Usando fallback local";
+    }
+
+    function renderHero() {
+      const meta = DADOS.meta || {};
+      document.getElementById("hero-title").textContent = meta.torneio || "Copa do Mundo Feminina FIFA 2027";
+      document.getElementById("hero-subtitle").textContent = `${meta.sede || "Brasil"} • ${meta.periodo || "24/06/2027 a 25/07/2027"}`;
+    }
+
+    function renderBrasil() {
+      const el = document.getElementById("tab-brasil");
+      const cenario = DADOS.brasil_cenario || {};
+      const jogosBrasil = [];
+
+      (DADOS.sedes || []).forEach((sede) => {
+        (sede.matches || []).forEach((m) => {
+          const sides = Array.isArray(m.sides) ? m.sides : [];
+          if (sides.some((s) => String(s).trim().toLowerCase() === "brasil")) {
+            jogosBrasil.push({
+              date: m.date || "",
+              time: m.time || "",
+              stage: m.stage || "",
+              confronto: sides.join(" x "),
+              sede: `${sede.city || ""} (${sede.uf || ""}) — ${sede.stadium || ""}`,
+              status: m.status || "A definir"
+            });
+          }
+        });
+      });
+
+      const jogosHtml = jogosBrasil.length
+        ? `<div class="table-wrap"><table>
+            <thead><tr><th>Data</th><th>Hora</th><th>Fase</th><th>Confronto</th><th>Sede</th><th>Status</th></tr></thead>
+            <tbody>
+              ${jogosBrasil.map((j) => `
+                <tr>
+                  <td>${esc(j.date)}</td>
+                  <td>${esc(j.time)}</td>
+                  <td>${esc(j.stage)}</td>
+                  <td><strong>${esc(j.confronto)}</strong></td>
+                  <td>${esc(j.sede)}</td>
+                  <td><span class="pill ${j.status === "Confirmado" ? "" : "warn"}">${esc(j.status)}</span></td>
+                </tr>`).join("")}
+            </tbody>
+          </table></div>`
+        : `<p class="empty">Nenhum jogo do Brasil encontrado nas sedes do JSON.</p>`;
+
+      el.innerHTML = `
+        <h2>Brasil na Copa</h2>
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="card highlight">
+            <h3>Se avançar em 1º do Grupo A</h3>
+            <p>${esc(cenario.primeiro_lugar)}</p>
+          </div>
+          <div class="card">
+            <h3>Se avançar em 2º do Grupo A</h3>
+            <p>${esc(cenario.segundo_lugar)}</p>
+          </div>
+        </div>
+        <h3 style="font-size: 0.95rem; margin-bottom: 8px;">Jogos confirmados / previstos</h3>
+        ${jogosHtml}
+      `;
+    }
+
+    function renderSedes() {
+      const el = document.getElementById("tab-sedes");
+      const sedes = DADOS.sedes || [];
+
+      if (!sedes.length) {
+        el.innerHTML = `<h2>Sedes & Jogos</h2><p class="empty">Nenhuma sede cadastrada no dados_copa_2027.json.</p>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <h2>Sedes & Jogos</h2>
+        <div class="controls">
+          <select id="sel-sede" aria-label="Selecionar cidade-sede">
+            ${sedes.map((s, i) => `<option value="${i}">${esc(s.city)} (${esc(s.uf)}) — ${esc(s.stadium)}</option>`).join("")}
+          </select>
+        </div>
+        <div id="sede-conteudo"></div>
+      `;
+
+      const select = document.getElementById("sel-sede");
+      const conteudo = document.getElementById("sede-conteudo");
+
+      function updateSede() {
+        const s = sedes[Number(select.value)] || sedes[0];
+        const matches = s.matches || [];
+        conteudo.innerHTML = `
+          <div class="meta-grid">
+            <div class="stat"><div class="label">Cidade</div><div class="value">${esc(s.city)} (${esc(s.uf)})</div></div>
+            <div class="stat"><div class="label">Estádio</div><div class="value">${esc(s.stadium)}</div></div>
+            <div class="stat"><div class="label">Capacidade</div><div class="value">${esc(s.capacity || "—")}</div></div>
+            <div class="stat"><div class="label">Total de jogos</div><div class="value">${esc(s.totalMatches || matches.length)}</div></div>
+          </div>
+          ${matches.length ? `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Data</th><th>Hora</th><th>Fase</th><th>Confronto</th><th>Status</th></tr></thead>
+            <tbody>
+              ${matches.map((m) => `
+                <tr>
+                  <td>${esc(m.date)}</td>
+                  <td>${esc(m.time)}</td>
+                  <td>${esc(m.stage)}</td>
+                  <td>${esc(Array.isArray(m.sides) ? m.sides.join(" x ") : m.sides)}</td>
+                  <td><span class="pill ${m.status === "Confirmado" ? "" : "warn"}">${esc(m.status || "A definir")}</span></td>
+                </tr>`).join("")}
+            </tbody>
+          </table></div>` : `<p class="empty">Sem jogos cadastrados para esta sede.</p>`}
+        `;
+        enviarAltura();
+      }
+
+      select.addEventListener("change", updateSede);
+      updateSede();
+    }
+
+    function renderSelecoes() {
+      const el = document.getElementById("tab-selecoes");
+      const grupos = DADOS.grupos || [];
+
+      if (!grupos.length) {
+        el.innerHTML = `<h2>Seleções & Elencos</h2><p class="empty">Nenhum grupo carregado no dados_copa_2027.json.</p>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <h2>Seleções & Elencos</h2>
+        <div class="controls">
+          <select id="sel-grupo" aria-label="Selecionar grupo">
+            ${grupos.map((g, i) => `<option value="${i}">${esc(g.label)}</option>`).join("")}
+          </select>
+          <select id="sel-selecao" aria-label="Selecionar seleção"></select>
+        </div>
+        <div id="selecao-conteudo"></div>
+      `;
+
+      const selGrupo = document.getElementById("sel-grupo");
+      const selTeam = document.getElementById("sel-selecao");
+      const conteudo = document.getElementById("selecao-conteudo");
+
+      function updateTeams() {
+        const g = grupos[Number(selGrupo.value)] || { teams: [] };
+        const teams = g.teams || [];
+        selTeam.innerHTML = teams.length
+          ? teams.map((t, i) => `<option value="${i}">${esc(t.name)} (${esc(t.code)})</option>`).join("")
+          : `<option value="">Sem seleções</option>`;
+        updateTeamDetails();
+      }
+
+      function updateTeamDetails() {
+        const g = grupos[Number(selGrupo.value)] || { teams: [] };
+        const teams = g.teams || [];
+        const team = teams[Number(selTeam.value)];
+
+        if (!team) {
+          conteudo.innerHTML = `<p class="empty">Nenhuma seleção cadastrada neste grupo.</p>`;
+          enviarAltura();
+          return;
+        }
+
+        const players = team.players || [];
+        conteudo.innerHTML = `
+          <div class="meta-grid">
+            <div class="stat"><div class="label">Técnico(a)</div><div class="value">${esc(team.coach || "—")}</div></div>
+            <div class="stat"><div class="label">Ranking FIFA</div><div class="value">${esc(team.ranking || "—")}</div></div>
+            <div class="stat"><div class="label">Participações</div><div class="value">${esc(team.appearances || "—")}</div></div>
+            <div class="stat"><div class="label">Melhor resultado</div><div class="value">${esc(team.bestResult || "—")}</div></div>
+          </div>
+          ${players.length ? `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Nº</th><th>Jogadora</th><th>Pos.</th><th>Clube</th><th>Experiência</th></tr></thead>
+            <tbody>
+              ${players.map((p) => `
+                <tr>
+                  <td><strong>${esc(p.num ?? "—")}</strong></td>
+                  <td>${esc(p.name)}</td>
+                  <td><span class="pill muted">${esc(p.pos)}</span></td>
+                  <td>${esc(p.club || "—")}</td>
+                  <td>${esc(p.cups || "—")}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table></div>` : `<p class="empty">Elenco ainda não cadastrado para ${esc(team.name)}.</p>`}
+        `;
+        enviarAltura();
+      }
+
+      selGrupo.addEventListener("change", updateTeams);
+      selTeam.addEventListener("change", updateTeamDetails);
+      updateTeams();
+    }
+
+    function renderRegras() {
+      const el = document.getElementById("tab-regras");
+      const r = DADOS.regras || {};
+      const desempate = r.desempate || [];
+      const arbitragem = r.arbitragem || [];
+
+      el.innerHTML = `
+        <h2>Regras & Formato</h2>
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="card"><h3>Fase 1 • Grupos</h3><p>${esc(r.grupos_texto)}</p></div>
+          <div class="card"><h3>Fase 2 • Mata-Mata</h3><p>${esc(r.mata_mata_texto)}</p></div>
+          <div class="card"><h3>Elencos & Substituições</h3><p>${esc(r.elenco_texto)}</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Critérios de desempate</h3>
+            <ul>${desempate.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+          </div>
+          <div class="card">
+            <h3>Tecnologia & Arbitragem</h3>
+            <ul>${arbitragem.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCampeas() {
+      const el = document.getElementById("tab-campeas");
+      const campeoes = DADOS.campeoes || [];
+      const edicoes = DADOS.edicoes || [];
+
+      el.innerHTML = `
+        <h2>Quadro de Campeãs</h2>
+        ${campeoes.length ? `
+        <div class="table-wrap" style="margin-bottom: 16px;"><table>
+          <thead><tr><th>Seleção</th><th>Títulos</th><th>Anos</th><th>Vices</th><th>3º Lugar</th><th>Part.</th></tr></thead>
+          <tbody>
+            ${campeoes.map((c) => `
+              <tr>
+                <td><strong>${esc(c.country)}</strong></td>
+                <td><span class="pill">${esc(c.titles)}</span></td>
+                <td>${esc(c.years)}</td>
+                <td>${esc(c.runnersUp)}</td>
+                <td>${esc(c.third)}</td>
+                <td>${esc(c.appearances)}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table></div>` : `<p class="empty">Sem dados de campeãs.</p>`}
+
+        <h3 style="font-size: 0.95rem; margin-bottom: 8px;">Histórico de finais</h3>
+        ${edicoes.length ? `
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ano</th><th>Sede</th><th>Campeã</th><th>Placar</th><th>Vice</th></tr></thead>
+          <tbody>
+            ${edicoes.map((e) => `
+              <tr>
+                <td><strong>${esc(e.year)}</strong></td>
+                <td>${esc(e.host)}</td>
+                <td>${esc(e.champion)}</td>
+                <td>${esc(e.score)}</td>
+                <td>${esc(e.runnerUp)}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table></div>` : `<p class="empty">Sem dados de edições.</p>`}
+      `;
+    }
+
+    function renderRanking() {
+      const el = document.getElementById("tab-ranking");
+      const meta = DADOS.meta || {};
+      const ranking = DADOS.fifa_ranking || [];
+
+      el.innerHTML = `
+        <h2>Ranking FIFA</h2>
+        <div class="controls" style="justify-content: space-between;">
+          <span style="font-size: 0.82rem; color: var(--muted);">
+            Ref.: <strong>${esc(meta.ranking_ref || "—")}</strong> • Próxima: <strong>${esc(meta.ranking_proxima || "—")}</strong>
+          </span>
+          <input type="search" id="busca-ranking" placeholder="Buscar seleção..." aria-label="Buscar no ranking" />
+        </div>
+        <div id="ranking-tabela"></div>
+      `;
+
+      const busca = document.getElementById("busca-ranking");
+      const container = document.getElementById("ranking-tabela");
+
+      function drawTable(filtro = "") {
+        const termo = filtro.trim().toLowerCase();
+        const lista = ranking.filter((r) =>
+          !termo || String(r.team || "").toLowerCase().includes(termo) || String(r.confed || "").toLowerCase().includes(termo)
+        );
+
+        if (!lista.length) {
+          container.innerHTML = `<p class="empty">Nenhuma seleção encontrada.</p>`;
+          enviarAltura();
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Pos.</th><th>Seleção</th><th>Confed.</th><th>Pontos</th><th>Var.</th><th>Grupo</th><th>2027</th></tr></thead>
+            <tbody>
+              ${lista.map((r) => {
+                const diff = Number(r.diff || 0);
+                const diffClass = diff > 0 ? "diff-up" : diff < 0 ? "diff-down" : "diff-eq";
+                const diffTxt = diff > 0 ? `+${diff}` : String(diff);
+                return `
+                  <tr>
+                    <td><strong>${esc(r.rank)}º</strong></td>
+                    <td>${esc(r.team)}</td>
+                    <td>${esc(r.confed || "—")}</td>
+                    <td>${esc(r.points)}</td>
+                    <td class="${diffClass}">${esc(diffTxt)}</td>
+                    <td>${esc(r.group || "—")}</td>
+                    <td>${r.in2027 ? '<span class="pill">Sim</span>' : '<span class="pill muted">Não</span>'}</td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table></div>
+        `;
+        enviarAltura();
+      }
+
+      busca.addEventListener("input", (e) => drawTable(e.target.value));
+      drawTable();
+    }
+
+    function configurarAbas() {
+      const botoes = document.querySelectorAll(".tab-btn");
+      const paineis = document.querySelectorAll(".panel");
+
+      botoes.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alvo = btn.dataset.tab;
+          botoes.forEach((b) => b.classList.toggle("active", b === btn));
+          paineis.forEach((p) => p.classList.toggle("active", p.id === `tab-${alvo}`));
+          enviarAltura();
+        });
+      });
+    }
+
+    function enviarAltura() {
+      const altura = Math.max(
+        document.documentElement.scrollHeight,
+        document.body ? document.body.scrollHeight : 0
+      );
+      window.parent?.postMessage({ type: "COPA_2027_RESIZE", height: altura }, "*");
+    }
+
+    function configurarAutoAlturaIframe() {
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(() => enviarAltura());
+        observer.observe(document.documentElement);
+      }
+      window.addEventListener("load", enviarAltura);
+      setTimeout(enviarAltura, 250);
+    }
+
+    async function iniciar() {
+      configurarAbas();
+      await carregarDadosCopa();
+      renderHero();
+      renderBrasil();
+      renderSedes();
+      renderSelecoes();
+      renderRegras();
+      renderCampeas();
+      renderRanking();
+      configurarAutoAlturaIframe();
+    }
+
+    document.addEventListener("DOMContentLoaded", iniciar);
+  </script>
+</body>
+</html>
