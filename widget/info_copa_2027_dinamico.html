@@ -407,6 +407,80 @@
       font-weight: 800;
     }
 
+    .venues-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .venue-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .venue-card:hover {
+      border-color: rgba(148, 173, 204, 0.35);
+    }
+
+    .venue-card.active {
+      background: rgba(14, 166, 107, 0.10);
+      border-color: var(--brand);
+    }
+
+    .venue-header-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .venue-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .venue-stat-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 104px;
+    }
+
+    .venue-stat-box .lbl {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .venue-stat-box .val {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .venue-stat-box .val.green {
+      color: #34d399;
+    }
+
     .table-wrap {
       overflow-x: auto;
     }
@@ -450,6 +524,12 @@
       background: var(--brand-soft);
       color: #34d399;
       border: 1px solid rgba(14, 166, 107, 0.35);
+    }
+
+    .pill.knockout {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 183, 39, 0.35);
     }
 
     .pill.pending {
@@ -531,8 +611,17 @@
       font-weight: 600;
     }
 
+    @media (max-width: 920px) {
+      .venues-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 760px) {
       .kpi-grid-3, .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .venues-grid {
         grid-template-columns: 1fr;
       }
       .wrap {
@@ -644,6 +733,7 @@
     };
 
     let DADOS = structuredClone(DEFAULT_DATA);
+    let selectedVenueIndex = 0;
 
     function esc(v) {
       return String(v ?? "")
@@ -688,6 +778,8 @@
       "paises baixos": "nl",
       "holanda": "nl",
       "ned": "nl",
+      "inglaterra": "gb-eng",
+      "eng": "gb-eng",
       "itália": "it",
       "italia": "it",
       "ita": "it",
@@ -720,6 +812,9 @@
       "por": "pt",
       "irlanda": "ie",
       "irl": "ie",
+      "islândia": "is",
+      "islandia": "is",
+      "isl": "is",
       "filipinas": "ph",
       "phi": "ph",
       "vietnã": "vn",
@@ -732,7 +827,13 @@
 
     function flagHtml(name, isHero = false) {
       const key = String(name || "").trim().toLowerCase();
-      if (key === "aut/slv" || key === "a definir" || !key) {
+      if (
+        !key ||
+        key === "aut/slv" ||
+        key === "a definir" ||
+        key.includes("grupo ") ||
+        key.includes("vencedor ")
+      ) {
         return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
       }
       const code = FLAG_CODES[key];
@@ -740,8 +841,7 @@
         return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
       }
       const width = isHero ? 80 : 40;
-      const cls = isHero ? "flag-img" : "flag-img";
-      return `<img class="${cls}" src="https://flagcdn.com/w${width}/${code}.png" alt="${esc(name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'🏳️'}))" />`;
+      return `<img class="flag-img" src="https://flagcdn.com/w${width}/${code}.png" alt="${esc(name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'🏳️'}))" />`;
     }
 
     function mergeData(base, remote) {
@@ -787,12 +887,21 @@
       sendHeight();
     }
 
+    function selectVenueAndOpenTab(venueIndex) {
+      const sedes = DADOS.sedes || [];
+      if (venueIndex >= 0 && venueIndex < sedes.length) {
+        selectedVenueIndex = venueIndex;
+        renderSedes();
+      }
+      openTab("sedes");
+    }
+
     function renderBrasil() {
       const el = document.getElementById("tab-brasil");
       const info = DADOS.brasil_info || {};
       const jogos = [];
 
-      (DADOS.sedes || []).forEach((sede) => {
+      (DADOS.sedes || []).forEach((sede, venueIdx) => {
         (sede.matches || []).forEach((m) => {
           const sides = Array.isArray(m.sides) ? m.sides : [];
           if (sides.some((s) => String(s).trim().toLowerCase() === "brasil")) {
@@ -801,6 +910,7 @@
               time: m.time || "",
               stage: m.stage || "",
               sides,
+              venueIdx,
               venue: `${sede.city || ""} (${sede.uf || ""}) • ${sede.stadium || ""}`,
               status: m.status || "A definir"
             });
@@ -817,6 +927,7 @@
         date: "24/06/2027",
         time: "17:00",
         sides: ["Brasil", "Nova Zelândia"],
+        venueIdx: 0,
         venue: "Rio de Janeiro (RJ) • Estádio do Maracanã"
       };
 
@@ -858,7 +969,7 @@
             </div>
             <div class="opening-venue">${esc(abertura.venue)}</div>
           </div>
-          <button class="btn-ghost" type="button" onclick="openTab('sedes')">Ver sede</button>
+          <button class="btn-ghost" type="button" onclick="selectVenueAndOpenTab(${Number(abertura.venueIdx || 0)})">Ver sede</button>
         </div>
 
         <div class="card">
@@ -918,47 +1029,106 @@
         el.innerHTML = `<div class="card"><p style="color:var(--muted)">Sem sedes no JSON.</p></div>`;
         return;
       }
+
+      if (selectedVenueIndex >= sedes.length) selectedVenueIndex = 0;
+      const s = sedes[selectedVenueIndex] || sedes[0];
+      const matches = s.matches || [];
+      const totalJogos = s.totalMatches || matches.length || 8;
+      const totalGlobal = sedes.reduce((acc, item) => acc + Number(item.totalMatches || (item.matches || []).length || 0), 0);
+      const highlightText = s.highlight || s.tag || "";
+
       el.innerHTML = `
         <div class="card">
-          <div class="controls">
-            <select id="sel-sede">
-              ${sedes.map((s, i) => `<option value="${i}">${esc(s.city)} (${esc(s.uf)}) — ${esc(s.stadium)}</option>`).join("")}
-            </select>
+          <div class="section-head">
+            <h3><span style="color:#34d399;margin-right:6px;">●</span>Selecione a cidade-sede</h3>
+            <span style="font-size:0.78rem;color:var(--muted)">${sedes.length} estádios • ${totalGlobal || 64} partidas</span>
           </div>
-          <div id="sede-body"></div>
-        </div>
-      `;
-      const sel = document.getElementById("sel-sede");
-      const body = document.getElementById("sede-body");
-      const draw = () => {
-        const s = sedes[Number(sel.value)] || sedes[0];
-        const matches = s.matches || [];
-        body.innerHTML = `
-          <div class="kpi-grid-3" style="margin-bottom:14px;">
-            <div class="kpi-box"><div class="lbl">Estádio</div><div class="val" style="color:var(--text);font-size:0.95rem;">${esc(s.stadium)}</div></div>
-            <div class="kpi-box"><div class="lbl">Capacidade</div><div class="val green">${esc(s.capacity || "—")}</div></div>
-            <div class="kpi-box"><div class="lbl">Jogos</div><div class="val">${esc(s.totalMatches || matches.length)}</div></div>
+
+          <div class="venues-grid">
+            ${sedes.map((venue, i) => {
+              const active = i === selectedVenueIndex;
+              const count = venue.totalMatches || (venue.matches || []).length || 8;
+              const vTag = venue.highlight || venue.tag || "";
+              return `
+                <button type="button" class="venue-card ${active ? "active" : ""}" data-venue-idx="${i}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <strong style="font-size:0.95rem;">${esc(venue.city)}</strong>
+                    <span class="pill ok" style="padding:2px 8px;font-size:0.72rem;">${esc(count)} jogos</span>
+                  </div>
+                  <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${esc(venue.stadium || "")}</div>
+                  ${vTag ? `<div style="font-size:0.74rem;color:${active ? "var(--amber)" : "var(--muted)"};margin-top:6px;font-weight:${active ? "700" : "500"};">${esc(vTag)}</div>` : ""}
+                </button>
+              `;
+            }).join("")}
           </div>
+
+          <div class="venue-header-card">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <h2 style="font-size:1.15rem;font-weight:800;text-transform:uppercase;">${esc(s.city)} (${esc(s.uf || "")})</h2>
+                ${highlightText ? `<span class="opening-tag">${esc(highlightText)}</span>` : ""}
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">
+                <strong style="color:var(--text)">${esc(s.stadium || "")}</strong>${s.stages ? ` • ${esc(s.stages)}` : ""}
+              </div>
+            </div>
+            <div class="venue-stats">
+              <div class="venue-stat-box">
+                <div class="lbl">Capacidade</div>
+                <div class="val">${esc(s.capacity || "—")}</div>
+              </div>
+              <div class="venue-stat-box">
+                <div class="lbl">Total</div>
+                <div class="val green">${esc(totalJogos)} jogos</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3>Agenda de partidas — ${esc(s.stadium || s.city)}</h3>
+            <span style="font-size:0.78rem;color:var(--muted)">Horário de Brasília</span>
+          </div>
+
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Data</th><th>Hora</th><th>Fase</th><th>Confronto</th><th>Status</th></tr></thead>
+              <thead>
+                <tr><th>Data / Hora</th><th>Fase / Grupo</th><th>Confronto</th><th>Status</th></tr>
+              </thead>
               <tbody>
-                ${matches.map((m) => `
-                  <tr>
-                    <td>${esc(m.date)}</td>
-                    <td>${esc(m.time)}</td>
-                    <td>${esc(m.stage)}</td>
-                    <td>${esc(Array.isArray(m.sides) ? m.sides.join(" x ") : m.sides)}</td>
-                    <td><span class="pill ${String(m.status).toLowerCase().includes("confirm") ? "ok" : "pending"}">${esc(m.status || "A definir")}</span></td>
-                  </tr>`).join("")}
+                ${matches.map((m) => {
+                  const sides = Array.isArray(m.sides) ? m.sides : String(m.sides || "").split(" x ");
+                  const t1 = (sides[0] || "").trim();
+                  const t2 = (sides[1] || "").trim();
+                  const statusTxt = String(m.status || "A definir");
+                  const isKnockout = statusTxt.toLowerCase().includes("mata");
+                  const isConfirmed = statusTxt.toLowerCase().includes("confirm");
+                  const pillClass = isKnockout ? "knockout" : (isConfirmed ? "ok" : "pending");
+                  return `
+                    <tr>
+                      <td><strong>${esc(m.date || "")}</strong> <span style="color:var(--muted)">• ${esc(m.time || "")}</span></td>
+                      <td style="color:var(--muted)">${esc(m.stage || "")}</td>
+                      <td>
+                        <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
+                        <span style="color:var(--muted);margin:0 4px;">x</span>
+                        <span class="team-inline">${flagHtml(t2)} <strong>${esc(t2)}</strong></span>
+                      </td>
+                      <td><span class="pill ${pillClass}">${esc(statusTxt)}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
               </tbody>
             </table>
           </div>
-        `;
-        sendHeight();
-      };
-      sel.addEventListener("change", draw);
-      draw();
+        </div>
+      `;
+
+      el.querySelectorAll("[data-venue-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedVenueIndex = Number(btn.dataset.venueIdx);
+          renderSedes();
+          sendHeight();
+        });
+      });
     }
 
     function renderSelecoes() {
