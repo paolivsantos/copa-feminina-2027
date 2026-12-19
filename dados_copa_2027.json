@@ -73,6 +73,195 @@
       "diff": 0.0,
       "group": "Grupo A",
       "in2027": true
+    },
+    {
+      "rank": 8,
+      "team": "Canadá",
+      "confed": "CONCACAF",
+      "points": 1933.96,
+      "diff": 7.0,
+      "group": "Grupo D",
+      "in2027": true
+    },
+    {
+      "rank": 9,
+      "team": "Holanda",
+      "confed": "UEFA",
+      "points": 1927.08,
+      "diff": 9.0,
+      "group": "Grupo G",
+      "in2027": true
+    },
+    {
+      "rank": 10,
+      "team": "Suécia",
+      "confed": "UEFA",
+      "points": 1920.73,
+      "diff": -17.0,
+      "group": "Grupo H",
+      "in2027": true
+    },
+    {
+      "rank": 11,
+      "team": "Dinamarca",
+      "confed": "UEFA",
+      "points": 1920.33,
+      "diff": 0.0,
+      "group": "Grupo B",
+      "in2027": true
+    },
+    {
+      "rank": 12,
+      "team": "Coreia do Norte",
+      "confed": "AFC",
+      "points": 1916.52,
+      "diff": 0.0,
+      "group": "Grupo A",
+      "in2027": true
+    },
+    {
+      "rank": 13,
+      "team": "Noruega",
+      "confed": "UEFA",
+      "points": 1897.4,
+      "diff": 14.0,
+      "group": "Grupo E",
+      "in2027": true
+    },
+    {
+      "rank": 14,
+      "team": "Itália",
+      "confed": "UEFA",
+      "points": 1892.8,
+      "diff": 21.0,
+      "group": "Grupo D",
+      "in2027": true
+    },
+    {
+      "rank": 15,
+      "team": "Austrália",
+      "confed": "AFC",
+      "points": 1831.39,
+      "diff": 0.0,
+      "group": "Grupo C",
+      "in2027": true
+    },
+    {
+      "rank": 16,
+      "team": "Islândia",
+      "confed": "UEFA",
+      "points": 1827.04,
+      "diff": 27.0,
+      "group": "Grupo F",
+      "in2027": true
+    },
+    {
+      "rank": 17,
+      "team": "Irlanda",
+      "confed": "UEFA",
+      "points": 1796.14,
+      "diff": 24.0,
+      "group": "Grupo H",
+      "in2027": true
+    },
+    {
+      "rank": 18,
+      "team": "Bélgica",
+      "confed": "UEFA",
+      "points": 1786.46,
+      "diff": 6.0,
+      "group": "—",
+      "in2027": false
+    },
+    {
+      "rank": 19,
+      "team": "China",
+      "confed": "AFC",
+      "points": 1785.81,
+      "diff": -1.0,
+      "group": "Grupo D",
+      "in2027": true
+    },
+    {
+      "rank": 20,
+      "team": "Coreia do Sul",
+      "confed": "AFC",
+      "points": 1784.72,
+      "diff": -6.0,
+      "group": "Grupo E",
+      "in2027": true
+    },
+    {
+      "rank": 22,
+      "team": "Colômbia",
+      "confed": "CONMEBOL",
+      "points": 1780.0,
+      "diff": 0.0,
+      "group": "Grupo B",
+      "in2027": true
+    },
+    {
+      "rank": 28,
+      "team": "México",
+      "confed": "CONCACAF",
+      "points": 1709.0,
+      "diff": 2.0,
+      "group": "Grupo G",
+      "in2027": true
+    },
+    {
+      "rank": 29,
+      "team": "Argentina",
+      "confed": "CONMEBOL",
+      "points": 1699.0,
+      "diff": 10.0,
+      "group": "Grupo C",
+      "in2027": true
+    },
+    {
+      "rank": 33,
+      "team": "Nova Zelândia",
+      "confed": "OFC",
+      "points": 1652.0,
+      "diff": 7.0,
+      "group": "Grupo A",
+      "in2027": true
+    },
+    {
+      "rank": 35,
+      "team": "Jamaica",
+      "confed": "CONCACAF",
+      "points": 1611.0,
+      "diff": 53.0,
+      "group": "Grupo F",
+      "in2027": true
+    },
+    {
+      "rank": 39,
+      "team": "Filipinas",
+      "confed": "AFC",
+      "points": 1556.0,
+      "diff": -7.0,
+      "group": "Grupo H",
+      "in2027": true
+    },
+    {
+      "rank": 60,
+      "team": "Camarões",
+      "confed": "CAF",
+      "points": 1435.0,
+      "diff": 19.0,
+      "group": "Grupo F",
+      "in2027": true
+    },
+    {
+      "rank": 73,
+      "team": "Argélia",
+      "confed": "CAF",
+      "points": 1349.0,
+      "diff": 3.0,
+      "group": "Grupo G",
+      "in2027": true
     }
   ],
   "campeoes_historicos": [
@@ -295,6 +484,7 @@
     {
       "year": "2027",
       "host": "Brasil",
+      "hostIso": "br",
       "champion": "Em disputa",
       "score": "24/06 – 25/07",
       "runnerUp": "10ª edição"
@@ -304,43 +494,2716 @@
     {
       "id": "A",
       "label": "Grupo A",
-      "teams": []
+      "teams": [
+        {
+          "id": "bra",
+          "name": "Brasil",
+          "code": "BRA",
+          "ranking": "#7 FIFA",
+          "confed": "CONMEBOL • País-sede",
+          "coach": "Arthur Elias",
+          "appearances": "10ª participação (100%)",
+          "bestResult": "Vice-campeã (2007)",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Lorena",
+              "pos": "GOL",
+              "club": "Kansas City Current",
+              "cups": "1ª Copa",
+              "tone": "#059669"
+            },
+            {
+              "num": 3,
+              "name": "Tarciane",
+              "pos": "ZAG",
+              "club": "Houston Dash",
+              "cups": "1ª Copa",
+              "tone": "#047857"
+            },
+            {
+              "num": 6,
+              "name": "Yasmim",
+              "pos": "LAT",
+              "club": "Real Madrid",
+              "cups": "1ª Copa",
+              "tone": "#10B981"
+            },
+            {
+              "num": 8,
+              "name": "Duda Sampaio",
+              "pos": "MEI",
+              "club": "Corinthians",
+              "cups": "2 Copas",
+              "tone": "#F59E0B"
+            },
+            {
+              "num": 11,
+              "name": "Kerolin",
+              "pos": "ATA",
+              "club": "Manchester City",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 18,
+              "name": "Gabi Portilho",
+              "pos": "ATA",
+              "club": "Gotham FC",
+              "cups": "1ª Copa",
+              "tone": "#D97706"
+            }
+          ]
+        },
+        {
+          "id": "nzl",
+          "name": "Nova Zelândia",
+          "code": "NZL",
+          "ranking": "#33 FIFA",
+          "confed": "OFC",
+          "coach": "Michael Mayne",
+          "appearances": "7ª participação",
+          "bestResult": "Fase de grupos",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Anna Leat",
+              "pos": "GOL",
+              "club": "Aston Villa",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 4,
+              "name": "CJ Bott",
+              "pos": "LAT",
+              "club": "Leicester City",
+              "cups": "3 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 2,
+              "name": "Ria Percival",
+              "pos": "MEI",
+              "club": "Crystal Palace",
+              "cups": "6 Copas",
+              "tone": "#10B981"
+            },
+            {
+              "num": 14,
+              "name": "Katie Bowen",
+              "pos": "ZAG",
+              "club": "Inter de Milão",
+              "cups": "5 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 17,
+              "name": "Hannah Wilkinson",
+              "pos": "ATA",
+              "club": "Melbourne City",
+              "cups": "5 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 16,
+              "name": "Jacqui Hand",
+              "pos": "ATA",
+              "club": "Lewes",
+              "cups": "2 Copas",
+              "tone": "#10B981"
+            }
+          ]
+        },
+        {
+          "id": "prk",
+          "name": "Coreia do Norte",
+          "code": "PRK",
+          "ranking": "#12 FIFA",
+          "confed": "AFC",
+          "coach": "Ri Song-ho",
+          "appearances": "5ª participação",
+          "bestResult": "Quartas de final (2007)",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 18,
+              "name": "Kim Un-hui",
+              "pos": "GOL",
+              "club": "Naegohyang",
+              "cups": "1ª Copa",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 5,
+              "name": "Ri Kum-hyang",
+              "pos": "ZAG",
+              "club": "April 25",
+              "cups": "1ª Copa",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 10,
+              "name": "Choe Kum-ok",
+              "pos": "MEI",
+              "club": "April 25",
+              "cups": "1ª Copa",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 14,
+              "name": "Myong Yu-jong",
+              "pos": "MEI",
+              "club": "April 25",
+              "cups": "1ª Copa",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 7,
+              "name": "Kim Kyong-yong",
+              "pos": "ATA",
+              "club": "Naegohyang",
+              "cups": "1ª Copa",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 9,
+              "name": "Han Jin-hong",
+              "pos": "ATA",
+              "club": "April 25",
+              "cups": "1ª Copa",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "name": "Áustria ou El Salvador",
+          "code": "AUT/SLV",
+          "ranking": "Vaga A4",
+          "confed": "Definição em aberto",
+          "coach": "A definir",
+          "appearances": "Em disputa",
+          "bestResult": "A definir",
+          "titles": 0,
+          "accent": "#F59E0B",
+          "players": [
+            {
+              "num": 1,
+              "name": "Goleira (A definir)",
+              "pos": "GOL",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#D97706"
+            },
+            {
+              "num": 4,
+              "name": "Defensora (A definir)",
+              "pos": "ZAG",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#B45309"
+            },
+            {
+              "num": 8,
+              "name": "Meio-campista (A definir)",
+              "pos": "MEI",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#F59E0B"
+            },
+            {
+              "num": 10,
+              "name": "Atacante (A definir)",
+              "pos": "ATA",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#D97706"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "B",
       "label": "Grupo B",
-      "teams": []
+      "teams": [
+        {
+          "id": "eng",
+          "name": "Inglaterra",
+          "code": "ING",
+          "ranking": "#2 FIFA",
+          "confed": "UEFA",
+          "coach": "Sarina Wiegman",
+          "appearances": "7ª participação",
+          "bestResult": "Vice-campeã (2023)",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Hannah Hampton",
+              "pos": "GOL",
+              "club": "Chelsea",
+              "cups": "2 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 6,
+              "name": "Leah Williamson",
+              "pos": "ZAG",
+              "club": "Arsenal",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 2,
+              "name": "Lucy Bronze",
+              "pos": "LAT",
+              "club": "Chelsea",
+              "cups": "4 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 4,
+              "name": "Keira Walsh",
+              "pos": "MEI",
+              "club": "Chelsea",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 7,
+              "name": "Lauren James",
+              "pos": "ATA",
+              "club": "Chelsea",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 9,
+              "name": "Alessia Russo",
+              "pos": "ATA",
+              "club": "Arsenal",
+              "cups": "2 Copas",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "mar",
+          "name": "Marrocos",
+          "code": "MAR",
+          "ranking": "#65 FIFA",
+          "confed": "CAF",
+          "coach": "Jorge Vilda",
+          "appearances": "2ª participação",
+          "bestResult": "Oitavas de final (2023)",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Khadija Er-Rmichi",
+              "pos": "GOL",
+              "club": "AS FAR",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 5,
+              "name": "Nouhaila Benzina",
+              "pos": "ZAG",
+              "club": "AS FAR",
+              "cups": "2 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 6,
+              "name": "Élodie Nakkach",
+              "pos": "MEI",
+              "club": "Al-Ahli",
+              "cups": "2 Copas",
+              "tone": "#10B981"
+            },
+            {
+              "num": 7,
+              "name": "Ghizlane Chebbak",
+              "pos": "MEI",
+              "club": "Levante Badalona",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 16,
+              "name": "Anissa Lahmari",
+              "pos": "ATA",
+              "club": "Levante",
+              "cups": "2 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 19,
+              "name": "Sakina Ouzraoui",
+              "pos": "ATA",
+              "club": "Costa Adeje Tenerife",
+              "cups": "2 Copas",
+              "tone": "#10B981"
+            }
+          ]
+        },
+        {
+          "id": "col",
+          "name": "Colômbia",
+          "code": "COL",
+          "ranking": "#22 FIFA",
+          "confed": "CONMEBOL",
+          "coach": "Ángelo Marsiglia",
+          "appearances": "4ª participação",
+          "bestResult": "Quartas de final (2023)",
+          "titles": 0,
+          "accent": "#F59E0B",
+          "players": [
+            {
+              "num": 12,
+              "name": "Katherine Tapia",
+              "pos": "GOL",
+              "club": "Palmeiras",
+              "cups": "1ª Copa",
+              "tone": "#D97706"
+            },
+            {
+              "num": 3,
+              "name": "Daniela Arias",
+              "pos": "ZAG",
+              "club": "Corinthians",
+              "cups": "2 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 10,
+              "name": "Leicy Santos",
+              "pos": "MEI",
+              "club": "Washington Spirit",
+              "cups": "3 Copas",
+              "tone": "#F59E0B"
+            },
+            {
+              "num": 11,
+              "name": "Catalina Usme",
+              "pos": "MEI",
+              "club": "Galatasaray",
+              "cups": "4 Copas",
+              "tone": "#D97706"
+            },
+            {
+              "num": 18,
+              "name": "Linda Caicedo",
+              "pos": "ATA",
+              "club": "Real Madrid",
+              "cups": "2 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 9,
+              "name": "Mayra Ramírez",
+              "pos": "ATA",
+              "club": "Chelsea",
+              "cups": "2 Copas",
+              "tone": "#F59E0B"
+            }
+          ]
+        },
+        {
+          "id": "den",
+          "name": "Dinamarca",
+          "code": "DIN",
+          "ranking": "#11 FIFA",
+          "confed": "UEFA",
+          "coach": "Andrée Jeglertz",
+          "appearances": "6ª participação",
+          "bestResult": "Quartas de final (91, 95)",
+          "titles": 0,
+          "accent": "#EF4444",
+          "players": [
+            {
+              "num": 1,
+              "name": "Lene Christensen",
+              "pos": "GOL",
+              "club": "Rosenborg",
+              "cups": "2 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 4,
+              "name": "Rikke Sevecke",
+              "pos": "ZAG",
+              "club": "Portland Thorns",
+              "cups": "2 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 6,
+              "name": "Karen Holmgaard",
+              "pos": "MEI",
+              "club": "Everton",
+              "cups": "2 Copas",
+              "tone": "#EF4444"
+            },
+            {
+              "num": 12,
+              "name": "Kathrine Kühl",
+              "pos": "MEI",
+              "club": "Arsenal",
+              "cups": "2 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 10,
+              "name": "Pernille Harder",
+              "pos": "ATA",
+              "club": "Bayern de Munique",
+              "cups": "2 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 9,
+              "name": "Signe Bruun",
+              "pos": "ATA",
+              "club": "Real Madrid",
+              "cups": "2 Copas",
+              "tone": "#EF4444"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "C",
       "label": "Grupo C",
-      "teams": []
+      "teams": [
+        {
+          "id": "esp",
+          "name": "Espanha",
+          "code": "ESP",
+          "ranking": "#1 FIFA",
+          "confed": "UEFA • Atual Campeã",
+          "coach": "Montse Tomé",
+          "appearances": "4ª participação",
+          "bestResult": "Campeã (2023)",
+          "titles": 1,
+          "accent": "#EF4444",
+          "players": [
+            {
+              "num": 13,
+              "name": "Cata Coll",
+              "pos": "GOL",
+              "club": "Barcelona",
+              "cups": "2 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 4,
+              "name": "Irene Paredes",
+              "pos": "ZAG",
+              "club": "Barcelona",
+              "cups": "4 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 2,
+              "name": "Ona Batlle",
+              "pos": "LAT",
+              "club": "Barcelona",
+              "cups": "2 Copas",
+              "tone": "#EF4444"
+            },
+            {
+              "num": 6,
+              "name": "Aitana Bonmatí",
+              "pos": "MEI",
+              "club": "Barcelona",
+              "cups": "3 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 11,
+              "name": "Alexia Putellas",
+              "pos": "MEI",
+              "club": "Barcelona",
+              "cups": "4 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 9,
+              "name": "Salma Paralluelo",
+              "pos": "ATA",
+              "club": "Barcelona",
+              "cups": "2 Copas",
+              "tone": "#EF4444"
+            }
+          ]
+        },
+        {
+          "id": "aus",
+          "name": "Austrália",
+          "code": "AUS",
+          "ranking": "#15 FIFA",
+          "confed": "AFC",
+          "coach": "Tom Sermanni",
+          "appearances": "9ª participação",
+          "bestResult": "4º lugar (2023)",
+          "titles": 0,
+          "accent": "#F59E0B",
+          "players": [
+            {
+              "num": 1,
+              "name": "Mackenzie Arnold",
+              "pos": "GOL",
+              "club": "Portland Thorns",
+              "cups": "4 Copas",
+              "tone": "#D97706"
+            },
+            {
+              "num": 4,
+              "name": "Clare Hunt",
+              "pos": "ZAG",
+              "club": "Tottenham",
+              "cups": "2 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 7,
+              "name": "Steph Catley",
+              "pos": "LAT",
+              "club": "Arsenal",
+              "cups": "4 Copas",
+              "tone": "#F59E0B"
+            },
+            {
+              "num": 10,
+              "name": "Emily van Egmond",
+              "pos": "MEI",
+              "club": "San Diego Wave",
+              "cups": "5 Copas",
+              "tone": "#D97706"
+            },
+            {
+              "num": 9,
+              "name": "Caitlin Foord",
+              "pos": "ATA",
+              "club": "Arsenal",
+              "cups": "5 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 20,
+              "name": "Sam Kerr",
+              "pos": "ATA",
+              "club": "Chelsea",
+              "cups": "5 Copas",
+              "tone": "#F59E0B"
+            }
+          ]
+        },
+        {
+          "id": "mwi",
+          "name": "Malawi",
+          "code": "MWI",
+          "ranking": "#99 FIFA",
+          "confed": "CAF",
+          "coach": "Lovemore Fazili",
+          "appearances": "1ª participação (Estreante)",
+          "bestResult": "Estreante em 2027",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Mercy Sikelo",
+              "pos": "GOL",
+              "club": "Ntopwa",
+              "cups": "1ª Copa",
+              "tone": "#059669"
+            },
+            {
+              "num": 3,
+              "name": "Chimwemwe Madise",
+              "pos": "ZAG",
+              "club": "Nyasa Big Bullets",
+              "cups": "1ª Copa",
+              "tone": "#047857"
+            },
+            {
+              "num": 10,
+              "name": "Chikondi Mpulula",
+              "pos": "MEI",
+              "club": "Kukoma Ntopwa",
+              "cups": "1ª Copa",
+              "tone": "#10B981"
+            },
+            {
+              "num": 15,
+              "name": "Asimenye Simwaka",
+              "pos": "ATA",
+              "club": "Mamelodi Sundowns",
+              "cups": "1ª Copa",
+              "tone": "#059669"
+            },
+            {
+              "num": 11,
+              "name": "Tabitha Chawinga",
+              "pos": "ATA",
+              "club": "Lyon",
+              "cups": "1ª Copa",
+              "tone": "#047857"
+            },
+            {
+              "num": 9,
+              "name": "Temwa Chawinga",
+              "pos": "ATA",
+              "club": "Kansas City Current",
+              "cups": "1ª Copa",
+              "tone": "#10B981"
+            }
+          ]
+        },
+        {
+          "id": "arg",
+          "name": "Argentina",
+          "code": "ARG",
+          "ranking": "#29 FIFA",
+          "confed": "CONMEBOL",
+          "coach": "Germán Portanova",
+          "appearances": "5ª participação",
+          "bestResult": "Fase de grupos",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Solana Pereyra",
+              "pos": "GOL",
+              "club": "San Lorenzo",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 14,
+              "name": "Miriam Mayorga",
+              "pos": "ZAG",
+              "club": "Boca Juniors",
+              "cups": "3 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 15,
+              "name": "Florencia Bonsegundo",
+              "pos": "MEI",
+              "club": "Madrid CFF",
+              "cups": "3 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 8,
+              "name": "Daiana Falfán",
+              "pos": "MEI",
+              "club": "Granada",
+              "cups": "2 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 11,
+              "name": "Yamila Rodríguez",
+              "pos": "ATA",
+              "club": "Grêmio",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 19,
+              "name": "Mariana Larroquette",
+              "pos": "ATA",
+              "club": "Orlando Pride",
+              "cups": "3 Copas",
+              "tone": "#3B82F6"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "D",
       "label": "Grupo D",
-      "teams": []
+      "teams": [
+        {
+          "id": "can",
+          "name": "Canadá",
+          "code": "CAN",
+          "ranking": "#8 FIFA",
+          "confed": "CONCACAF",
+          "coach": "Casey Stoney",
+          "appearances": "9ª participação",
+          "bestResult": "4º lugar (2003)",
+          "titles": 0,
+          "accent": "#EF4444",
+          "players": [
+            {
+              "num": 1,
+              "name": "Kailen Sheridan",
+              "pos": "GOL",
+              "club": "San Diego Wave",
+              "cups": "3 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 14,
+              "name": "Vanessa Gilles",
+              "pos": "ZAG",
+              "club": "Lyon",
+              "cups": "2 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 10,
+              "name": "Ashley Lawrence",
+              "pos": "LAT",
+              "club": "Chelsea",
+              "cups": "4 Copas",
+              "tone": "#EF4444"
+            },
+            {
+              "num": 17,
+              "name": "Jessie Fleming",
+              "pos": "MEI",
+              "club": "Portland Thorns",
+              "cups": "4 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 9,
+              "name": "Jordyn Huitema",
+              "pos": "ATA",
+              "club": "Seattle Reign",
+              "cups": "3 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 19,
+              "name": "Adriana Leon",
+              "pos": "ATA",
+              "club": "Aston Villa",
+              "cups": "4 Copas",
+              "tone": "#EF4444"
+            }
+          ]
+        },
+        {
+          "id": "chn",
+          "name": "China",
+          "code": "CHN",
+          "ranking": "#19 FIFA",
+          "confed": "AFC",
+          "coach": "Ante Milicic",
+          "appearances": "9ª participação",
+          "bestResult": "Vice-campeã (1999)",
+          "titles": 0,
+          "accent": "#EF4444",
+          "players": [
+            {
+              "num": 1,
+              "name": "Xu Huan",
+              "pos": "GOL",
+              "club": "Jiangsu",
+              "cups": "3 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 3,
+              "name": "Dou Jiaxing",
+              "pos": "ZAG",
+              "club": "Jiangsu",
+              "cups": "2 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 10,
+              "name": "Zhang Linyan",
+              "pos": "MEI",
+              "club": "Wuhan Jianghan",
+              "cups": "2 Copas",
+              "tone": "#EF4444"
+            },
+            {
+              "num": 13,
+              "name": "Yang Lina",
+              "pos": "MEI",
+              "club": "Lazio",
+              "cups": "2 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 7,
+              "name": "Wang Shuang",
+              "pos": "ATA",
+              "club": "Tottenham",
+              "cups": "4 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 11,
+              "name": "Wang Shanshan",
+              "pos": "ATA",
+              "club": "Beijing",
+              "cups": "4 Copas",
+              "tone": "#EF4444"
+            }
+          ]
+        },
+        {
+          "id": "ita",
+          "name": "Itália",
+          "code": "ITA",
+          "ranking": "#14 FIFA",
+          "confed": "UEFA",
+          "coach": "Andrea Soncin",
+          "appearances": "5ª participação",
+          "bestResult": "Quartas de final (91, 19)",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Laura Giuliani",
+              "pos": "GOL",
+              "club": "Milan",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 5,
+              "name": "Elena Linari",
+              "pos": "ZAG",
+              "club": "Roma",
+              "cups": "3 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 6,
+              "name": "Manuela Giugliano",
+              "pos": "MEI",
+              "club": "Roma",
+              "cups": "3 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 18,
+              "name": "Arianna Caruso",
+              "pos": "MEI",
+              "club": "Juventus",
+              "cups": "2 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 11,
+              "name": "Barbara Bonansea",
+              "pos": "ATA",
+              "club": "Juventus",
+              "cups": "3 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 9,
+              "name": "Valentina Giacinti",
+              "pos": "ATA",
+              "club": "Roma",
+              "cups": "3 Copas",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "d4",
+          "name": "Venezuela ou África do Sul",
+          "code": "VEN/AFS",
+          "ranking": "Vaga D4",
+          "confed": "Definição em aberto",
+          "coach": "A definir",
+          "appearances": "Em disputa",
+          "bestResult": "A definir",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Goleira (A definir)",
+              "pos": "GOL",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#059669"
+            },
+            {
+              "num": 4,
+              "name": "Defensora (A definir)",
+              "pos": "ZAG",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#047857"
+            },
+            {
+              "num": 10,
+              "name": "Meio-campista (A definir)",
+              "pos": "MEI",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#10B981"
+            },
+            {
+              "num": 9,
+              "name": "Atacante (A definir)",
+              "pos": "ATA",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#059669"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "E",
       "label": "Grupo E",
-      "teams": []
+      "teams": [
+        {
+          "id": "ger",
+          "name": "Alemanha",
+          "code": "ALE",
+          "ranking": "#3 FIFA",
+          "confed": "UEFA • Bicampeã",
+          "coach": "Christian Wück",
+          "appearances": "10ª participação (100%)",
+          "bestResult": "2x Campeã (2003, 2007)",
+          "titles": 2,
+          "accent": "#F59E0B",
+          "players": [
+            {
+              "num": 1,
+              "name": "Ann-Katrin Berger",
+              "pos": "GOL",
+              "club": "Gotham FC",
+              "cups": "2 Copas",
+              "tone": "#D97706"
+            },
+            {
+              "num": 3,
+              "name": "Kathrin Hendrich",
+              "pos": "ZAG",
+              "club": "Wolfsburg",
+              "cups": "3 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 15,
+              "name": "Giulia Gwinn",
+              "pos": "LAT",
+              "club": "Bayern de Munique",
+              "cups": "2 Copas",
+              "tone": "#F59E0B"
+            },
+            {
+              "num": 6,
+              "name": "Lena Oberdorf",
+              "pos": "MEI",
+              "club": "Bayern de Munique",
+              "cups": "3 Copas",
+              "tone": "#D97706"
+            },
+            {
+              "num": 19,
+              "name": "Klara Bühl",
+              "pos": "ATA",
+              "club": "Bayern de Munique",
+              "cups": "3 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 7,
+              "name": "Lea Schüller",
+              "pos": "ATA",
+              "club": "Bayern de Munique",
+              "cups": "3 Copas",
+              "tone": "#F59E0B"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "name": "Haiti ou Gana",
+          "code": "HAI/GHA",
+          "ranking": "Vaga E2",
+          "confed": "Definição em aberto",
+          "coach": "A definir",
+          "appearances": "Em disputa",
+          "bestResult": "A definir",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Goleira (A definir)",
+              "pos": "GOL",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 5,
+              "name": "Defensora (A definir)",
+              "pos": "ZAG",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 8,
+              "name": "Meio-campista (A definir)",
+              "pos": "MEI",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 11,
+              "name": "Atacante (A definir)",
+              "pos": "ATA",
+              "club": "Aguardando confirmação",
+              "cups": "—",
+              "tone": "#2563EB"
+            }
+          ]
+        },
+        {
+          "id": "kor",
+          "name": "Coreia do Sul",
+          "code": "COR",
+          "ranking": "#20 FIFA",
+          "confed": "AFC",
+          "coach": "Shin Sang-woo",
+          "appearances": "5ª participação",
+          "bestResult": "Oitavas de final (2015)",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 18,
+              "name": "Kim Jung-mi",
+              "pos": "GOL",
+              "club": "Incheon Red Angels",
+              "cups": "4 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 4,
+              "name": "Shim Seo-yeon",
+              "pos": "ZAG",
+              "club": "Suwon FC",
+              "cups": "3 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 10,
+              "name": "Ji So-yun",
+              "pos": "MEI",
+              "club": "Seattle Reign",
+              "cups": "4 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 8,
+              "name": "Cho So-hyun",
+              "pos": "MEI",
+              "club": "Birmingham City",
+              "cups": "4 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 11,
+              "name": "Choe Yu-ri",
+              "pos": "ATA",
+              "club": "Birmingham City",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 7,
+              "name": "Son Hwa-yeon",
+              "pos": "ATA",
+              "club": "Incheon Red Angels",
+              "cups": "2 Copas",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "nor",
+          "name": "Noruega",
+          "code": "NOR",
+          "ranking": "#13 FIFA",
+          "confed": "UEFA • Campeã 1995",
+          "coach": "Gemma Grainger",
+          "appearances": "10ª participação (100%)",
+          "bestResult": "Campeã (1995)",
+          "titles": 1,
+          "accent": "#EF4444",
+          "players": [
+            {
+              "num": 1,
+              "name": "Cecilie Fiskerstrand",
+              "pos": "GOL",
+              "club": "Fiorentina",
+              "cups": "3 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 6,
+              "name": "Maren Mjelde",
+              "pos": "ZAG",
+              "club": "Arna-Bjørnar",
+              "cups": "5 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 18,
+              "name": "Frida Maanum",
+              "pos": "MEI",
+              "club": "Arsenal",
+              "cups": "3 Copas",
+              "tone": "#EF4444"
+            },
+            {
+              "num": 11,
+              "name": "Guro Reiten",
+              "pos": "MEI",
+              "club": "Chelsea",
+              "cups": "3 Copas",
+              "tone": "#DC2626"
+            },
+            {
+              "num": 10,
+              "name": "Caroline Graham Hansen",
+              "pos": "ATA",
+              "club": "Barcelona",
+              "cups": "4 Copas",
+              "tone": "#B91C1C"
+            },
+            {
+              "num": 14,
+              "name": "Ada Hegerberg",
+              "pos": "ATA",
+              "club": "Lyon",
+              "cups": "3 Copas",
+              "tone": "#EF4444"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "F",
       "label": "Grupo F",
-      "teams": []
+      "teams": [
+        {
+          "id": "fra",
+          "name": "França",
+          "code": "FRA",
+          "ranking": "#6 FIFA",
+          "confed": "UEFA",
+          "coach": "Laurent Bonadei",
+          "appearances": "6ª participação",
+          "bestResult": "4º lugar (2011)",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 16,
+              "name": "Pauline Peyraud-Magnin",
+              "pos": "GOL",
+              "club": "Juventus",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 3,
+              "name": "Wendie Renard",
+              "pos": "ZAG",
+              "club": "Lyon",
+              "cups": "5 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 7,
+              "name": "Sakina Karchaoui",
+              "pos": "LAT",
+              "club": "Paris Saint-Germain",
+              "cups": "3 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 8,
+              "name": "Grace Geyoro",
+              "pos": "MEI",
+              "club": "Paris Saint-Germain",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 11,
+              "name": "Kadidiatou Diani",
+              "pos": "ATA",
+              "club": "Lyon",
+              "cups": "4 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 9,
+              "name": "Marie-Antoinette Katoto",
+              "pos": "ATA",
+              "club": "Paris Saint-Germain",
+              "cups": "1ª Copa",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "isl",
+          "name": "Islândia",
+          "code": "ISL",
+          "ranking": "#16 FIFA",
+          "confed": "UEFA",
+          "coach": "Thorsteinn Halldórsson",
+          "appearances": "1ª participação (Estreante)",
+          "bestResult": "Estreante em 2027",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Cecilía Rúnarsdóttir",
+              "pos": "GOL",
+              "club": "Inter de Milão",
+              "cups": "1ª Copa",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 4,
+              "name": "Glódís Perla Viggósdóttir",
+              "pos": "ZAG",
+              "club": "Bayern de Munique",
+              "cups": "1ª Copa",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 7,
+              "name": "Sara Björk Gunnarsdóttir",
+              "pos": "MEI",
+              "club": "AGF",
+              "cups": "1ª Copa",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 10,
+              "name": "Dagný Brynjarsdóttir",
+              "pos": "MEI",
+              "club": "West Ham",
+              "cups": "1ª Copa",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 23,
+              "name": "Sveindís Jane Jónsdóttir",
+              "pos": "ATA",
+              "club": "Wolfsburg",
+              "cups": "1ª Copa",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 15,
+              "name": "Karólína Lea Vilhjálmsdóttir",
+              "pos": "ATA",
+              "club": "Bayer Leverkusen",
+              "cups": "1ª Copa",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "cmr",
+          "name": "Camarões",
+          "code": "CMR",
+          "ranking": "#60 FIFA",
+          "confed": "CAF",
+          "coach": "Jean Baptiste Bisseck",
+          "appearances": "3ª participação",
+          "bestResult": "Oitavas de final (2015)",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Ange Bawou",
+              "pos": "GOL",
+              "club": "BIIK Shymkent",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 11,
+              "name": "Aurelle Awona",
+              "pos": "ZAG",
+              "club": "Brest",
+              "cups": "2 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 8,
+              "name": "Raissa Feudjio",
+              "pos": "MEI",
+              "club": "Tenerife",
+              "cups": "3 Copas",
+              "tone": "#10B981"
+            },
+            {
+              "num": 10,
+              "name": "Jeannette Yango",
+              "pos": "MEI",
+              "club": "Fleury",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 7,
+              "name": "Gabrielle Onguéné",
+              "pos": "ATA",
+              "club": "CSKA Moscou",
+              "cups": "3 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 18,
+              "name": "Ajara Nchout",
+              "pos": "ATA",
+              "club": "Inter de Milão",
+              "cups": "3 Copas",
+              "tone": "#10B981"
+            }
+          ]
+        },
+        {
+          "id": "jam",
+          "name": "Jamaica",
+          "code": "JAM",
+          "ranking": "#35 FIFA",
+          "confed": "CONCACAF",
+          "coach": "Hubert Busby Jr.",
+          "appearances": "3ª participação",
+          "bestResult": "Oitavas de final (2023)",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 13,
+              "name": "Rebecca Spencer",
+              "pos": "GOL",
+              "club": "Tottenham",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 17,
+              "name": "Allyson Swaby",
+              "pos": "ZAG",
+              "club": "Crystal Palace",
+              "cups": "3 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 14,
+              "name": "Deneisha Blackwood",
+              "pos": "LAT",
+              "club": "Cruz Azul",
+              "cups": "3 Copas",
+              "tone": "#10B981"
+            },
+            {
+              "num": 8,
+              "name": "Drew Spence",
+              "pos": "MEI",
+              "club": "Tottenham",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 11,
+              "name": "Khadija Shaw",
+              "pos": "ATA",
+              "club": "Manchester City",
+              "cups": "3 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 10,
+              "name": "Jody Brown",
+              "pos": "ATA",
+              "club": "Benfica",
+              "cups": "3 Copas",
+              "tone": "#10B981"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "G",
       "label": "Grupo G",
-      "teams": []
+      "teams": [
+        {
+          "id": "jpn",
+          "name": "Japão",
+          "code": "JPN",
+          "ranking": "#5 FIFA",
+          "confed": "AFC • Campeã 2011",
+          "coach": "Nils Nielsen",
+          "appearances": "10ª participação (100%)",
+          "bestResult": "Campeã (2011)",
+          "titles": 1,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Ayaka Yamashita",
+              "pos": "GOL",
+              "club": "Manchester City",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 4,
+              "name": "Saki Kumagai",
+              "pos": "ZAG",
+              "club": "Roma",
+              "cups": "5 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 2,
+              "name": "Risa Shimizu",
+              "pos": "LAT",
+              "club": "Manchester City",
+              "cups": "3 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 14,
+              "name": "Yui Hasegawa",
+              "pos": "MEI",
+              "club": "Manchester City",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 7,
+              "name": "Hinata Miyazawa",
+              "pos": "MEI",
+              "club": "Manchester United",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 15,
+              "name": "Aoba Fujino",
+              "pos": "ATA",
+              "club": "Manchester City",
+              "cups": "2 Copas",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "mex",
+          "name": "México",
+          "code": "MEX",
+          "ranking": "#28 FIFA",
+          "confed": "CONCACAF",
+          "coach": "Pedro López",
+          "appearances": "4ª participação",
+          "bestResult": "Fase de grupos",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Esthefanny Barreras",
+              "pos": "GOL",
+              "club": "Pachuca",
+              "cups": "1ª Copa",
+              "tone": "#059669"
+            },
+            {
+              "num": 4,
+              "name": "Rebeca Bernal",
+              "pos": "ZAG",
+              "club": "Monterrey",
+              "cups": "1ª Copa",
+              "tone": "#047857"
+            },
+            {
+              "num": 16,
+              "name": "Karla Nieto",
+              "pos": "MEI",
+              "club": "Pachuca",
+              "cups": "1ª Copa",
+              "tone": "#10B981"
+            },
+            {
+              "num": 10,
+              "name": "Jacqueline Ovalle",
+              "pos": "MEI",
+              "club": "Tigres UANL",
+              "cups": "1ª Copa",
+              "tone": "#059669"
+            },
+            {
+              "num": 9,
+              "name": "Charlyn Corral",
+              "pos": "ATA",
+              "club": "Pachuca",
+              "cups": "2 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 11,
+              "name": "Kiana Palacios",
+              "pos": "ATA",
+              "club": "América",
+              "cups": "1ª Copa",
+              "tone": "#10B981"
+            }
+          ]
+        },
+        {
+          "id": "ned",
+          "name": "Holanda",
+          "code": "HOL",
+          "ranking": "#9 FIFA",
+          "confed": "UEFA",
+          "coach": "Andries Jonker",
+          "appearances": "4ª participação",
+          "bestResult": "Vice-campeã (2019)",
+          "titles": 0,
+          "accent": "#F97316",
+          "players": [
+            {
+              "num": 1,
+              "name": "Daphne van Domselaar",
+              "pos": "GOL",
+              "club": "Arsenal",
+              "cups": "2 Copas",
+              "tone": "#EA580C"
+            },
+            {
+              "num": 8,
+              "name": "Sherida Spitse",
+              "pos": "ZAG",
+              "club": "Ajax",
+              "cups": "4 Copas",
+              "tone": "#C2410C"
+            },
+            {
+              "num": 14,
+              "name": "Jackie Groenen",
+              "pos": "MEI",
+              "club": "Paris Saint-Germain",
+              "cups": "3 Copas",
+              "tone": "#F97316"
+            },
+            {
+              "num": 10,
+              "name": "Daniëlle van de Donk",
+              "pos": "MEI",
+              "club": "Lyon",
+              "cups": "4 Copas",
+              "tone": "#EA580C"
+            },
+            {
+              "num": 9,
+              "name": "Vivianne Miedema",
+              "pos": "ATA",
+              "club": "Manchester City",
+              "cups": "3 Copas",
+              "tone": "#C2410C"
+            },
+            {
+              "num": 11,
+              "name": "Lineth Beerensteyn",
+              "pos": "ATA",
+              "club": "Wolfsburg",
+              "cups": "3 Copas",
+              "tone": "#F97316"
+            }
+          ]
+        },
+        {
+          "id": "alg",
+          "name": "Argélia",
+          "code": "ARG",
+          "ranking": "#73 FIFA",
+          "confed": "CAF",
+          "coach": "Farid Benstiti",
+          "appearances": "1ª participação (Estreante)",
+          "bestResult": "Estreante em 2027",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 16,
+              "name": "Chloé N’Gazi",
+              "pos": "GOL",
+              "club": "Marseille",
+              "cups": "1ª Copa",
+              "tone": "#059669"
+            },
+            {
+              "num": 4,
+              "name": "Morgane Belkhiter",
+              "pos": "ZAG",
+              "club": "Saint-Étienne",
+              "cups": "1ª Copa",
+              "tone": "#047857"
+            },
+            {
+              "num": 10,
+              "name": "Lina Boussaha",
+              "pos": "MEI",
+              "club": "Al-Hilal",
+              "cups": "1ª Copa",
+              "tone": "#10B981"
+            },
+            {
+              "num": 8,
+              "name": "Ghoutia Karchouni",
+              "pos": "MEI",
+              "club": "Inter de Milão",
+              "cups": "1ª Copa",
+              "tone": "#059669"
+            },
+            {
+              "num": 11,
+              "name": "Inès Boutaleb",
+              "pos": "ATA",
+              "club": "Metz",
+              "cups": "1ª Copa",
+              "tone": "#047857"
+            },
+            {
+              "num": 19,
+              "name": "Naïma Bouhani",
+              "pos": "ATA",
+              "club": "Montpellier",
+              "cups": "1ª Copa",
+              "tone": "#10B981"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "H",
       "label": "Grupo H",
-      "teams": []
+      "teams": [
+        {
+          "id": "usa",
+          "name": "Estados Unidos",
+          "code": "EUA",
+          "ranking": "#4 FIFA",
+          "confed": "CONCACAF • Tetracampeã",
+          "coach": "Emma Hayes",
+          "appearances": "10ª participação (100%)",
+          "bestResult": "4x Campeã (91, 99, 15, 19)",
+          "titles": 4,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Alyssa Naeher",
+              "pos": "GOL",
+              "club": "Chicago Red Stars",
+              "cups": "4 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 4,
+              "name": "Naomi Girma",
+              "pos": "ZAG",
+              "club": "Chelsea",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 2,
+              "name": "Emily Fox",
+              "pos": "LAT",
+              "club": "Arsenal",
+              "cups": "2 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 10,
+              "name": "Lindsey Horan",
+              "pos": "MEI",
+              "club": "Lyon",
+              "cups": "3 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 9,
+              "name": "Sophia Wilson",
+              "pos": "ATA",
+              "club": "Portland Thorns",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 11,
+              "name": "Trinity Rodman",
+              "pos": "ATA",
+              "club": "Washington Spirit",
+              "cups": "2 Copas",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "phi",
+          "name": "Filipinas",
+          "code": "FIL",
+          "ranking": "#39 FIFA",
+          "confed": "AFC",
+          "coach": "Mark Torcaso",
+          "appearances": "2ª participação",
+          "bestResult": "Fase de grupos (2023)",
+          "titles": 0,
+          "accent": "#3B82F6",
+          "players": [
+            {
+              "num": 1,
+              "name": "Olivia McDaniel",
+              "pos": "GOL",
+              "club": "Santos Laguna",
+              "cups": "2 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 5,
+              "name": "Hali Long",
+              "pos": "ZAG",
+              "club": "Kaya-Iloilo",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 13,
+              "name": "Angela Beard",
+              "pos": "LAT",
+              "club": "Linköping",
+              "cups": "2 Copas",
+              "tone": "#3B82F6"
+            },
+            {
+              "num": 4,
+              "name": "Jaclyn Sawicki",
+              "pos": "MEI",
+              "club": "Calgary Wild",
+              "cups": "2 Copas",
+              "tone": "#2563EB"
+            },
+            {
+              "num": 8,
+              "name": "Sara Eggesvik",
+              "pos": "MEI",
+              "club": "Western United",
+              "cups": "2 Copas",
+              "tone": "#1D4ED8"
+            },
+            {
+              "num": 7,
+              "name": "Sarina Bolden",
+              "pos": "ATA",
+              "club": "Como",
+              "cups": "2 Copas",
+              "tone": "#3B82F6"
+            }
+          ]
+        },
+        {
+          "id": "irl",
+          "name": "Irlanda",
+          "code": "IRL",
+          "ranking": "#17 FIFA",
+          "confed": "UEFA",
+          "coach": "Carla Ward",
+          "appearances": "2ª participação",
+          "bestResult": "Fase de grupos (2023)",
+          "titles": 0,
+          "accent": "#10B981",
+          "players": [
+            {
+              "num": 1,
+              "name": "Courtney Brosnan",
+              "pos": "GOL",
+              "club": "Everton",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 4,
+              "name": "Louise Quinn",
+              "pos": "ZAG",
+              "club": "Birmingham City",
+              "cups": "2 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 11,
+              "name": "Katie McCabe",
+              "pos": "LAT",
+              "club": "Arsenal",
+              "cups": "2 Copas",
+              "tone": "#10B981"
+            },
+            {
+              "num": 10,
+              "name": "Denise O’Sullivan",
+              "pos": "MEI",
+              "club": "North Carolina Courage",
+              "cups": "2 Copas",
+              "tone": "#059669"
+            },
+            {
+              "num": 18,
+              "name": "Kyra Carusa",
+              "pos": "ATA",
+              "club": "San Diego Wave",
+              "cups": "2 Copas",
+              "tone": "#047857"
+            },
+            {
+              "num": 9,
+              "name": "Amber Barrett",
+              "pos": "ATA",
+              "club": "Standard Liège",
+              "cups": "2 Copas",
+              "tone": "#10B981"
+            }
+          ]
+        },
+        {
+          "id": "swe",
+          "name": "Suécia",
+          "code": "SUE",
+          "ranking": "#10 FIFA",
+          "confed": "UEFA",
+          "coach": "Peter Gerhardsson",
+          "appearances": "10ª participação (100%)",
+          "bestResult": "Vice-campeã (2003)",
+          "titles": 0,
+          "accent": "#F59E0B",
+          "players": [
+            {
+              "num": 1,
+              "name": "Zecira Musovic",
+              "pos": "GOL",
+              "club": "Chelsea",
+              "cups": "3 Copas",
+              "tone": "#D97706"
+            },
+            {
+              "num": 6,
+              "name": "Magdalena Eriksson",
+              "pos": "ZAG",
+              "club": "Bayern de Munique",
+              "cups": "3 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 16,
+              "name": "Filippa Angeldahl",
+              "pos": "MEI",
+              "club": "Real Madrid",
+              "cups": "2 Copas",
+              "tone": "#F59E0B"
+            },
+            {
+              "num": 9,
+              "name": "Kosovare Asllani",
+              "pos": "MEI",
+              "club": "London City",
+              "cups": "5 Copas",
+              "tone": "#D97706"
+            },
+            {
+              "num": 11,
+              "name": "Stina Blackstenius",
+              "pos": "ATA",
+              "club": "Arsenal",
+              "cups": "3 Copas",
+              "tone": "#B45309"
+            },
+            {
+              "num": 18,
+              "name": "Fridolina Rolfö",
+              "pos": "ATA",
+              "club": "Barcelona",
+              "cups": "3 Copas",
+              "tone": "#F59E0B"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "sedes": []
+  "sedes": [
+    {
+      "id": "rio",
+      "city": "Rio de Janeiro",
+      "uf": "RJ",
+      "stadium": "Estádio do Maracanã",
+      "capacity": "73.139",
+      "totalMatches": 8,
+      "highlight": "Abertura e Final",
+      "stages": "Abertura • Fase de Grupos • Oitavas • Quartas • Final",
+      "matches": [
+        {
+          "date": "24/06/2027",
+          "time": "17:00",
+          "stage": "Abertura • Grupo A",
+          "sides": [
+            "Brasil",
+            "Nova Zelândia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "27/06/2027",
+          "time": "16:00",
+          "stage": "Grupo C",
+          "sides": [
+            "Espanha",
+            "Austrália"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "30/06/2027",
+          "time": "20:00",
+          "stage": "Grupo E",
+          "sides": [
+            "Alemanha",
+            "Coreia do Sul"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "03/07/2027",
+          "time": "17:00",
+          "stage": "Grupo A",
+          "sides": [
+            "Brasil",
+            "Coreia do Norte"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "06/07/2027",
+          "time": "20:00",
+          "stage": "Grupo G",
+          "sides": [
+            "Japão",
+            "Holanda"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "11/07/2027",
+          "time": "17:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo A",
+            "2º Grupo B"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "17/07/2027",
+          "time": "17:00",
+          "stage": "Quartas de Final",
+          "sides": [
+            "Vencedor O5",
+            "Vencedor O6"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "25/07/2027",
+          "time": "16:00",
+          "stage": "Grande Final",
+          "sides": [
+            "Vencedor SF1",
+            "Vencedor SF2"
+          ],
+          "status": "Confirmado"
+        }
+      ]
+    },
+    {
+      "id": "sp",
+      "city": "São Paulo",
+      "uf": "SP",
+      "stadium": "Neo Química Arena",
+      "capacity": "48.905",
+      "totalMatches": 8,
+      "highlight": "Semifinal",
+      "stages": "Fase de Grupos • Oitavas • Quartas • Semifinal",
+      "matches": [
+        {
+          "date": "25/06/2027",
+          "time": "16:00",
+          "stage": "Grupo B",
+          "sides": [
+            "Inglaterra",
+            "Marrocos"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "28/06/2027",
+          "time": "20:00",
+          "stage": "Grupo D",
+          "sides": [
+            "Canadá",
+            "China"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "01/07/2027",
+          "time": "17:00",
+          "stage": "Grupo B",
+          "sides": [
+            "Colômbia",
+            "Dinamarca"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "04/07/2027",
+          "time": "16:00",
+          "stage": "Grupo F",
+          "sides": [
+            "França",
+            "Islândia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "07/07/2027",
+          "time": "20:00",
+          "stage": "Grupo H",
+          "sides": [
+            "Estados Unidos",
+            "Suécia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "12/07/2027",
+          "time": "20:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo C",
+            "2º Grupo D"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "16/07/2027",
+          "time": "20:00",
+          "stage": "Quartas de Final",
+          "sides": [
+            "Vencedor O1",
+            "Vencedor O2"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "21/07/2027",
+          "time": "20:00",
+          "stage": "Semifinal 2",
+          "sides": [
+            "Vencedor Q3",
+            "Vencedor Q4"
+          ],
+          "status": "Confirmado"
+        }
+      ]
+    },
+    {
+      "id": "bh",
+      "city": "Belo Horizonte",
+      "uf": "MG",
+      "stadium": "Estádio Mineirão",
+      "capacity": "61.927",
+      "totalMatches": 8,
+      "highlight": "Semifinal",
+      "stages": "Fase de Grupos • Oitavas • Quartas • Semifinal",
+      "matches": [
+        {
+          "date": "25/06/2027",
+          "time": "20:00",
+          "stage": "Grupo A",
+          "sides": [
+            "Coreia do Norte",
+            "AUT/SLV"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "29/06/2027",
+          "time": "17:00",
+          "stage": "Grupo C",
+          "sides": [
+            "Malawi",
+            "Argentina"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "02/07/2027",
+          "time": "20:00",
+          "stage": "Grupo E",
+          "sides": [
+            "HAI/GHA",
+            "Noruega"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "05/07/2027",
+          "time": "17:00",
+          "stage": "Grupo D",
+          "sides": [
+            "Itália",
+            "VEN/AFS"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "08/07/2027",
+          "time": "16:00",
+          "stage": "Grupo G",
+          "sides": [
+            "México",
+            "Argélia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "13/07/2027",
+          "time": "17:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo E",
+            "2º Grupo F"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "17/07/2027",
+          "time": "21:00",
+          "stage": "Quartas de Final",
+          "sides": [
+            "Vencedor O7",
+            "Vencedor O8"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "20/07/2027",
+          "time": "20:00",
+          "stage": "Semifinal 1",
+          "sides": [
+            "Vencedor Q1",
+            "Vencedor Q2"
+          ],
+          "status": "Confirmado"
+        }
+      ]
+    },
+    {
+      "id": "bsb",
+      "city": "Brasília",
+      "uf": "DF",
+      "stadium": "Estádio Nacional Mané Garrincha",
+      "capacity": "69.910",
+      "totalMatches": 8,
+      "highlight": "Disputa de 3º Lugar",
+      "stages": "Fase de Grupos • Oitavas • Quartas • 3º Lugar",
+      "matches": [
+        {
+          "date": "26/06/2027",
+          "time": "17:00",
+          "stage": "Grupo D",
+          "sides": [
+            "Itália",
+            "VEN/AFS"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "29/06/2027",
+          "time": "20:00",
+          "stage": "Grupo A",
+          "sides": [
+            "Brasil",
+            "AUT/SLV"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "02/07/2027",
+          "time": "16:00",
+          "stage": "Grupo F",
+          "sides": [
+            "Camarões",
+            "Jamaica"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "05/07/2027",
+          "time": "20:00",
+          "stage": "Grupo B",
+          "sides": [
+            "Inglaterra",
+            "Colômbia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "08/07/2027",
+          "time": "20:00",
+          "stage": "Grupo H",
+          "sides": [
+            "Filipinas",
+            "Irlanda"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "14/07/2027",
+          "time": "17:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo G",
+            "2º Grupo H"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "16/07/2027",
+          "time": "16:00",
+          "stage": "Quartas de Final",
+          "sides": [
+            "Vencedor O3",
+            "Vencedor O4"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "24/07/2027",
+          "time": "16:00",
+          "stage": "Disputa de 3º Lugar",
+          "sides": [
+            "Perdedor SF1",
+            "Perdedor SF2"
+          ],
+          "status": "Confirmado"
+        }
+      ]
+    },
+    {
+      "id": "for",
+      "city": "Fortaleza",
+      "uf": "CE",
+      "stadium": "Arena Castelão",
+      "capacity": "60.342",
+      "totalMatches": 8,
+      "highlight": "Oitavas de Final",
+      "stages": "Fase de Grupos • Oitavas de Final",
+      "matches": [
+        {
+          "date": "26/06/2027",
+          "time": "20:00",
+          "stage": "Grupo E",
+          "sides": [
+            "Alemanha",
+            "HAI/GHA"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "30/06/2027",
+          "time": "16:00",
+          "stage": "Grupo B",
+          "sides": [
+            "Marrocos",
+            "Dinamarca"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "03/07/2027",
+          "time": "20:00",
+          "stage": "Grupo G",
+          "sides": [
+            "Japão",
+            "Argélia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "06/07/2027",
+          "time": "16:00",
+          "stage": "Grupo C",
+          "sides": [
+            "Espanha",
+            "Argentina"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "09/07/2027",
+          "time": "17:00",
+          "stage": "Grupo E",
+          "sides": [
+            "Coreia do Sul",
+            "Noruega"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "11/07/2027",
+          "time": "21:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo B",
+            "2º Grupo A"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "14/07/2027",
+          "time": "21:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo H",
+            "2º Grupo G"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "15/07/2027",
+          "time": "17:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        }
+      ]
+    },
+    {
+      "id": "poa",
+      "city": "Porto Alegre",
+      "uf": "RS",
+      "stadium": "Estádio Beira-Rio",
+      "capacity": "50.848",
+      "totalMatches": 8,
+      "highlight": "Oitavas de Final",
+      "stages": "Fase de Grupos • Oitavas de Final",
+      "matches": [
+        {
+          "date": "27/06/2027",
+          "time": "19:00",
+          "stage": "Grupo F",
+          "sides": [
+            "França",
+            "Camarões"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "01/07/2027",
+          "time": "20:00",
+          "stage": "Grupo D",
+          "sides": [
+            "Canadá",
+            "Itália"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "04/07/2027",
+          "time": "20:00",
+          "stage": "Grupo H",
+          "sides": [
+            "Estados Unidos",
+            "Filipinas"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "07/07/2027",
+          "time": "16:00",
+          "stage": "Grupo A",
+          "sides": [
+            "Nova Zelândia",
+            "Coreia do Norte"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "09/07/2027",
+          "time": "20:00",
+          "stage": "Grupo F",
+          "sides": [
+            "França",
+            "Jamaica"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "12/07/2027",
+          "time": "16:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo D",
+            "2º Grupo C"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "13/07/2027",
+          "time": "21:00",
+          "stage": "Oitavas de Final",
+          "sides": [
+            "1º Grupo F",
+            "2º Grupo E"
+          ],
+          "status": "Mata-mata"
+        },
+        {
+          "date": "15/07/2027",
+          "time": "20:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        }
+      ]
+    },
+    {
+      "id": "rec",
+      "city": "Recife",
+      "uf": "PE",
+      "stadium": "Arena de Pernambuco",
+      "capacity": "45.440",
+      "totalMatches": 8,
+      "highlight": "Fase de Grupos & Oitavas",
+      "stages": "Fase de Grupos • Oitavas de Final",
+      "matches": [
+        {
+          "date": "28/06/2027",
+          "time": "16:00",
+          "stage": "Grupo G",
+          "sides": [
+            "Japão",
+            "México"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "01/07/2027",
+          "time": "14:00",
+          "stage": "Grupo C",
+          "sides": [
+            "Austrália",
+            "Malawi"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "04/07/2027",
+          "time": "14:00",
+          "stage": "Grupo E",
+          "sides": [
+            "Alemanha",
+            "Noruega"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "07/07/2027",
+          "time": "14:00",
+          "stage": "Grupo D",
+          "sides": [
+            "Canadá",
+            "VEN/AFS"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "10/07/2027",
+          "time": "17:00",
+          "stage": "Grupo H",
+          "sides": [
+            "Irlanda",
+            "Suécia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "12/07/2027",
+          "time": "14:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "14/07/2027",
+          "time": "14:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "15/07/2027",
+          "time": "14:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        }
+      ]
+    },
+    {
+      "id": "ssa",
+      "city": "Salvador",
+      "uf": "BA",
+      "stadium": "Arena Fonte Nova",
+      "capacity": "47.915",
+      "totalMatches": 8,
+      "highlight": "Fase de Grupos & Oitavas",
+      "stages": "Fase de Grupos • Oitavas de Final",
+      "matches": [
+        {
+          "date": "28/06/2027",
+          "time": "17:00",
+          "stage": "Grupo H",
+          "sides": [
+            "Estados Unidos",
+            "Irlanda"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "02/07/2027",
+          "time": "14:00",
+          "stage": "Grupo A",
+          "sides": [
+            "Nova Zelândia",
+            "AUT/SLV"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "05/07/2027",
+          "time": "14:00",
+          "stage": "Grupo F",
+          "sides": [
+            "Islândia",
+            "Jamaica"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "08/07/2027",
+          "time": "14:00",
+          "stage": "Grupo B",
+          "sides": [
+            "Marrocos",
+            "Colômbia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "10/07/2027",
+          "time": "20:00",
+          "stage": "Grupo G",
+          "sides": [
+            "Holanda",
+            "Argélia"
+          ],
+          "status": "Confirmado"
+        },
+        {
+          "date": "11/07/2027",
+          "time": "14:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "13/07/2027",
+          "time": "14:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        },
+        {
+          "date": "15/07/2027",
+          "time": "16:00",
+          "stage": "Fase Final",
+          "sides": [
+            "Partida programada FIFA"
+          ],
+          "status": "A definir"
+        }
+      ]
+    }
+  ]
 }
