@@ -300,6 +300,47 @@
       "runnerUp": "10ª edição"
     }
   ],
-  "grupos": [],
+  "grupos": [
+    {
+      "id": "A",
+      "label": "Grupo A",
+      "teams": []
+    },
+    {
+      "id": "B",
+      "label": "Grupo B",
+      "teams": []
+    },
+    {
+      "id": "C",
+      "label": "Grupo C",
+      "teams": []
+    },
+    {
+      "id": "D",
+      "label": "Grupo D",
+      "teams": []
+    },
+    {
+      "id": "E",
+      "label": "Grupo E",
+      "teams": []
+    },
+    {
+      "id": "F",
+      "label": "Grupo F",
+      "teams": []
+    },
+    {
+      "id": "G",
+      "label": "Grupo G",
+      "teams": []
+    },
+    {
+      "id": "H",
+      "label": "Grupo H",
+      "teams": []
+    }
+  ],
   "sedes": []
 }
