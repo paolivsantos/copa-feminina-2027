@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Copa do Mundo Feminina 2027 — Guia Interativo</title>
+  <title>Guia Interativo: Copa do Mundo Feminina 2027</title>
   <style>
     :root {
-      --bg: #f6f8fa;
-      --surface: #ffffff;
-      --surface-alt: #f0f4f8;
-      --text: #14213d;
-      --muted: #5c6b7a;
-      --border: #dce3ea;
-      --primary: #0b6e4f;
-      --primary-light: #e6f4ef;
-      --accent: #f4b400;
-      --accent-dark: #9a6e00;
-      --danger: #b42318;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(20, 33, 61, 0.06);
+      --bg: #070b12;
+      --panel: #0d1420;
+      --panel-2: #121c2c;
+      --text: #eef3f8;
+      --muted: #8fa0b5;
+      --border: rgba(148, 173, 204, 0.16);
+      --brand: #0ea66b;
+      --brand-strong: #098b59;
+      --brand-soft: rgba(14, 166, 107, 0.16);
+      --amber: #f5b727;
+      --amber-soft: rgba(245, 183, 39, 0.14);
+      --danger: #f97066;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -35,19 +36,281 @@
       overflow-x: hidden;
     }
 
-    .widget {
+    .wrap {
       max-width: 1100px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #0b6e4f 0%, #074c36 100%);
-      color: #fff;
+    .topbar {
+      background: linear-gradient(180deg, #0f1726 0%, #0a101b 100%);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .trophy-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-soft);
+      border: 1px solid rgba(14, 166, 107, 0.35);
+      color: #34d399;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .trophy-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 2px #0d1420;
+    }
+
+    .topbar h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .topbar .sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .kpis-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .kpi-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-pill strong {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .kpi-pill.accent strong { color: #34d399; }
+    .kpi-pill.gold strong { color: var(--amber); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: rgba(148, 173, 204, 0.35);
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
+    }
+
+    .brasil-hero {
+      border-color: rgba(14, 166, 107, 0.35);
+      background: linear-gradient(180deg, rgba(14, 166, 107, 0.08) 0%, var(--panel) 55%);
+    }
+
+    .brasil-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brasil-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .flag-badge {
+      width: 44px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #009c3b 0%, #006b29 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .brasil-title-row h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .tag-host {
+      background: var(--brand-soft);
+      color: #34d399;
+      border: 1px solid rgba(14, 166, 107, 0.35);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .brasil-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .brasil-meta strong {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-strong);
+    }
+
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      text-align: center;
+    }
+
+    .kpi-box .lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-box .val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--amber);
+    }
+
+    .kpi-box .val.green {
+      color: #34d399;
+    }
+
+    .opening-card {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -55,81 +318,106 @@
       gap: 12px;
     }
 
-    .hero h1 {
-      font-size: 1.35rem;
+    .opening-tag {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 183, 39, 0.35);
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      padding: 4px 9px;
+      border-radius: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    .hero p {
-      font-size: 0.9rem;
-      opacity: 0.92;
-      margin-top: 4px;
-    }
-
-    .badge-status {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      white-space: nowrap;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: thin;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .panel {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .panel h2 {
+    .opening-match {
       font-size: 1.15rem;
-      margin-bottom: 12px;
-      color: var(--text);
+      font-weight: 800;
+      margin-top: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .opening-match span.vs {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .opening-venue {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(148, 173, 204, 0.09);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill.ok {
+      background: var(--brand-soft);
+      color: #34d399;
+      border: 1px solid rgba(14, 166, 107, 0.35);
+    }
+
+    .pill.pending {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
     }
 
     .grid-2 {
@@ -144,208 +432,130 @@
       gap: 12px;
     }
 
-    .card {
-      background: var(--surface-alt);
+    .subcard {
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 14px;
     }
 
-    .card.highlight {
-      background: #fff9e6;
-      border-color: #f3d26a;
-    }
-
-    .card h3 {
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-      color: var(--primary);
-    }
-
-    .card.highlight h3 {
-      color: var(--accent-dark);
-    }
-
-    .card p, .card li {
+    .subcard h4 {
       font-size: 0.88rem;
-      color: var(--text);
+      color: #34d399;
+      margin-bottom: 6px;
     }
 
-    .card ul {
+    .subcard ul {
       padding-left: 18px;
-      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--text);
     }
 
     .controls {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
       align-items: center;
     }
 
     select, input[type="search"] {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-      background: #fff;
+      background: var(--panel-2);
       color: var(--text);
-      min-width: 190px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      min-width: 200px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th, td {
-      padding: 9px 11px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .pill.warn {
-      background: #fff4d6;
-      color: var(--accent-dark);
-    }
-
-    .pill.muted {
-      background: #eef2f6;
-      color: var(--muted);
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .stat .label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .stat .value {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .diff-up { color: #0b6e4f; font-weight: 700; }
+    .diff-up { color: #34d399; font-weight: 700; }
     .diff-down { color: var(--danger); font-weight: 700; }
     .diff-eq { color: var(--muted); }
 
-    .loading, .empty {
-      text-align: center;
-      padding: 24px;
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
       color: var(--muted);
-      font-size: 0.9rem;
+      padding: 4px 2px;
     }
 
-    .footer-note {
-      margin-top: 12px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: right;
+    .status-chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #34d399;
+      font-weight: 600;
     }
 
-    @media (max-width: 720px) {
-      .grid-2, .grid-3, .meta-grid {
+    @media (max-width: 760px) {
+      .kpi-grid-3, .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
-      .widget {
+      .wrap {
         padding: 10px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="widget">
-    <header class="hero">
-      <div>
-        <h1 id="hero-title">Copa do Mundo Feminina FIFA 2027</h1>
-        <p id="hero-subtitle">Brasil • 24/06/2027 a 25/07/2027</p>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="trophy-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+          <span class="trophy-dot"></span>
+        </div>
+        <div>
+          <h1 id="hero-title">Guia Interativo: Copa do Mundo Feminina 2027</h1>
+          <div class="sub">
+            <span class="dot-live"></span>
+            <span id="hero-sub">Brasil • 24 de junho a 25 de julho de 2027</span>
+          </div>
+        </div>
       </div>
-      <span id="data-status" class="badge-status">Carregando dados...</span>
+
+      <div class="kpis-top">
+        <div class="kpi-pill"><strong>32</strong> Seleções</div>
+        <div class="kpi-pill accent"><strong>8</strong> Sedes</div>
+        <div class="kpi-pill gold"><strong>64</strong> Jogos</div>
+      </div>
     </header>
 
-    <nav class="tabs" role="tablist" aria-label="Seções do infográfico">
+    <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="brasil">Brasil na Copa</button>
-      <button class="tab-btn" data-tab="sedes">Sedes & Jogos</button>
-      <button class="tab-btn" data-tab="selecoes">Seleções & Elencos</button>
-      <button class="tab-btn" data-tab="regras">Regras & Formato</button>
+      <button class="tab-btn" data-tab="sedes">Sedes &amp; Jogos</button>
+      <button class="tab-btn" data-tab="selecoes">Seleções &amp; Elencos</button>
+      <button class="tab-btn" data-tab="regras">Regras &amp; Formato</button>
       <button class="tab-btn" data-tab="campeas">Quadro de Campeãs</button>
       <button class="tab-btn" data-tab="ranking">Ranking FIFA</button>
     </nav>
 
     <main>
-      <section id="tab-brasil" class="panel active">
-        <div class="loading">Carregando dados do Brasil...</div>
-      </section>
-
-      <section id="tab-sedes" class="panel">
-        <div class="loading">Carregando sedes e jogos...</div>
-      </section>
-
-      <section id="tab-selecoes" class="panel">
-        <div class="loading">Carregando grupos e elencos...</div>
-      </section>
-
-      <section id="tab-regras" class="panel">
-        <div class="loading">Carregando regras e formato...</div>
-      </section>
-
-      <section id="tab-campeas" class="panel">
-        <div class="loading">Carregando quadro de campeãs...</div>
-      </section>
-
-      <section id="tab-ranking" class="panel">
-        <div class="loading">Carregando Ranking FIFA...</div>
-      </section>
+      <section id="tab-brasil" class="panel active"></section>
+      <section id="tab-sedes" class="panel"></section>
+      <section id="tab-selecoes" class="panel"></section>
+      <section id="tab-regras" class="panel"></section>
+      <section id="tab-campeas" class="panel"></section>
+      <section id="tab-ranking" class="panel"></section>
     </main>
 
-    <p class="footer-note" id="footer-note">Fonte: dados_copa_2027.json (paolivsantos/copa-feminina-2027)</p>
+    <footer class="footer-bar">
+      <span>Fonte: dados_copa_2027.json (paolivsantos/copa-feminina-2027)</span>
+      <span id="live-status" class="status-chip">Carregando dados...</span>
+    </footer>
   </div>
 
   <script>
@@ -354,13 +564,18 @@
 
     const DEFAULT_DATA = {
       meta: {
-        torneio: "Copa do Mundo Feminina FIFA 2027",
+        torneio: "Guia Interativo: Copa do Mundo Feminina 2027",
         sede: "Brasil",
-        periodo: "24/06/2027 a 25/07/2027",
+        periodo: "24 de junho a 25 de julho de 2027",
         ranking_ref: "07/12/2026",
         ranking_proxima: "08/03/2027"
       },
-      brasil_cenario: {
+      brasil_info: {
+        grupo: "Grupo A • País-sede",
+        tecnico: "Arthur Elias",
+        ranking: "#7 FIFA",
+        participacoes: "10ª (100%)",
+        melhor_marca: "Vice (2007)",
         primeiro_lugar: "Enfrenta o 2º do Grupo B em 11/07/2027 (17:00), no Maracanã.",
         segundo_lugar: "Enfrenta o 1º do Grupo B em 11/07/2027 (21:00), na Arena Castelão."
       },
@@ -389,414 +604,413 @@
       fifa_ranking: []
     };
 
-    let DADOS = { ...DEFAULT_DATA };
+    let DADOS = structuredClone(DEFAULT_DATA);
 
-    function esc(value) {
-      return String(value ?? "")
+    function esc(v) {
+      return String(v ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function mesclarDadosCopa(base, remoto) {
-      if (!remoto || typeof remoto !== "object") return base;
+    function mergeData(base, remote) {
+      if (!remote || typeof remote !== "object") return base;
       return {
         ...base,
-        ...remoto,
-        meta: { ...(base.meta || {}), ...(remoto.meta || {}) },
-        regras: { ...(base.regras || {}), ...(remoto.regras || {}) },
-        brasil_cenario: { ...(base.brasil_cenario || {}), ...(remoto.brasil_cenario || {}) },
-        grupos: Array.isArray(remoto.grupos) && remoto.grupos.length ? remoto.grupos : base.grupos,
-        sedes: Array.isArray(remoto.sedes) && remoto.sedes.length ? remoto.sedes : base.sedes,
-        campeoes: Array.isArray(remoto.campeoes) && remoto.campeoes.length ? remoto.campeoes : base.campeoes,
-        edicoes: Array.isArray(remoto.edicoes) && remoto.edicoes.length ? remoto.edicoes : base.edicoes,
-        fifa_ranking: Array.isArray(remoto.fifa_ranking) && remoto.fifa_ranking.length ? remoto.fifa_ranking : base.fifa_ranking
+        ...remote,
+        meta: { ...(base.meta || {}), ...(remote.meta || {}) },
+        brasil_info: {
+          ...(base.brasil_info || {}),
+          ...(remote.brasil_cenario || {}),
+          ...(remote.brasil_info || {})
+        },
+        regras: { ...(base.regras || {}), ...(remote.regras || {}) },
+        grupos: Array.isArray(remote.grupos) && remote.grupos.length ? remote.grupos : base.grupos,
+        sedes: Array.isArray(remote.sedes) && remote.sedes.length ? remote.sedes : base.sedes,
+        campeoes: Array.isArray(remote.campeoes) && remote.campeoes.length ? remote.campeoes : base.campeoes,
+        edicoes: Array.isArray(remote.edicoes) && remote.edicoes.length ? remote.edicoes : base.edicoes,
+        fifa_ranking: Array.isArray(remote.fifa_ranking) && remote.fifa_ranking.length ? remote.fifa_ranking : base.fifa_ranking
       };
     }
 
-    async function carregarDadosCopa() {
-      const urls = [`${JSON_URL}?t=${Date.now()}`, FALLBACK_URL];
-      const statusEl = document.getElementById("data-status");
-
-      for (const url of urls) {
+    async function loadData() {
+      const chip = document.getElementById("live-status");
+      for (const url of [`${JSON_URL}?t=${Date.now()}`, FALLBACK_URL]) {
         try {
-          const resp = await fetch(url, { cache: "no-store" });
-          if (!resp.ok) continue;
-          const remoto = await resp.json();
-          DADOS = mesclarDadosCopa(DEFAULT_DATA, remoto);
-          statusEl.textContent = url.startsWith("http") ? "Dados ao vivo • GitHub" : "Dados locais (fallback)";
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const json = await res.json();
+          DADOS = mergeData(DEFAULT_DATA, json);
+          chip.textContent = url.startsWith("http") ? "Ao vivo • GitHub" : "Fallback local";
           return;
-        } catch (err) {
-          console.warn("Falha ao buscar JSON em:", url, err);
+        } catch (e) {
+          console.warn("Falha ao carregar JSON:", url, e);
         }
       }
-
-      statusEl.textContent = "Usando fallback local";
+      chip.textContent = "Fallback embutido";
     }
 
-    function renderHero() {
-      const meta = DADOS.meta || {};
-      document.getElementById("hero-title").textContent = meta.torneio || "Copa do Mundo Feminina FIFA 2027";
-      document.getElementById("hero-subtitle").textContent = `${meta.sede || "Brasil"} • ${meta.periodo || "24/06/2027 a 25/07/2027"}`;
+    function openTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+      sendHeight();
     }
 
     function renderBrasil() {
       const el = document.getElementById("tab-brasil");
-      const cenario = DADOS.brasil_cenario || {};
-      const jogosBrasil = [];
+      const info = DADOS.brasil_info || {};
+      const jogos = [];
 
       (DADOS.sedes || []).forEach((sede) => {
         (sede.matches || []).forEach((m) => {
           const sides = Array.isArray(m.sides) ? m.sides : [];
           if (sides.some((s) => String(s).trim().toLowerCase() === "brasil")) {
-            jogosBrasil.push({
+            jogos.push({
               date: m.date || "",
               time: m.time || "",
               stage: m.stage || "",
-              confronto: sides.join(" x "),
-              sede: `${sede.city || ""} (${sede.uf || ""}) — ${sede.stadium || ""}`,
+              sides,
+              venue: `${sede.city || ""} (${sede.uf || ""}) • ${sede.stadium || ""}`,
               status: m.status || "A definir"
             });
           }
         });
       });
 
-      const jogosHtml = jogosBrasil.length
-        ? `<div class="table-wrap"><table>
-            <thead><tr><th>Data</th><th>Hora</th><th>Fase</th><th>Confronto</th><th>Sede</th><th>Status</th></tr></thead>
-            <tbody>
-              ${jogosBrasil.map((j) => `
-                <tr>
-                  <td>${esc(j.date)}</td>
-                  <td>${esc(j.time)}</td>
-                  <td>${esc(j.stage)}</td>
-                  <td><strong>${esc(j.confronto)}</strong></td>
-                  <td>${esc(j.sede)}</td>
-                  <td><span class="pill ${j.status === "Confirmado" ? "" : "warn"}">${esc(j.status)}</span></td>
-                </tr>`).join("")}
-            </tbody>
-          </table></div>`
-        : `<p class="empty">Nenhum jogo do Brasil encontrado nas sedes do JSON.</p>`;
+      const abertura = jogos[0] || {
+        date: "24/06/2027",
+        time: "17:00",
+        sides: ["Brasil", "Nova Zelândia"],
+        venue: "Rio de Janeiro (RJ) — Estádio do Maracanã"
+      };
 
       el.innerHTML = `
-        <h2>Brasil na Copa</h2>
-        <div class="grid-2" style="margin-bottom: 14px;">
-          <div class="card highlight">
-            <h3>Se avançar em 1º do Grupo A</h3>
-            <p>${esc(cenario.primeiro_lugar)}</p>
+        <div class="card brasil-hero">
+          <div class="brasil-top">
+            <div>
+              <div class="brasil-title-row">
+                <div class="flag-badge">🇧🇷</div>
+                <h2>Brasil na Copa 2027</h2>
+                <span class="tag-host">${esc(info.grupo || "Grupo A • País-sede")}</span>
+              </div>
+              <div class="brasil-meta">
+                ${esc(info.ranking || "#7 FIFA")} • Técnico: <strong>${esc(info.tecnico || "Arthur Elias")}</strong> • ${esc(info.participacoes || "10ª participação (100%)")}
+              </div>
+            </div>
+            <button class="btn-primary" type="button" onclick="openTab('selecoes')">Ver elenco do Brasil</button>
           </div>
-          <div class="card">
-            <h3>Se avançar em 2º do Grupo A</h3>
-            <p>${esc(cenario.segundo_lugar)}</p>
+          <div class="kpi-grid-3">
+            <div class="kpi-box"><div class="lbl">Ranking</div><div class="val">${esc(info.ranking || "#7 FIFA")}</div></div>
+            <div class="kpi-box"><div class="lbl">Participações</div><div class="val" style="color:var(--text)">${esc(info.participacoes || "10ª (100%)")}</div></div>
+            <div class="kpi-box"><div class="lbl">Melhor marca</div><div class="val green">${esc(info.melhor_marca || "Vice (2007)")}</div></div>
           </div>
         </div>
-        <h3 style="font-size: 0.95rem; margin-bottom: 8px;">Jogos confirmados / previstos</h3>
-        ${jogosHtml}
+
+        <div class="card opening-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="opening-tag">Jogo de abertura</span>
+              <span style="font-size:0.84rem;color:var(--muted)">${esc(abertura.date)} • ${esc(abertura.time)} (BRT)</span>
+            </div>
+            <div class="opening-match">
+              <span>${esc(abertura.sides[0] || "Brasil")}</span>
+              <span class="vs">x</span>
+              <span>${esc(abertura.sides[1] || "A definir")}</span>
+            </div>
+            <div class="opening-venue">${esc(abertura.venue)}</div>
+          </div>
+          <button class="btn-ghost" type="button" onclick="openTab('sedes')">Ver sede</button>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3>Jogos do Brasil — Fase de grupos</h3>
+            <span style="font-size:0.78rem;color:var(--muted)">Horário de Brasília</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Data / Hora</th><th>Confronto</th><th>Sede / Estádio</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                ${jogos.map((j) => {
+                  const ok = String(j.status).toLowerCase().includes("confirm");
+                  return `
+                    <tr>
+                      <td><strong>${esc(j.date)}</strong> <span style="color:var(--muted)">• ${esc(j.time)}</span></td>
+                      <td><strong>${esc(j.sides[0] || "")}</strong> <span style="color:var(--muted)">x</span> <strong>${esc(j.sides[1] || "")}</strong></td>
+                      <td style="color:var(--muted)">${esc(j.venue)}</td>
+                      <td><span class="pill ${ok ? "ok" : "pending"}">${esc(j.status)}</span></td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4 style="color:var(--amber);margin-bottom:6px;">Se avançar em 1º do Grupo A</h4>
+            <p style="font-size:0.88rem;color:var(--muted)">${esc(info.primeiro_lugar || "")}</p>
+          </div>
+          <div class="card">
+            <h4 style="color:#34d399;margin-bottom:6px;">Se avançar em 2º do Grupo A</h4>
+            <p style="font-size:0.88rem;color:var(--muted)">${esc(info.segundo_lugar || "")}</p>
+          </div>
+        </div>
       `;
     }
 
     function renderSedes() {
       const el = document.getElementById("tab-sedes");
       const sedes = DADOS.sedes || [];
-
       if (!sedes.length) {
-        el.innerHTML = `<h2>Sedes & Jogos</h2><p class="empty">Nenhuma sede cadastrada no dados_copa_2027.json.</p>`;
+        el.innerHTML = `<div class="card"><p style="color:var(--muted)">Sem sedes no JSON.</p></div>`;
         return;
       }
-
       el.innerHTML = `
-        <h2>Sedes & Jogos</h2>
-        <div class="controls">
-          <select id="sel-sede" aria-label="Selecionar cidade-sede">
-            ${sedes.map((s, i) => `<option value="${i}">${esc(s.city)} (${esc(s.uf)}) — ${esc(s.stadium)}</option>`).join("")}
-          </select>
-        </div>
-        <div id="sede-conteudo"></div>
-      `;
-
-      const select = document.getElementById("sel-sede");
-      const conteudo = document.getElementById("sede-conteudo");
-
-      function updateSede() {
-        const s = sedes[Number(select.value)] || sedes[0];
-        const matches = s.matches || [];
-        conteudo.innerHTML = `
-          <div class="meta-grid">
-            <div class="stat"><div class="label">Cidade</div><div class="value">${esc(s.city)} (${esc(s.uf)})</div></div>
-            <div class="stat"><div class="label">Estádio</div><div class="value">${esc(s.stadium)}</div></div>
-            <div class="stat"><div class="label">Capacidade</div><div class="value">${esc(s.capacity || "—")}</div></div>
-            <div class="stat"><div class="label">Total de jogos</div><div class="value">${esc(s.totalMatches || matches.length)}</div></div>
+        <div class="card">
+          <div class="controls">
+            <select id="sel-sede">
+              ${sedes.map((s, i) => `<option value="${i}">${esc(s.city)} (${esc(s.uf)}) — ${esc(s.stadium)}</option>`).join("")}
+            </select>
           </div>
-          ${matches.length ? `
-          <div class="table-wrap"><table>
-            <thead><tr><th>Data</th><th>Hora</th><th>Fase</th><th>Confronto</th><th>Status</th></tr></thead>
-            <tbody>
-              ${matches.map((m) => `
-                <tr>
-                  <td>${esc(m.date)}</td>
-                  <td>${esc(m.time)}</td>
-                  <td>${esc(m.stage)}</td>
-                  <td>${esc(Array.isArray(m.sides) ? m.sides.join(" x ") : m.sides)}</td>
-                  <td><span class="pill ${m.status === "Confirmado" ? "" : "warn"}">${esc(m.status || "A definir")}</span></td>
-                </tr>`).join("")}
-            </tbody>
-          </table></div>` : `<p class="empty">Sem jogos cadastrados para esta sede.</p>`}
+          <div id="sede-body"></div>
+        </div>
+      `;
+      const sel = document.getElementById("sel-sede");
+      const body = document.getElementById("sede-body");
+      const draw = () => {
+        const s = sedes[Number(sel.value)] || sedes[0];
+        const matches = s.matches || [];
+        body.innerHTML = `
+          <div class="kpi-grid-3" style="margin-bottom:14px;">
+            <div class="kpi-box"><div class="lbl">Estádio</div><div class="val" style="color:var(--text);font-size:0.95rem;">${esc(s.stadium)}</div></div>
+            <div class="kpi-box"><div class="lbl">Capacidade</div><div class="val green">${esc(s.capacity || "—")}</div></div>
+            <div class="kpi-box"><div class="lbl">Jogos</div><div class="val">${esc(s.totalMatches || matches.length)}</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Hora</th><th>Fase</th><th>Confronto</th><th>Status</th></tr></thead>
+              <tbody>
+                ${matches.map((m) => `
+                  <tr>
+                    <td>${esc(m.date)}</td>
+                    <td>${esc(m.time)}</td>
+                    <td>${esc(m.stage)}</td>
+                    <td>${esc(Array.isArray(m.sides) ? m.sides.join(" x ") : m.sides)}</td>
+                    <td><span class="pill ${String(m.status).toLowerCase().includes("confirm") ? "ok" : "pending"}">${esc(m.status || "A definir")}</span></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
         `;
-        enviarAltura();
-      }
-
-      select.addEventListener("change", updateSede);
-      updateSede();
+        sendHeight();
+      };
+      sel.addEventListener("change", draw);
+      draw();
     }
 
     function renderSelecoes() {
       const el = document.getElementById("tab-selecoes");
       const grupos = DADOS.grupos || [];
-
       if (!grupos.length) {
-        el.innerHTML = `<h2>Seleções & Elencos</h2><p class="empty">Nenhum grupo carregado no dados_copa_2027.json.</p>`;
+        el.innerHTML = `<div class="card"><p style="color:var(--muted)">Sem grupos no JSON.</p></div>`;
         return;
       }
-
       el.innerHTML = `
-        <h2>Seleções & Elencos</h2>
-        <div class="controls">
-          <select id="sel-grupo" aria-label="Selecionar grupo">
-            ${grupos.map((g, i) => `<option value="${i}">${esc(g.label)}</option>`).join("")}
-          </select>
-          <select id="sel-selecao" aria-label="Selecionar seleção"></select>
-        </div>
-        <div id="selecao-conteudo"></div>
-      `;
-
-      const selGrupo = document.getElementById("sel-grupo");
-      const selTeam = document.getElementById("sel-selecao");
-      const conteudo = document.getElementById("selecao-conteudo");
-
-      function updateTeams() {
-        const g = grupos[Number(selGrupo.value)] || { teams: [] };
-        const teams = g.teams || [];
-        selTeam.innerHTML = teams.length
-          ? teams.map((t, i) => `<option value="${i}">${esc(t.name)} (${esc(t.code)})</option>`).join("")
-          : `<option value="">Sem seleções</option>`;
-        updateTeamDetails();
-      }
-
-      function updateTeamDetails() {
-        const g = grupos[Number(selGrupo.value)] || { teams: [] };
-        const teams = g.teams || [];
-        const team = teams[Number(selTeam.value)];
-
-        if (!team) {
-          conteudo.innerHTML = `<p class="empty">Nenhuma seleção cadastrada neste grupo.</p>`;
-          enviarAltura();
-          return;
-        }
-
-        const players = team.players || [];
-        conteudo.innerHTML = `
-          <div class="meta-grid">
-            <div class="stat"><div class="label">Técnico(a)</div><div class="value">${esc(team.coach || "—")}</div></div>
-            <div class="stat"><div class="label">Ranking FIFA</div><div class="value">${esc(team.ranking || "—")}</div></div>
-            <div class="stat"><div class="label">Participações</div><div class="value">${esc(team.appearances || "—")}</div></div>
-            <div class="stat"><div class="label">Melhor resultado</div><div class="value">${esc(team.bestResult || "—")}</div></div>
+        <div class="card">
+          <div class="controls">
+            <select id="sel-grp">${grupos.map((g, i) => `<option value="${i}">${esc(g.label)}</option>`).join("")}</select>
+            <select id="sel-team"></select>
           </div>
-          ${players.length ? `
-          <div class="table-wrap"><table>
-            <thead><tr><th>Nº</th><th>Jogadora</th><th>Pos.</th><th>Clube</th><th>Experiência</th></tr></thead>
-            <tbody>
-              ${players.map((p) => `
-                <tr>
-                  <td><strong>${esc(p.num ?? "—")}</strong></td>
-                  <td>${esc(p.name)}</td>
-                  <td><span class="pill muted">${esc(p.pos)}</span></td>
-                  <td>${esc(p.club || "—")}</td>
-                  <td>${esc(p.cups || "—")}</td>
-                </tr>`).join("")}
-            </tbody>
-          </table></div>` : `<p class="empty">Elenco ainda não cadastrado para ${esc(team.name)}.</p>`}
-        `;
-        enviarAltura();
-      }
+          <div id="team-body"></div>
+        </div>
+      `;
+      const gSel = document.getElementById("sel-grp");
+      const tSel = document.getElementById("sel-team");
+      const body = document.getElementById("team-body");
 
-      selGrupo.addEventListener("change", updateTeams);
-      selTeam.addEventListener("change", updateTeamDetails);
-      updateTeams();
+      const fillTeams = () => {
+        const g = grupos[Number(gSel.value)] || { teams: [] };
+        const teams = g.teams || [];
+        tSel.innerHTML = teams.map((t, i) => `<option value="${i}">${esc(t.name)} (${esc(t.code)})</option>`).join("");
+        drawTeam();
+      };
+
+      const drawTeam = () => {
+        const g = grupos[Number(gSel.value)] || { teams: [] };
+        const team = (g.teams || [])[Number(tSel.value)];
+        if (!team) return;
+        const players = team.players || [];
+        body.innerHTML = `
+          <div class="kpi-grid-3" style="margin-bottom:14px;">
+            <div class="kpi-box"><div class="lbl">Técnico(a)</div><div class="val" style="color:var(--text);font-size:0.95rem;">${esc(team.coach || "—")}</div></div>
+            <div class="kpi-box"><div class="lbl">Ranking FIFA</div><div class="val">${esc(team.ranking || "—")}</div></div>
+            <div class="kpi-box"><div class="lbl">Melhor resultado</div><div class="val green">${esc(team.bestResult || "—")}</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nº</th><th>Jogadora</th><th>Pos.</th><th>Clube</th><th>Experiência</th></tr></thead>
+              <tbody>
+                ${players.map((p) => `
+                  <tr>
+                    <td><strong>${esc(p.num ?? "—")}</strong></td>
+                    <td>${esc(p.name)}</td>
+                    <td><span class="pill pending">${esc(p.pos)}</span></td>
+                    <td style="color:var(--muted)">${esc(p.club || "—")}</td>
+                    <td style="color:var(--muted)">${esc(p.cups || "—")}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        sendHeight();
+      };
+
+      gSel.addEventListener("change", fillTeams);
+      tSel.addEventListener("change", drawTeam);
+      fillTeams();
     }
 
     function renderRegras() {
-      const el = document.getElementById("tab-regras");
       const r = DADOS.regras || {};
-      const desempate = r.desempate || [];
-      const arbitragem = r.arbitragem || [];
-
-      el.innerHTML = `
-        <h2>Regras & Formato</h2>
-        <div class="grid-3" style="margin-bottom: 12px;">
-          <div class="card"><h3>Fase 1 • Grupos</h3><p>${esc(r.grupos_texto)}</p></div>
-          <div class="card"><h3>Fase 2 • Mata-Mata</h3><p>${esc(r.mata_mata_texto)}</p></div>
-          <div class="card"><h3>Elencos & Substituições</h3><p>${esc(r.elenco_texto)}</p></div>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Critérios de desempate</h3>
-            <ul>${desempate.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+      document.getElementById("tab-regras").innerHTML = `
+        <div class="card">
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="subcard"><h4>Fase 1 • Grupos</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.grupos_texto)}</p></div>
+            <div class="subcard"><h4>Fase 2 • Mata-Mata</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.mata_mata_texto)}</p></div>
+            <div class="subcard"><h4>Elencos</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.elenco_texto)}</p></div>
           </div>
-          <div class="card">
-            <h3>Tecnologia & Arbitragem</h3>
-            <ul>${arbitragem.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+          <div class="grid-2">
+            <div class="subcard"><h4>Desempate</h4><ul>${(r.desempate || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+            <div class="subcard"><h4>Arbitragem &amp; Tecnologia</h4><ul>${(r.arbitragem || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
           </div>
         </div>
       `;
     }
 
     function renderCampeas() {
-      const el = document.getElementById("tab-campeas");
       const campeoes = DADOS.campeoes || [];
       const edicoes = DADOS.edicoes || [];
-
-      el.innerHTML = `
-        <h2>Quadro de Campeãs</h2>
-        ${campeoes.length ? `
-        <div class="table-wrap" style="margin-bottom: 16px;"><table>
-          <thead><tr><th>Seleção</th><th>Títulos</th><th>Anos</th><th>Vices</th><th>3º Lugar</th><th>Part.</th></tr></thead>
-          <tbody>
-            ${campeoes.map((c) => `
-              <tr>
-                <td><strong>${esc(c.country)}</strong></td>
-                <td><span class="pill">${esc(c.titles)}</span></td>
-                <td>${esc(c.years)}</td>
-                <td>${esc(c.runnersUp)}</td>
-                <td>${esc(c.third)}</td>
-                <td>${esc(c.appearances)}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table></div>` : `<p class="empty">Sem dados de campeãs.</p>`}
-
-        <h3 style="font-size: 0.95rem; margin-bottom: 8px;">Histórico de finais</h3>
-        ${edicoes.length ? `
-        <div class="table-wrap"><table>
-          <thead><tr><th>Ano</th><th>Sede</th><th>Campeã</th><th>Placar</th><th>Vice</th></tr></thead>
-          <tbody>
-            ${edicoes.map((e) => `
-              <tr>
-                <td><strong>${esc(e.year)}</strong></td>
-                <td>${esc(e.host)}</td>
-                <td>${esc(e.champion)}</td>
-                <td>${esc(e.score)}</td>
-                <td>${esc(e.runnerUp)}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table></div>` : `<p class="empty">Sem dados de edições.</p>`}
+      document.getElementById("tab-campeas").innerHTML = `
+        <div class="card">
+          <div class="section-head"><h3>Quadro de Campeãs</h3></div>
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <table>
+              <thead><tr><th>Seleção</th><th>Títulos</th><th>Anos</th><th>Vices</th><th>Part.</th></tr></thead>
+              <tbody>
+                ${campeoes.map((c) => `
+                  <tr>
+                    <td><strong>${esc(c.country)}</strong></td>
+                    <td><span class="pill ok">${esc(c.titles)}</span></td>
+                    <td style="color:var(--muted)">${esc(c.years)}</td>
+                    <td>${esc(c.runnersUp)}</td>
+                    <td>${esc(c.appearances)}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="section-head"><h3>Edições &amp; Finais</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ano</th><th>Sede</th><th>Campeã</th><th>Placar</th><th>Vice</th></tr></thead>
+              <tbody>
+                ${edicoes.map((e) => `
+                  <tr>
+                    <td><strong>${esc(e.year)}</strong></td>
+                    <td style="color:var(--muted)">${esc(e.host)}</td>
+                    <td>${esc(e.champion)}</td>
+                    <td>${esc(e.score)}</td>
+                    <td style="color:var(--muted)">${esc(e.runnerUp)}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
       `;
     }
 
     function renderRanking() {
       const el = document.getElementById("tab-ranking");
       const meta = DADOS.meta || {};
-      const ranking = DADOS.fifa_ranking || [];
-
+      const list = DADOS.fifa_ranking || [];
       el.innerHTML = `
-        <h2>Ranking FIFA</h2>
-        <div class="controls" style="justify-content: space-between;">
-          <span style="font-size: 0.82rem; color: var(--muted);">
-            Ref.: <strong>${esc(meta.ranking_ref || "—")}</strong> • Próxima: <strong>${esc(meta.ranking_proxima || "—")}</strong>
-          </span>
-          <input type="search" id="busca-ranking" placeholder="Buscar seleção..." aria-label="Buscar no ranking" />
+        <div class="card">
+          <div class="section-head">
+            <h3>Ranking FIFA Feminino</h3>
+            <span style="font-size:0.78rem;color:var(--muted)">Ref.: ${esc(meta.ranking_ref || "07/12/2026")} • Próxima: ${esc(meta.ranking_proxima || "08/03/2027")}</span>
+          </div>
+          <div class="controls">
+            <input type="search" id="rank-search" placeholder="Filtrar seleção ou confederação..." />
+          </div>
+          <div id="rank-table"></div>
         </div>
-        <div id="ranking-tabela"></div>
       `;
-
-      const busca = document.getElementById("busca-ranking");
-      const container = document.getElementById("ranking-tabela");
-
-      function drawTable(filtro = "") {
-        const termo = filtro.trim().toLowerCase();
-        const lista = ranking.filter((r) =>
-          !termo || String(r.team || "").toLowerCase().includes(termo) || String(r.confed || "").toLowerCase().includes(termo)
-        );
-
-        if (!lista.length) {
-          container.innerHTML = `<p class="empty">Nenhuma seleção encontrada.</p>`;
-          enviarAltura();
-          return;
-        }
-
-        container.innerHTML = `
-          <div class="table-wrap"><table>
-            <thead><tr><th>Pos.</th><th>Seleção</th><th>Confed.</th><th>Pontos</th><th>Var.</th><th>Grupo</th><th>2027</th></tr></thead>
-            <tbody>
-              ${lista.map((r) => {
-                const diff = Number(r.diff || 0);
-                const diffClass = diff > 0 ? "diff-up" : diff < 0 ? "diff-down" : "diff-eq";
-                const diffTxt = diff > 0 ? `+${diff}` : String(diff);
-                return `
-                  <tr>
-                    <td><strong>${esc(r.rank)}º</strong></td>
-                    <td>${esc(r.team)}</td>
-                    <td>${esc(r.confed || "—")}</td>
-                    <td>${esc(r.points)}</td>
-                    <td class="${diffClass}">${esc(diffTxt)}</td>
-                    <td>${esc(r.group || "—")}</td>
-                    <td>${r.in2027 ? '<span class="pill">Sim</span>' : '<span class="pill muted">Não</span>'}</td>
-                  </tr>`;
-              }).join("")}
-            </tbody>
-          </table></div>
+      const input = document.getElementById("rank-search");
+      const box = document.getElementById("rank-table");
+      const draw = (q = "") => {
+        const term = q.trim().toLowerCase();
+        const rows = list.filter((r) => !term || String(r.team || "").toLowerCase().includes(term) || String(r.confed || "").toLowerCase().includes(term));
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pos.</th><th>Seleção</th><th>Confed.</th><th>Pontos</th><th>Var.</th><th>Grupo</th></tr></thead>
+              <tbody>
+                ${rows.map((r) => {
+                  const diff = Number(r.diff || 0);
+                  const cls = diff > 0 ? "diff-up" : diff < 0 ? "diff-down" : "diff-eq";
+                  return `
+                    <tr>
+                      <td><strong>${esc(r.rank)}º</strong></td>
+                      <td>${esc(r.team)}</td>
+                      <td style="color:var(--muted)">${esc(r.confed || "—")}</td>
+                      <td>${esc(r.points)}</td>
+                      <td class="${cls}">${diff > 0 ? `+${diff}` : diff}</td>
+                      <td>${esc(r.group || "—")}</td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
         `;
-        enviarAltura();
-      }
-
-      busca.addEventListener("input", (e) => drawTable(e.target.value));
-      drawTable();
+        sendHeight();
+      };
+      input.addEventListener("input", (e) => draw(e.target.value));
+      draw();
     }
 
-    function configurarAbas() {
-      const botoes = document.querySelectorAll(".tab-btn");
-      const paineis = document.querySelectorAll(".panel");
-
-      botoes.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const alvo = btn.dataset.tab;
-          botoes.forEach((b) => b.classList.toggle("active", b === btn));
-          paineis.forEach((p) => p.classList.toggle("active", p.id === `tab-${alvo}`));
-          enviarAltura();
-        });
-      });
+    function sendHeight() {
+      const h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+      window.parent?.postMessage({ type: "COPA_2027_RESIZE", height: h }, "*");
     }
 
-    function enviarAltura() {
-      const altura = Math.max(
-        document.documentElement.scrollHeight,
-        document.body ? document.body.scrollHeight : 0
-      );
-      window.parent?.postMessage({ type: "COPA_2027_RESIZE", height: altura }, "*");
-    }
-
-    function configurarAutoAlturaIframe() {
+    function setupResize() {
       if ("ResizeObserver" in window) {
-        const observer = new ResizeObserver(() => enviarAltura());
-        observer.observe(document.documentElement);
+        new ResizeObserver(() => sendHeight()).observe(document.documentElement);
       }
-      window.addEventListener("load", enviarAltura);
-      setTimeout(enviarAltura, 250);
+      window.addEventListener("load", sendHeight);
+      setTimeout(sendHeight, 250);
     }
 
-    async function iniciar() {
-      configurarAbas();
-      await carregarDadosCopa();
-      renderHero();
+    async function init() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openTab(btn.dataset.tab));
+      });
+      await loadData();
+      document.getElementById("hero-title").textContent = DADOS.meta?.torneio || DEFAULT_DATA.meta.torneio;
+      document.getElementById("hero-sub").textContent = `${DADOS.meta?.sede || "Brasil"} • ${DADOS.meta?.periodo || DEFAULT_DATA.meta.periodo}`;
       renderBrasil();
       renderSedes();
       renderSelecoes();
       renderRegras();
       renderCampeas();
       renderRanking();
-      configurarAutoAlturaIframe();
+      setupResize();
     }
 
-    document.addEventListener("DOMContentLoaded", iniciar);
+    document.addEventListener("DOMContentLoaded", init);
   </script>
 </body>
 </html>
