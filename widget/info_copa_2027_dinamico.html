@@ -481,6 +481,169 @@
       color: #34d399;
     }
 
+    .group-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .group-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .group-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .team-card {
+      text-align: left;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .team-card.active {
+      background: rgba(14, 166, 107, 0.10);
+      border-color: var(--brand);
+    }
+
+    .team-code {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .team-hero {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pos-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pos-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pos-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0b111a;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .player-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(14, 166, 107, 0.14);
+      border: 1px solid rgba(14, 166, 107, 0.35);
+      color: #34d399;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .avatar-num {
+      position: absolute;
+      bottom: -3px;
+      left: -3px;
+      background: #070b12;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .pos-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pos-badge.gol { color: var(--amber); border-color: rgba(245, 183, 39, 0.35); background: var(--amber-soft); }
+    .pos-badge.ata { color: #34d399; border-color: rgba(14, 166, 107, 0.35); background: var(--brand-soft); }
+
     .table-wrap {
       overflow-x: auto;
     }
@@ -611,17 +774,14 @@
       font-weight: 600;
     }
 
-    @media (max-width: 920px) {
-      .venues-grid {
+    @media (max-width: 980px) {
+      .venues-grid, .teams-grid, .players-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 760px) {
-      .kpi-grid-3, .grid-2, .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .venues-grid {
+      .kpi-grid-3, .grid-2, .grid-3, .venues-grid, .teams-grid, .players-grid {
         grid-template-columns: 1fr;
       }
       .wrap {
@@ -734,6 +894,9 @@
 
     let DADOS = structuredClone(DEFAULT_DATA);
     let selectedVenueIndex = 0;
+    let selectedGroupIndex = 0;
+    let selectedTeamIndex = 0;
+    let selectedPosFilter = "Todas";
 
     function esc(v) {
       return String(v ?? "")
@@ -832,7 +995,8 @@
         key === "aut/slv" ||
         key === "a definir" ||
         key.includes("grupo ") ||
-        key.includes("vencedor ")
+        key.includes("vencedor ") ||
+        key.includes("áustria ou el salvador")
       ) {
         return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
       }
@@ -842,6 +1006,12 @@
       }
       const width = isHero ? 80 : 40;
       return `<img class="flag-img" src="https://flagcdn.com/w${width}/${code}.png" alt="${esc(name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'🏳️'}))" />`;
+    }
+
+    function initials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "JG";
+      return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
     function mergeData(base, remote) {
@@ -896,6 +1066,22 @@
       openTab("sedes");
     }
 
+    function openBrasilSquad() {
+      const grupos = DADOS.grupos || [];
+      for (let g = 0; g < grupos.length; g++) {
+        const teams = grupos[g].teams || [];
+        const tIdx = teams.findIndex((t) => String(t.name || "").trim().toLowerCase() === "brasil");
+        if (tIdx >= 0) {
+          selectedGroupIndex = g;
+          selectedTeamIndex = tIdx;
+          selectedPosFilter = "Todas";
+          renderSelecoes();
+          break;
+        }
+      }
+      openTab("selecoes");
+    }
+
     function renderBrasil() {
       const el = document.getElementById("tab-brasil");
       const info = DADOS.brasil_info || {};
@@ -947,7 +1133,7 @@
                 ${esc(info.ranking || "#7 FIFA")} • Técnico: <strong>${esc(info.tecnico || "Arthur Elias")}</strong> • ${esc(info.participacoes || "10ª participação (100%)")}
               </div>
             </div>
-            <button class="btn-primary" type="button" onclick="openTab('selecoes')">Ver elenco do Brasil</button>
+            <button class="btn-primary" type="button" onclick="openBrasilSquad()">Ver elenco do Brasil</button>
           </div>
           <div class="kpi-grid-3">
             <div class="kpi-box"><div class="lbl">Ranking</div><div class="val">${esc(info.ranking || "#7 FIFA")}</div></div>
@@ -1138,59 +1324,144 @@
         el.innerHTML = `<div class="card"><p style="color:var(--muted)">Sem grupos no JSON.</p></div>`;
         return;
       }
+
+      if (selectedGroupIndex >= grupos.length) selectedGroupIndex = 0;
+      const grupo = grupos[selectedGroupIndex] || grupos[0];
+      const teams = grupo.teams || [];
+      if (selectedTeamIndex >= teams.length) selectedTeamIndex = 0;
+      const team = teams[selectedTeamIndex] || teams[0] || {};
+      const players = team.players || [];
+
+      const positions = ["Todas", "GOL", "DEF", "MEI", "ATA"];
+      const filteredPlayers = players.filter((p) => {
+        if (selectedPosFilter === "Todas") return true;
+        const pos = String(p.pos || "").toUpperCase();
+        if (selectedPosFilter === "DEF") return ["DEF", "ZAG", "LAT"].includes(pos);
+        return pos === selectedPosFilter;
+      });
+
+      const groupBadge = (grupo.label || `Grupo ${String.fromCharCode(65 + selectedGroupIndex)}`).split("•")[0].trim();
+
       el.innerHTML = `
         <div class="card">
-          <div class="controls">
-            <select id="sel-grp">${grupos.map((g, i) => `<option value="${i}">${esc(g.label)}</option>`).join("")}</select>
-            <select id="sel-team"></select>
+          <div class="section-head">
+            <h3><span style="color:#34d399;margin-right:6px;">●</span>Filtrar por grupo</h3>
+            <span style="font-size:0.78rem;color:var(--muted)">Grupos A a H</span>
           </div>
-          <div id="team-body"></div>
+
+          <div class="group-pills">
+            ${grupos.map((g, i) => {
+              const label = (g.label || `Grupo ${String.fromCharCode(65 + i)}`).split("•")[0].trim();
+              return `<button type="button" class="group-btn ${i === selectedGroupIndex ? "active" : ""}" data-group-idx="${i}">${esc(label)}</button>`;
+            }).join("")}
+          </div>
+
+          <div class="teams-grid">
+            ${teams.map((t, i) => {
+              const active = i === selectedTeamIndex;
+              const sub = t.slot || t.note || (t.ranking ? `${t.ranking}` : "Seleção");
+              return `
+                <button type="button" class="team-card ${active ? "active" : ""}" data-team-idx="${i}">
+                  <div style="display:flex;align-items:flex-start;gap:9px;min-width:0;">
+                    <span style="margin-top:2px;">${flagHtml(t.name)}</span>
+                    <div style="min-width:0;">
+                      <div style="font-weight:800;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.name)}</div>
+                      <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">${esc(sub)}</div>
+                    </div>
+                  </div>
+                  <span class="team-code">${esc(t.code || "")}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="team-hero">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="flag-badge" aria-hidden="true">${flagHtml(team.name, true)}</div>
+                <h2 style="font-size:1.15rem;font-weight:800;text-transform:uppercase;">${esc(team.name || "Seleção")}</h2>
+                <span class="tag-host">${esc(groupBadge)}</span>
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
+                ${esc(team.confed || "FIFA")} • Técnica(o): <strong style="color:var(--text)">${esc(team.coach || "—")}</strong>
+              </div>
+            </div>
+            <div class="venue-stats">
+              <div class="venue-stat-box">
+                <div class="lbl">Ranking</div>
+                <div class="val" style="color:var(--amber)">${esc(team.ranking || "—")}</div>
+              </div>
+              <div class="venue-stat-box">
+                <div class="lbl">Copas</div>
+                <div class="val">${esc(team.appearances || "—")}</div>
+              </div>
+              <div class="venue-stat-box">
+                <div class="lbl">Melhor marca</div>
+                <div class="val green">${esc(team.bestResult || "—")}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3><span style="color:var(--amber);margin-right:6px;">●</span>Fichas das jogadoras</h3>
+            <div class="pos-filters">
+              ${positions.map((pos) => `
+                <button type="button" class="pos-btn ${selectedPosFilter === pos ? "active" : ""}" data-pos="${pos}">${pos}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="players-grid">
+            ${filteredPlayers.length ? filteredPlayers.map((p) => {
+              const pos = String(p.pos || "").toUpperCase();
+              const posClass = pos === "GOL" ? "gol" : (pos === "ATA" ? "ata" : "");
+              return `
+                <div class="player-card">
+                  <div class="player-left">
+                    <div class="avatar-circle">
+                      ${esc(initials(p.name))}
+                      <span class="avatar-num">${esc(p.num ?? "—")}</span>
+                    </div>
+                    <div style="min-width:0;">
+                      <div style="font-weight:800;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.name)}</div>
+                      <div style="font-size:0.78rem;color:#34d399;margin-top:2px;">• ${esc(p.club || "—")}</div>
+                      <div style="font-size:0.74rem;color:var(--muted);margin-top:1px;">Experiência: ${esc(p.cups || "—")}</div>
+                    </div>
+                  </div>
+                  <span class="pos-badge ${posClass}">${esc(pos || "JOG")}</span>
+                </div>
+              `;
+            }).join("") : `<div class="subcard" style="grid-column:1/-1;"><p style="color:var(--muted)">Nenhuma jogadora cadastrada para este filtro.</p></div>`}
+          </div>
         </div>
       `;
-      const gSel = document.getElementById("sel-grp");
-      const tSel = document.getElementById("sel-team");
-      const body = document.getElementById("team-body");
 
-      const fillTeams = () => {
-        const g = grupos[Number(gSel.value)] || { teams: [] };
-        const teams = g.teams || [];
-        tSel.innerHTML = teams.map((t, i) => `<option value="${i}">${esc(t.name)} (${esc(t.code)})</option>`).join("");
-        drawTeam();
-      };
+      el.querySelectorAll("[data-group-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedGroupIndex = Number(btn.dataset.groupIdx);
+          selectedTeamIndex = 0;
+          selectedPosFilter = "Todas";
+          renderSelecoes();
+          sendHeight();
+        });
+      });
 
-      const drawTeam = () => {
-        const g = grupos[Number(gSel.value)] || { teams: [] };
-        const team = (g.teams || [])[Number(tSel.value)];
-        if (!team) return;
-        const players = team.players || [];
-        body.innerHTML = `
-          <div class="kpi-grid-3" style="margin-bottom:14px;">
-            <div class="kpi-box"><div class="lbl">Técnico(a)</div><div class="val" style="color:var(--text);font-size:0.95rem;">${esc(team.coach || "—")}</div></div>
-            <div class="kpi-box"><div class="lbl">Ranking FIFA</div><div class="val">${esc(team.ranking || "—")}</div></div>
-            <div class="kpi-box"><div class="lbl">Melhor resultado</div><div class="val green">${esc(team.bestResult || "—")}</div></div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Nº</th><th>Jogadora</th><th>Pos.</th><th>Clube</th><th>Experiência</th></tr></thead>
-              <tbody>
-                ${players.map((p) => `
-                  <tr>
-                    <td><strong>${esc(p.num ?? "—")}</strong></td>
-                    <td>${esc(p.name)}</td>
-                    <td><span class="pill pending">${esc(p.pos)}</span></td>
-                    <td style="color:var(--muted)">${esc(p.club || "—")}</td>
-                    <td style="color:var(--muted)">${esc(p.cups || "—")}</td>
-                  </tr>`).join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
-        sendHeight();
-      };
+      el.querySelectorAll("[data-team-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTeamIndex = Number(btn.dataset.teamIdx);
+          selectedPosFilter = "Todas";
+          renderSelecoes();
+          sendHeight();
+        });
+      });
 
-      gSel.addEventListener("change", fillTeams);
-      tSel.addEventListener("change", drawTeam);
-      fillTeams();
+      el.querySelectorAll("[data-pos]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPosFilter = btn.dataset.pos;
+          renderSelecoes();
+          sendHeight();
+        });
+      });
     }
 
     function renderRegras() {
