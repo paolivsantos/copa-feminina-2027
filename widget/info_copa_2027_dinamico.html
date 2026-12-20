@@ -868,21 +868,24 @@
         segundo_lugar: "Enfrenta o 1º colocado do Grupo B em 11/07/2027 (21:00), na Arena Castelão (Fortaleza)."
       },
       regras: {
-        grupos_texto: "8 grupos de 4 seleções (3 jogos por seleção; 2 melhores avançam).",
-        mata_mata_texto: "16 classificadas em jogo único; prorrogação (2x15 min) e pênaltis em caso de empate.",
-        elenco_texto: "23 jogadoras por seleção (3 goleiras); até 5 substituições em 3 paradas (+1 na prorrogação).",
+        grupos_titulo: "8 grupos de 4 seleções",
+        grupos_texto: "Cada seleção disputa 3 jogos em turno único dentro da chave. Vitória vale 3 pontos e empate 1 ponto. As 2 melhores de cada grupo avançam às oitavas.",
+        mata_mata_titulo: "16 classificadas • Jogo único",
+        mata_mata_texto: "Oitavas, quartas, semifinais, disputa de 3º lugar e final em partida única. Em caso de empate no tempo normal, há prorrogação (2x15 min) e pênaltis.",
+        elenco_titulo: "23 jogadoras por seleção",
+        elenco_texto: "Cada país inscreve 23 atletas (sendo 3 goleiras). São permitidas até 5 substituições em 3 paradas no tempo normal, mais 1 extra na prorrogação.",
         desempate: [
-          "Maior número de pontos",
-          "Melhor saldo de gols",
-          "Maior número de gols marcados",
-          "Confronto direto",
-          "Fair Play",
-          "Sorteio da FIFA"
+          "Maior número de pontos: conquistados em todos os jogos do grupo.",
+          "Melhor saldo de gols: em todas as partidas da chave.",
+          "Maior número de gols marcados: em todas as partidas do grupo.",
+          "Confronto direto: (pontos, saldo e gols apenas entre as equipas empatadas).",
+          "Fair Play: menor pontuação disciplinar (cartões amarelos e vermelhos).",
+          "Sorteio: realizado pela FIFA caso persista a igualdade absoluta."
         ],
         arbitragem: [
-          "VAR e impedimento semiautomático com anúncio no estádio",
-          "Substituição por concussão (1 troca adicional)",
-          "Acréscimos rigorosos"
+          "VAR & Impedimento Semiautomático: rastreamento óptico de alta precisão e anúncio das decisões da arbitragem no sistema de som dos estádios.",
+          "Substituição por Concussão: 1 troca adicional permanente em caso de suspeita de traumatismo craniano, sem descontar das 5 substituições regulares.",
+          "Acréscimos Rigorosos: compensação integral de tempo perdido com comemorações, atendimento médico, substituições e checagens de VAR."
         ]
       },
       grupos: [],
@@ -1466,16 +1469,89 @@
 
     function renderRegras() {
       const r = DADOS.regras || {};
+      const desempateDefault = [
+        ["Maior número de pontos", "conquistados em todos os jogos do grupo."],
+        ["Melhor saldo de gols", "em todas as partidas da chave."],
+        ["Maior número de gols marcados", "em todas as partidas do grupo."],
+        ["Confronto direto", "(pontos, saldo e gols apenas entre as equipas empatadas)."],
+        ["Fair Play", "menor pontuação disciplinar (cartões amarelos e vermelhos)."],
+        ["Sorteio", "realizado pela FIFA caso persista a igualdade absoluta."]
+      ];
+      const arbitragemDefault = [
+        ["VAR & Impedimento Semiautomático", "rastreamento óptico de alta precisão e anúncio das decisões da arbitragem no sistema de som dos estádios."],
+        ["Substituição por Concussão", "1 troca adicional permanente em caso de suspeita de traumatismo craniano, sem descontar das 5 substituições regulares."],
+        ["Acréscimos Rigorosos", "compensação integral de tempo perdido com comemorações, atendimento médico, substituições e checagens de VAR."]
+      ];
+
+      const normalizeList = (items, fallback) => {
+        if (!Array.isArray(items) || !items.length) return fallback;
+        return items.map((item) => {
+          if (typeof item === "string") {
+            const idx = item.indexOf(":");
+            return idx > -1 ? [item.slice(0, idx), item.slice(idx + 1).trim()] : [item, ""];
+          }
+          return [item.title || "", item.desc || ""];
+        });
+      };
+
+      const desempateItems = normalizeList(r.desempate, desempateDefault);
+      const arbitragemItems = normalizeList(r.arbitragem, arbitragemDefault);
+
       document.getElementById("tab-regras").innerHTML = `
         <div class="card">
-          <div class="grid-3" style="margin-bottom:12px;">
-            <div class="subcard"><h4>Fase 1 • Grupos</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.grupos_texto)}</p></div>
-            <div class="subcard"><h4>Fase 2 • Mata-Mata</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.mata_mata_texto)}</p></div>
-            <div class="subcard"><h4>Elencos</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.elenco_texto)}</p></div>
+          <div class="section-head">
+            <h3><span style="color:#34d399;margin-right:6px;">●</span>Formato da competição &amp; regulamento</h3>
+            <span style="font-size:0.78rem;color:var(--muted)">Padrão FIFA 32 Seleções</span>
           </div>
+
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="subcard">
+              <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.06em;color:#34d399;text-transform:uppercase;">Fase 1 • Grupos</div>
+              <div style="font-size:1.05rem;font-weight:800;text-transform:uppercase;margin:6px 0 8px;">${esc(r.grupos_titulo || "8 grupos de 4 seleções")}</div>
+              <p style="font-size:0.86rem;color:var(--muted);line-height:1.55;">
+                ${esc(r.grupos_texto || "Cada seleção disputa 3 jogos em turno único dentro da chave. Vitória vale 3 pontos e empate 1 ponto. As 2 melhores de cada grupo avançam às oitavas.")}
+              </p>
+            </div>
+
+            <div class="subcard">
+              <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.06em;color:var(--amber);text-transform:uppercase;">Fase 2 • Mata-mata</div>
+              <div style="font-size:1.05rem;font-weight:800;text-transform:uppercase;margin:6px 0 8px;">${esc(r.mata_mata_titulo || "16 classificadas • Jogo único")}</div>
+              <p style="font-size:0.86rem;color:var(--muted);line-height:1.55;">
+                ${esc(r.mata_mata_texto || "Oitavas, quartas, semifinais, disputa de 3º lugar e final em partida única. Em caso de empate no tempo normal, há prorrogação (2x15 min) e pênaltis.")}
+              </p>
+            </div>
+
+            <div class="subcard">
+              <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.06em;color:#60a5fa;text-transform:uppercase;">Elencos &amp; Substituições</div>
+              <div style="font-size:1.05rem;font-weight:800;text-transform:uppercase;margin:6px 0 8px;">${esc(r.elenco_titulo || "23 jogadoras por seleção")}</div>
+              <p style="font-size:0.86rem;color:var(--muted);line-height:1.55;">
+                ${esc(r.elenco_texto || "Cada país inscreve 23 atletas (sendo 3 goleiras). São permitidas até 5 substituições em 3 paradas no tempo normal, mais 1 extra na prorrogação.")}
+              </p>
+            </div>
+          </div>
+
           <div class="grid-2">
-            <div class="subcard"><h4>Desempate</h4><ul>${(r.desempate || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-            <div class="subcard"><h4>Arbitragem &amp; Tecnologia</h4><ul>${(r.arbitragem || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+            <div class="subcard">
+              <h4 style="color:var(--amber);text-transform:uppercase;font-size:0.78rem;letter-spacing:0.05em;margin-bottom:10px;">
+                <span style="margin-right:6px;">●</span>Critérios de desempate na fase de grupos
+              </h4>
+              <ol style="padding-left:18px;font-size:0.86rem;color:var(--muted);display:flex;flex-direction:column;gap:7px;">
+                ${desempateItems.map(([titulo, desc]) => `
+                  <li><strong style="color:var(--text)">${esc(titulo)}</strong>${desc ? ` ${esc(desc)}` : ""}</li>
+                `).join("")}
+              </ol>
+            </div>
+
+            <div class="subcard">
+              <h4 style="color:#60a5fa;text-transform:uppercase;font-size:0.78rem;letter-spacing:0.05em;margin-bottom:10px;">
+                <span style="margin-right:6px;">●</span>Tecnologia &amp; arbitragem
+              </h4>
+              <ul style="padding-left:18px;font-size:0.86rem;color:var(--muted);display:flex;flex-direction:column;gap:9px;">
+                ${arbitragemItems.map(([titulo, desc]) => `
+                  <li><strong style="color:var(--text)">${esc(titulo)}:</strong> ${esc(desc)}</li>
+                `).join("")}
+              </ul>
+            </div>
           </div>
         </div>
       `;
