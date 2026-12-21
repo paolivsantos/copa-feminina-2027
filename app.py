@@ -143,15 +143,36 @@ def normalize_list_items(items: list[Any]) -> list[dict[str, str]]:
     rows = []
     for item in items or []:
         if isinstance(item, dict):
-            rows.append({"titulo": str(item.get("title", "")), "descricao": str(item.get("desc", ""))})
+            rows.append({
+                "titulo": "" if item.get("title") is None else str(item.get("title")).strip(),
+                "descricao": "" if item.get("desc") is None else str(item.get("desc")).strip(),
+            })
         else:
-            text = str(item)
+            text = "" if item is None else str(item)
             if ":" in text:
                 title, desc = text.split(":", 1)
                 rows.append({"titulo": title.strip(), "descricao": desc.strip()})
             else:
                 rows.append({"titulo": text.strip(), "descricao": ""})
-    return rows
+    return rows or [{"titulo": "", "descricao": ""}]
+
+
+def safe_int(value: Any, default: int = 0) -> int:
+    try:
+        if value is None or value == "":
+            return default
+        return int(float(value))
+    except (TypeError, ValueError):
+        return default
+
+
+def safe_float(value: Any, default: float = 0.0) -> float:
+    try:
+        if value is None or value == "":
+            return default
+        return float(value)
+    except (TypeError, ValueError):
+        return default
 
 
 # Estado inicial
@@ -212,34 +233,34 @@ with tabs[0]:
     meta = dados.setdefault("meta", {})
     c1, c2 = st.columns(2)
     with c1:
-        meta["torneio"] = st.text_input("Título do Guia", meta.get("torneio", ""))
-        meta["sede"] = st.text_input("País-sede", meta.get("sede", ""))
-        meta["periodo"] = st.text_input("Período do torneio", meta.get("periodo", ""))
+        meta["torneio"] = st.text_input("Título do Guia", str(meta.get("torneio", "") or ""))
+        meta["sede"] = st.text_input("País-sede", str(meta.get("sede", "") or ""))
+        meta["periodo"] = st.text_input("Período do torneio", str(meta.get("periodo", "") or ""))
     with c2:
-        meta["ranking_ref"] = st.text_input("Data de referência do Ranking FIFA", meta.get("ranking_ref", ""))
-        meta["ranking_proxima"] = st.text_input("Próxima atualização prevista", meta.get("ranking_proxima", ""))
+        meta["ranking_ref"] = st.text_input("Data de referência do Ranking FIFA", str(meta.get("ranking_ref", "") or ""))
+        meta["ranking_proxima"] = st.text_input("Próxima atualização prevista", str(meta.get("ranking_proxima", "") or ""))
 
     st.divider()
     st.subheader("Card: Brasil na Copa 2027")
     br = dados.setdefault("brasil_info", {})
     c1, c2, c3 = st.columns(3)
     with c1:
-        br["grupo"] = st.text_input("Tag do Grupo", br.get("grupo", ""))
-        br["tecnico"] = st.text_input("Técnico", br.get("tecnico", ""))
+        br["grupo"] = st.text_input("Tag do Grupo", str(br.get("grupo", "") or ""))
+        br["tecnico"] = st.text_input("Técnico", str(br.get("tecnico", "") or ""))
     with c2:
-        br["ranking"] = st.text_input("Ranking (texto)", br.get("ranking", ""))
-        br["participacoes"] = st.text_input("Participações", br.get("participacoes", ""))
+        br["ranking"] = st.text_input("Ranking (texto)", str(br.get("ranking", "") or ""))
+        br["participacoes"] = st.text_input("Participações", str(br.get("participacoes", "") or ""))
     with c3:
-        br["melhor_marca"] = st.text_input("Melhor marca", br.get("melhor_marca", ""))
+        br["melhor_marca"] = st.text_input("Melhor marca", str(br.get("melhor_marca", "") or ""))
 
     br["primeiro_lugar"] = st.text_area(
         "Cenário se passar em 1º do Grupo A",
-        br.get("primeiro_lugar", ""),
+        str(br.get("primeiro_lugar", "") or ""),
         height=80,
     )
     br["segundo_lugar"] = st.text_area(
         "Cenário se passar em 2º do Grupo A",
-        br.get("segundo_lugar", ""),
+        str(br.get("segundo_lugar", "") or ""),
         height=80,
     )
 
@@ -275,53 +296,66 @@ with tabs[1]:
         sede = sedes[s_idx]
         c1, c2, c3, c4 = st.columns([2, 1, 2, 1])
         with c1:
-            sede["city"] = st.text_input("Cidade", sede.get("city", ""), key=f"s_city_{s_idx}")
+            sede["city"] = st.text_input("Cidade", str(sede.get("city", "") or ""), key=f"s_city_{s_idx}")
         with c2:
-            sede["uf"] = st.text_input("UF", sede.get("uf", ""), key=f"s_uf_{s_idx}")
+            sede["uf"] = st.text_input("UF", str(sede.get("uf", "") or ""), key=f"s_uf_{s_idx}")
         with c3:
-            sede["stadium"] = st.text_input("Estádio", sede.get("stadium", ""), key=f"s_stad_{s_idx}")
+            sede["stadium"] = st.text_input("Estádio", str(sede.get("stadium", "") or ""), key=f"s_stad_{s_idx}")
         with c4:
-            sede["capacity"] = st.text_input("Capacidade", str(sede.get("capacity", "")), key=f"s_cap_{s_idx}")
+            sede["capacity"] = st.text_input("Capacidade", str(sede.get("capacity", "") or ""), key=f"s_cap_{s_idx}")
 
         c5, c6, c7 = st.columns([1, 2, 2])
         with c5:
             sede["totalMatches"] = st.number_input(
                 "Total de jogos",
                 min_value=0,
-                value=int(sede.get("totalMatches") or len(sede.get("matches", []))),
+                value=safe_int(sede.get("totalMatches"), len(sede.get("matches", []))),
                 step=1,
                 key=f"s_tot_{s_idx}",
             )
         with c6:
-            sede["stages"] = st.text_input("Fases recebidas", sede.get("stages", ""), key=f"s_stg_{s_idx}")
+            sede["stages"] = st.text_input("Fases recebidas", str(sede.get("stages", "") or ""), key=f"s_stg_{s_idx}")
         with c7:
-            sede["highlight"] = st.text_input("Destaque / Tag", sede.get("highlight", sede.get("tag", "")), key=f"s_hl_{s_idx}")
+            sede["highlight"] = st.text_input("Destaque / Tag", str(sede.get("highlight", sede.get("tag", "")) or ""), key=f"s_hl_{s_idx}")
 
         st.markdown("**Agenda de partidas desta sede**")
+        match_cols = ["date", "time", "stage", "time_1", "time_2", "status"]
         match_rows = []
-        for m in sede.get("matches", []):
+        for m in sede.get("matches", []) or []:
+            if not isinstance(m, dict):
+                continue
             sides = m.get("sides", ["", ""])
             if isinstance(sides, str):
                 parts = [p.strip() for p in sides.split(" x ")]
                 t1 = parts[0] if len(parts) > 0 else ""
                 t2 = parts[1] if len(parts) > 1 else ""
+            elif isinstance(sides, list):
+                t1 = "" if len(sides) < 1 or sides[0] is None else str(sides[0])
+                t2 = "" if len(sides) < 2 or sides[1] is None else str(sides[1])
             else:
-                t1 = sides[0] if len(sides) > 0 else ""
-                t2 = sides[1] if len(sides) > 1 else ""
+                t1, t2 = "", ""
+            status_val = str(m.get("status") or "A definir")
+            if status_val not in ["Confirmado", "A definir", "Mata-mata"]:
+                status_val = "A definir"
             match_rows.append({
-                "date": m.get("date", ""),
-                "time": m.get("time", ""),
-                "stage": m.get("stage", ""),
+                "date": "" if m.get("date") is None else str(m.get("date")),
+                "time": "" if m.get("time") is None else str(m.get("time")),
+                "stage": "" if m.get("stage") is None else str(m.get("stage")),
                 "time_1": t1,
                 "time_2": t2,
-                "status": m.get("status", "A definir"),
+                "status": status_val,
             })
 
-        df_matches = pd.DataFrame(match_rows or [{"date": "", "time": "", "stage": "", "time_1": "", "time_2": "", "status": "A definir"}])
+        df_matches = pd.DataFrame(
+            match_rows or [{"date": "", "time": "", "stage": "", "time_1": "", "time_2": "", "status": "A definir"}],
+            columns=match_cols,
+        ).astype(str)
+
         edited_matches = st.data_editor(
             df_matches,
             num_rows="dynamic",
             use_container_width=True,
+            hide_index=True,
             key=f"editor_matches_{s_idx}",
             column_config={
                 "date": st.column_config.TextColumn("Data"),
@@ -373,7 +407,7 @@ with tabs[2]:
 
     if g_idx is not None and grupos:
         grupo = grupos[g_idx]
-        grupo["label"] = st.text_input("Rótulo do Grupo", grupo.get("label", ""), key=f"g_lbl_{g_idx}")
+        grupo["label"] = st.text_input("Rótulo do Grupo", str(grupo.get("label", "") or ""), key=f"g_lbl_{g_idx}")
         teams = grupo.setdefault("teams", [])
 
         col_t, col_add_t = st.columns([3, 1])
@@ -403,36 +437,60 @@ with tabs[2]:
             team = teams[t_idx]
             c1, c2, c3, c4 = st.columns([2, 1, 2, 2])
             with c1:
-                team["name"] = st.text_input("Nome da seleção", team.get("name", ""), key=f"t_name_{g_idx}_{t_idx}")
+                team["name"] = st.text_input("Nome da seleção", str(team.get("name", "") or ""), key=f"t_name_{g_idx}_{t_idx}")
             with c2:
-                team["code"] = st.text_input("Sigla", team.get("code", ""), key=f"t_code_{g_idx}_{t_idx}")
+                team["code"] = st.text_input("Sigla", str(team.get("code", "") or ""), key=f"t_code_{g_idx}_{t_idx}")
             with c3:
-                team["confed"] = st.text_input("Confederação", team.get("confed", ""), key=f"t_conf_{g_idx}_{t_idx}")
+                team["confed"] = st.text_input("Confederação", str(team.get("confed", "") or ""), key=f"t_conf_{g_idx}_{t_idx}")
             with c4:
-                team["coach"] = st.text_input("Técnica(o)", team.get("coach", ""), key=f"t_coach_{g_idx}_{t_idx}")
+                team["coach"] = st.text_input("Técnica(o)", str(team.get("coach", "") or ""), key=f"t_coach_{g_idx}_{t_idx}")
 
             c5, c6, c7, c8 = st.columns(4)
             with c5:
-                team["ranking"] = st.text_input("Ranking", str(team.get("ranking", "")), key=f"t_rank_{g_idx}_{t_idx}")
+                team["ranking"] = st.text_input("Ranking", str(team.get("ranking", "") or ""), key=f"t_rank_{g_idx}_{t_idx}")
             with c6:
-                team["appearances"] = st.text_input("Copas", str(team.get("appearances", "")), key=f"t_app_{g_idx}_{t_idx}")
+                team["appearances"] = st.text_input("Copas", str(team.get("appearances", "") or ""), key=f"t_app_{g_idx}_{t_idx}")
             with c7:
-                team["bestResult"] = st.text_input("Melhor marca", team.get("bestResult", ""), key=f"t_best_{g_idx}_{t_idx}")
+                team["bestResult"] = st.text_input("Melhor marca", str(team.get("bestResult", "") or ""), key=f"t_best_{g_idx}_{t_idx}")
             with c8:
-                team["slot"] = st.text_input("Subtítulo / Slot", team.get("slot", team.get("note", "")), key=f"t_slot_{g_idx}_{t_idx}")
+                team["slot"] = st.text_input("Subtítulo / Slot", str(team.get("slot", team.get("note", "")) or ""), key=f"t_slot_{g_idx}_{t_idx}")
 
             st.markdown("**Elenco / Fichas das jogadoras**")
-            p_rows = team.get("players", [])
-            df_players = pd.DataFrame(p_rows or [{"num": "", "name": "", "pos": "MEI", "club": "", "cups": ""}])
+            player_cols = ["num", "name", "pos", "club", "cups"]
+            valid_positions = ["GOL", "DEF", "ZAG", "LAT", "MEI", "ATA"]
+            p_rows = []
+            for p in team.get("players", []) or []:
+                if not isinstance(p, dict):
+                    continue
+                pos_val = str(p.get("pos") or "MEI").upper().strip()
+                if pos_val not in valid_positions:
+                    pos_val = "MEI"
+                p_rows.append({
+                    "num": "" if p.get("num") is None else str(p.get("num")),
+                    "name": "" if p.get("name") is None else str(p.get("name")),
+                    "pos": pos_val,
+                    "club": "" if p.get("club") is None else str(p.get("club")),
+                    "cups": "" if p.get("cups") is None else str(p.get("cups")),
+                })
+
+            df_players = pd.DataFrame(
+                p_rows or [{"num": "", "name": "", "pos": "MEI", "club": "", "cups": ""}],
+                columns=player_cols,
+            ).astype(str)
+
             edited_players = st.data_editor(
                 df_players,
                 num_rows="dynamic",
                 use_container_width=True,
+                hide_index=True,
                 key=f"editor_players_{g_idx}_{t_idx}",
                 column_config={
                     "num": st.column_config.TextColumn("Nº"),
                     "name": st.column_config.TextColumn("Jogadora"),
-                    "pos": st.column_config.SelectboxColumn("Posição", options=["GOL", "DEF", "ZAG", "LAT", "MEI", "ATA"]),
+                    "pos": st.column_config.SelectboxColumn(
+                        "Posição",
+                        options=valid_positions,
+                    ),
                     "club": st.column_config.TextColumn("Clube"),
                     "cups": st.column_config.TextColumn("Experiência"),
                 },
@@ -462,26 +520,27 @@ with tabs[3]:
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown("**Fase 1 • Grupos**")
-        regras["grupos_titulo"] = st.text_input("Título", regras.get("grupos_titulo", ""), key="r_g_t")
-        regras["grupos_texto"] = st.text_area("Texto", regras.get("grupos_texto", ""), height=110, key="r_g_x")
+        regras["grupos_titulo"] = st.text_input("Título", str(regras.get("grupos_titulo", "") or ""), key="r_g_t")
+        regras["grupos_texto"] = st.text_area("Texto", str(regras.get("grupos_texto", "") or ""), height=110, key="r_g_x")
     with c2:
         st.markdown("**Fase 2 • Mata-mata**")
-        regras["mata_mata_titulo"] = st.text_input("Título", regras.get("mata_mata_titulo", ""), key="r_m_t")
-        regras["mata_mata_texto"] = st.text_area("Texto", regras.get("mata_mata_texto", ""), height=110, key="r_m_x")
+        regras["mata_mata_titulo"] = st.text_input("Título", str(regras.get("mata_mata_titulo", "") or ""), key="r_m_t")
+        regras["mata_mata_texto"] = st.text_area("Texto", str(regras.get("mata_mata_texto", "") or ""), height=110, key="r_m_x")
     with c3:
         st.markdown("**Elencos & Substituições**")
-        regras["elenco_titulo"] = st.text_input("Título", regras.get("elenco_titulo", ""), key="r_e_t")
-        regras["elenco_texto"] = st.text_area("Texto", regras.get("elenco_texto", ""), height=110, key="r_e_x")
+        regras["elenco_titulo"] = st.text_input("Título", str(regras.get("elenco_titulo", "") or ""), key="r_e_t")
+        regras["elenco_texto"] = st.text_area("Texto", str(regras.get("elenco_texto", "") or ""), height=110, key="r_e_x")
 
     st.divider()
     col_d, col_a = st.columns(2)
     with col_d:
         st.markdown("**Critérios de desempate na fase de grupos**")
-        df_des = pd.DataFrame(normalize_list_items(regras.get("desempate", [])))
+        df_des = pd.DataFrame(normalize_list_items(regras.get("desempate", [])), columns=["titulo", "descricao"]).astype(str)
         ed_des = st.data_editor(
             df_des,
             num_rows="dynamic",
             use_container_width=True,
+            hide_index=True,
             key="editor_desempate",
             column_config={
                 "titulo": st.column_config.TextColumn("Critério (negrito)"),
@@ -496,11 +555,12 @@ with tabs[3]:
 
     with col_a:
         st.markdown("**Tecnologia & arbitragem**")
-        df_arb = pd.DataFrame(normalize_list_items(regras.get("arbitragem", [])))
+        df_arb = pd.DataFrame(normalize_list_items(regras.get("arbitragem", [])), columns=["titulo", "descricao"]).astype(str)
         ed_arb = st.data_editor(
             df_arb,
             num_rows="dynamic",
             use_container_width=True,
+            hide_index=True,
             key="editor_arbitragem",
             column_config={
                 "titulo": st.column_config.TextColumn("Item (negrito)"),
@@ -518,14 +578,33 @@ with tabs[3]:
 # ---------------------------------------------------------
 with tabs[4]:
     st.subheader("Ranking histórico de títulos")
+    camp_rows = []
+    for c in dados.get("campeoes", []) or []:
+        if not isinstance(c, dict):
+            continue
+        camp_rows.append({
+            "country": "" if c.get("country") is None else str(c.get("country")),
+            "titles": safe_int(c.get("titles"), 0),
+            "years": "" if c.get("years") is None else str(c.get("years")),
+            "runnersUp": safe_int(c.get("runnersUp"), 0),
+            "appearances": safe_int(c.get("appearances"), 0),
+        })
+
     df_camp = pd.DataFrame(
-        dados.get("campeoes", [])
-        or [{"country": "", "titles": 0, "years": "", "runnersUp": 0, "appearances": 0}]
+        camp_rows or [{"country": "", "titles": 0, "years": "", "runnersUp": 0, "appearances": 0}],
+        columns=["country", "titles", "years", "runnersUp", "appearances"],
     )
+    df_camp["country"] = df_camp["country"].astype(str)
+    df_camp["years"] = df_camp["years"].astype(str)
+    df_camp["titles"] = pd.to_numeric(df_camp["titles"], errors="coerce").fillna(0).astype(int)
+    df_camp["runnersUp"] = pd.to_numeric(df_camp["runnersUp"], errors="coerce").fillna(0).astype(int)
+    df_camp["appearances"] = pd.to_numeric(df_camp["appearances"], errors="coerce").fillna(0).astype(int)
+
     ed_camp = st.data_editor(
         df_camp,
         num_rows="dynamic",
         use_container_width=True,
+        hide_index=True,
         key="editor_campeoes",
         column_config={
             "country": st.column_config.TextColumn("Seleção"),
@@ -538,10 +617,10 @@ with tabs[4]:
     dados["campeoes"] = [
         {
             "country": str(r.get("country", "")).strip(),
-            "titles": int(r.get("titles") or 0),
+            "titles": safe_int(r.get("titles"), 0),
             "years": str(r.get("years", "")).strip(),
-            "runnersUp": int(r.get("runnersUp") or 0),
-            "appearances": int(r.get("appearances") or 0),
+            "runnersUp": safe_int(r.get("runnersUp"), 0),
+            "appearances": safe_int(r.get("appearances"), 0),
         }
         for _, r in ed_camp.iterrows()
         if str(r.get("country", "")).strip()
@@ -549,14 +628,28 @@ with tabs[4]:
 
     st.divider()
     st.subheader("Todas as finais da Copa do Mundo Feminina")
+    ed_rows = []
+    for e in dados.get("edicoes", []) or []:
+        if not isinstance(e, dict):
+            continue
+        ed_rows.append({
+            "year": "" if e.get("year") is None else str(e.get("year")),
+            "host": "" if e.get("host") is None else str(e.get("host")),
+            "champion": "" if e.get("champion") is None else str(e.get("champion")),
+            "score": "" if e.get("score") is None else str(e.get("score")),
+            "runnerUp": "" if e.get("runnerUp") is None else str(e.get("runnerUp")),
+        })
+
     df_ed = pd.DataFrame(
-        dados.get("edicoes", [])
-        or [{"year": "", "host": "", "champion": "", "score": "", "runnerUp": ""}]
-    )
+        ed_rows or [{"year": "", "host": "", "champion": "", "score": "", "runnerUp": ""}],
+        columns=["year", "host", "champion", "score", "runnerUp"],
+    ).astype(str)
+
     ed_ed = st.data_editor(
         df_ed,
         num_rows="dynamic",
         use_container_width=True,
+        hide_index=True,
         key="editor_edicoes",
         column_config={
             "year": st.column_config.TextColumn("Ano"),
@@ -583,21 +676,46 @@ with tabs[4]:
 # ---------------------------------------------------------
 with tabs[5]:
     st.subheader("Tabela do Ranking Mundial Feminino FIFA")
+    valid_confeds = ["UEFA", "CONCACAF", "AFC", "CONMEBOL", "CAF", "OFC"]
+    rank_rows = []
+    for r in dados.get("fifa_ranking", []) or []:
+        if not isinstance(r, dict):
+            continue
+        conf = str(r.get("confed") or "UEFA").upper().strip()
+        if conf not in valid_confeds:
+            conf = "UEFA"
+        rank_rows.append({
+            "rank": safe_int(r.get("rank"), 1),
+            "team": "" if r.get("team") is None else str(r.get("team")),
+            "confed": conf,
+            "points": safe_float(r.get("points"), 0.0),
+            "diff": safe_float(r.get("diff"), 0.0),
+            "group": "" if r.get("group") is None else str(r.get("group")),
+        })
+
     df_rank = pd.DataFrame(
-        dados.get("fifa_ranking", [])
-        or [{"rank": 1, "team": "", "confed": "UEFA", "points": 0.0, "diff": 0.0, "group": ""}]
+        rank_rows or [{"rank": 1, "team": "", "confed": "UEFA", "points": 0.0, "diff": 0.0, "group": ""}],
+        columns=["rank", "team", "confed", "points", "diff", "group"],
     )
+    df_rank["rank"] = pd.to_numeric(df_rank["rank"], errors="coerce").fillna(1).astype(int)
+    df_rank["team"] = df_rank["team"].astype(str)
+    df_rank["confed"] = df_rank["confed"].astype(str)
+    df_rank["points"] = pd.to_numeric(df_rank["points"], errors="coerce").fillna(0.0).astype(float)
+    df_rank["diff"] = pd.to_numeric(df_rank["diff"], errors="coerce").fillna(0.0).astype(float)
+    df_rank["group"] = df_rank["group"].astype(str)
+
     ed_rank = st.data_editor(
         df_rank,
         num_rows="dynamic",
         use_container_width=True,
+        hide_index=True,
         key="editor_ranking",
         column_config={
             "rank": st.column_config.NumberColumn("Pos.", min_value=1, step=1),
             "team": st.column_config.TextColumn("Seleção"),
             "confed": st.column_config.SelectboxColumn(
                 "Confed.",
-                options=["UEFA", "CONCACAF", "AFC", "CONMEBOL", "CAF", "OFC"],
+                options=valid_confeds,
             ),
             "points": st.column_config.NumberColumn("Pontos", format="%.2f"),
             "diff": st.column_config.NumberColumn("Var.", format="%.1f"),
@@ -606,11 +724,11 @@ with tabs[5]:
     )
     dados["fifa_ranking"] = [
         {
-            "rank": int(r.get("rank") or 0),
+            "rank": safe_int(r.get("rank"), 0),
             "team": str(r.get("team", "")).strip(),
             "confed": str(r.get("confed", "")).strip(),
-            "points": float(r.get("points") or 0.0),
-            "diff": float(r.get("diff") or 0.0),
+            "points": safe_float(r.get("points"), 0.0),
+            "diff": safe_float(r.get("diff"), 0.0),
             "group": str(r.get("group", "")).strip(),
         }
         for _, r in ed_rank.iterrows()
@@ -658,7 +776,14 @@ with tabs[6]:
         if not gh_token.strip():
             st.error("Informe um GitHub Token com permissão de escrita no repositório.")
         else:
-            ok, msg = push_to_github(dados, gh_token.strip(), gh_repo.strip(), gh_branch.strip(), gh_path.strip(), gh_msg.strip())
+            ok, msg = push_to_github(
+                dados,
+                gh_token.strip(),
+                gh_repo.strip(),
+                gh_branch.strip(),
+                gh_path.strip(),
+                gh_msg.strip(),
+            )
             if ok:
                 st.success(msg)
             else:
