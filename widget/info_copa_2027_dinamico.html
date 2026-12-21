@@ -257,7 +257,7 @@
     .team-inline {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       vertical-align: middle;
     }
 
@@ -724,6 +724,79 @@
       background: var(--amber);
     }
 
+    .ranking-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brasil-chip {
+      background: rgba(14, 166, 107, 0.10);
+      border: 1px solid rgba(14, 166, 107, 0.45);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .brasil-chip .rank-num {
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    .brasil-chip .pts {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .confed-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .confed-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .confed-btn:hover {
+      color: var(--text);
+      border-color: rgba(148, 173, 204, 0.35);
+    }
+
+    .confed-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .group-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: #34d399;
+      border: 1px solid rgba(14, 166, 107, 0.35);
+      white-space: nowrap;
+    }
+
     .table-wrap {
       overflow-x: auto;
     }
@@ -820,7 +893,7 @@
       align-items: center;
     }
 
-    select, input[type="search"] {
+    select {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -830,8 +903,9 @@
       min-width: 200px;
     }
 
-    .diff-up { color: #34d399; font-weight: 700; }
-    .diff-down { color: var(--danger); font-weight: 700; }
+    .diff-up { color: #f87171; font-weight: 700; }
+    .diff-down { color: #f87171; font-weight: 700; }
+    .diff-pos { color: #34d399; font-weight: 700; }
     .diff-eq { color: var(--muted); }
 
     .footer-bar {
@@ -980,6 +1054,7 @@
     let selectedGroupIndex = 0;
     let selectedTeamIndex = 0;
     let selectedPosFilter = "Todas";
+    let selectedConfedFilter = "Copa 2027";
 
     function esc(v) {
       return String(v ?? "")
@@ -1095,6 +1170,19 @@
       const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
       if (!parts.length) return "JG";
       return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function formatPoints(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return esc(val ?? "—");
+      return n.toFixed(2);
+    }
+
+    function formatDiff(val) {
+      const n = Number(val || 0);
+      if (!Number.isFinite(n) || n === 0) return { text: "0.0", cls: "diff-eq" };
+      if (n > 0) return { text: `+${n.toFixed(1)}`, cls: "diff-pos" };
+      return { text: n.toFixed(1), cls: "diff-down" };
     }
 
     function mergeData(base, remote) {
@@ -1718,49 +1806,89 @@
       const el = document.getElementById("tab-ranking");
       const meta = DADOS.meta || {};
       const list = DADOS.fifa_ranking || [];
+      const brasilRow = list.find((r) => String(r.team || "").trim().toLowerCase() === "brasil") || {
+        rank: 7,
+        points: 1971.41
+      };
+
+      const confeds = ["Copa 2027", "Todas", "UEFA", "CONCACAF", "AFC", "CONMEBOL", "CAF", "OFC"];
+
+      const rows = list.filter((r) => {
+        const conf = String(r.confed || "").trim().toUpperCase();
+        const grp = String(r.group || "").trim();
+        if (selectedConfedFilter === "Copa 2027") {
+          return Boolean(grp) && grp !== "—" && !grp.toLowerCase().includes("fora");
+        }
+        if (selectedConfedFilter === "Todas") return true;
+        return conf === selectedConfedFilter;
+      });
+
       el.innerHTML = `
         <div class="card">
-          <div class="section-head">
-            <h3>Ranking FIFA Feminino</h3>
-            <span style="font-size:0.78rem;color:var(--muted)">Ref.: ${esc(meta.ranking_ref || "07/12/2026")} • Próxima: ${esc(meta.ranking_proxima || "08/03/2027")}</span>
+          <div class="ranking-top">
+            <div>
+              <h3 style="font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:800;">
+                <span style="color:#60a5fa;margin-right:6px;">●</span>Ranking mundial feminino FIFA
+              </h3>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">
+                Atualização oficial de ${esc(meta.ranking_ref || "07/12/2026")} • Fonte: <span style="color:#34d399;">inside.fifa.com</span>
+              </div>
+            </div>
+            <div class="brasil-chip">
+              ${flagHtml("Brasil")}
+              <span>Brasil</span>
+              <span class="rank-num">#${esc(brasilRow.rank || 7)}</span>
+              <span class="pts">• ${formatPoints(brasilRow.points)} pts</span>
+            </div>
           </div>
-          <div class="controls">
-            <input type="search" id="rank-search" placeholder="Filtrar seleção ou confederação..." />
+
+          <div class="confed-pills">
+            ${confeds.map((c) => `
+              <button type="button" class="confed-btn ${selectedConfedFilter === c ? "active" : ""}" data-confed="${esc(c)}">${esc(c)}</button>
+            `).join("")}
           </div>
-          <div id="rank-table"></div>
-        </div>
-      `;
-      const input = document.getElementById("rank-search");
-      const box = document.getElementById("rank-table");
-      const draw = (q = "") => {
-        const term = q.trim().toLowerCase();
-        const rows = list.filter((r) => !term || String(r.team || "").toLowerCase().includes(term) || String(r.confed || "").toLowerCase().includes(term));
-        box.innerHTML = `
+
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Pos.</th><th>Seleção</th><th>Confed.</th><th>Pontos</th><th>Var.</th><th>Grupo</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Pos.</th>
+                  <th>Seleção</th>
+                  <th>Confed.</th>
+                  <th>Grupo 2027</th>
+                  <th style="text-align:right;">Var.</th>
+                  <th style="text-align:right;">Pontos</th>
+                </tr>
+              </thead>
               <tbody>
-                ${rows.map((r) => {
-                  const diff = Number(r.diff || 0);
-                  const cls = diff > 0 ? "diff-up" : diff < 0 ? "diff-down" : "diff-eq";
+                ${rows.length ? rows.map((r) => {
+                  const diff = formatDiff(r.diff);
+                  const grp = String(r.group || "—");
+                  const isCopaGroup = grp.toLowerCase().startsWith("grupo ");
                   return `
                     <tr>
-                      <td><strong>${esc(r.rank)}º</strong></td>
-                      <td><span class="team-inline">${flagHtml(r.team)} <span>${esc(r.team)}</span></span></td>
+                      <td style="color:var(--amber);font-weight:800;">#${esc(r.rank)}</td>
+                      <td><span class="team-inline">${flagHtml(r.team)} <strong>${esc(r.team)}</strong></span></td>
                       <td style="color:var(--muted)">${esc(r.confed || "—")}</td>
-                      <td>${esc(r.points)}</td>
-                      <td class="${cls}">${diff > 0 ? `+${diff}` : diff}</td>
-                      <td>${esc(r.group || "—")}</td>
-                    </tr>`;
-                }).join("")}
+                      <td>${isCopaGroup ? `<span class="group-pill">${esc(grp)}</span>` : `<span style="color:var(--muted)">${esc(grp)}</span>`}</td>
+                      <td style="text-align:right;" class="${diff.cls}">${diff.text}</td>
+                      <td style="text-align:right;font-weight:800;">${formatPoints(r.points)}</td>
+                    </tr>
+                  `;
+                }).join("") : `<tr><td colspan="6" style="color:var(--muted);text-align:center;">Sem seleções para o filtro selecionado.</td></tr>`}
               </tbody>
             </table>
           </div>
-        `;
-        sendHeight();
-      };
-      input.addEventListener("input", (e) => draw(e.target.value));
-      draw();
+        </div>
+      `;
+
+      el.querySelectorAll("[data-confed]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedConfedFilter = btn.dataset.confed;
+          renderRanking();
+          sendHeight();
+        });
+      });
     }
 
     function sendHeight() {
