@@ -644,6 +644,86 @@
     .pos-badge.gol { color: var(--amber); border-color: rgba(245, 183, 39, 0.35); background: var(--amber-soft); }
     .pos-badge.ata { color: #34d399; border-color: rgba(14, 166, 107, 0.35); background: var(--brand-soft); }
 
+    .champ-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .champ-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .champ-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .champ-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rank-chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .champ-trophies {
+      color: var(--amber);
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+    }
+
+    .champ-years {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .champ-years strong {
+      color: var(--text);
+    }
+
+    .champ-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .champ-bar-track {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(148, 173, 204, 0.14);
+      overflow: hidden;
+    }
+
+    .champ-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+
+    .champ-bar-fill.gold {
+      background: var(--amber);
+    }
+
     .table-wrap {
       overflow-x: auto;
     }
@@ -1560,37 +1640,73 @@
     function renderCampeas() {
       const campeoes = DADOS.campeoes || [];
       const edicoes = DADOS.edicoes || [];
+      const maxTitles = Math.max(1, ...campeoes.map((c) => Number(c.titles || 0)));
+      const totalEdicoes = edicoes.length || 9;
+
       document.getElementById("tab-campeas").innerHTML = `
         <div class="card">
-          <div class="section-head"><h3>Quadro de Campeãs</h3></div>
-          <div class="table-wrap" style="margin-bottom:16px;">
-            <table>
-              <thead><tr><th>Seleção</th><th>Títulos</th><th>Anos</th><th>Vices</th><th>Part.</th></tr></thead>
-              <tbody>
-                ${campeoes.map((c) => `
-                  <tr>
-                    <td><span class="team-inline">${flagHtml(c.country)} <strong>${esc(c.country)}</strong></span></td>
-                    <td><span class="pill ok">${esc(c.titles)}</span></td>
-                    <td style="color:var(--muted)">${esc(c.years)}</td>
-                    <td>${esc(c.runnersUp)}</td>
-                    <td>${esc(c.appearances)}</td>
-                  </tr>`).join("")}
-              </tbody>
-            </table>
+          <div class="section-head">
+            <h3><span style="color:var(--amber);margin-right:6px;">●</span>Ranking histórico de títulos (1991–2023)</h3>
+            <span style="font-size:0.78rem;color:var(--muted)">${totalEdicoes} edições disputadas</span>
           </div>
-          <div class="section-head"><h3>Edições &amp; Finais</h3></div>
+
+          <div class="champ-list">
+            ${campeoes.map((c, idx) => {
+              const titles = Number(c.titles || 0);
+              const runnersUp = Number(c.runnersUp || 0);
+              const pct = Math.max(8, Math.round((titles / maxTitles) * 100));
+              const trophies = titles > 0 ? "🏆".repeat(Math.min(titles, 6)) : "";
+              const isLeader = idx === 0;
+              return `
+                <div class="champ-card">
+                  <div class="champ-top">
+                    <div class="champ-left">
+                      <span class="rank-chip">#${idx + 1}</span>
+                      <span class="team-inline">${flagHtml(c.country)} <strong style="font-size:0.98rem;text-transform:uppercase;">${esc(c.country)}</strong></span>
+                      ${trophies ? `<span class="champ-trophies" aria-label="${titles} títulos">${trophies}</span>` : ""}
+                      ${c.years ? `<span class="champ-years">Anos dos títulos: <strong>${esc(c.years)}</strong></span>` : ""}
+                    </div>
+                    <div class="champ-badges">
+                      <span class="pill knockout">${titles} ${titles === 1 ? "Título" : "Títulos"}</span>
+                      <span class="pill pending">${runnersUp} ${runnersUp === 1 ? "Vice" : "Vices"}</span>
+                    </div>
+                  </div>
+                  <div class="champ-bar-track">
+                    <div class="champ-bar-fill ${isLeader ? "gold" : ""}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="section-head">
+            <h3><span style="color:var(--amber);margin-right:6px;">●</span>Todas as finais da Copa do Mundo Feminina</h3>
+            <span style="font-size:0.78rem;color:#34d399;font-weight:600;">Brasil 2027 é a 10ª edição</span>
+          </div>
+
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Ano</th><th>Sede</th><th>Campeã</th><th>Placar</th><th>Vice</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Ano</th>
+                  <th>País-sede</th>
+                  <th>Campeã</th>
+                  <th style="text-align:center;">Placar</th>
+                  <th style="text-align:right;">Vice-campeã</th>
+                </tr>
+              </thead>
               <tbody>
                 ${edicoes.map((e) => `
                   <tr>
                     <td><strong>${esc(e.year)}</strong></td>
                     <td style="color:var(--muted)">${esc(e.host)}</td>
-                    <td><span class="team-inline">${flagHtml(e.champion)} <span>${esc(e.champion)}</span></span></td>
-                    <td>${esc(e.score)}</td>
-                    <td style="color:var(--muted)"><span class="team-inline">${flagHtml(e.runnerUp)} <span>${esc(e.runnerUp)}</span></span></td>
-                  </tr>`).join("")}
+                    <td><span class="team-inline">${flagHtml(e.champion)} <strong>${esc(e.champion)}</strong></span></td>
+                    <td style="text-align:center;color:var(--amber);font-weight:700;">${esc(e.score)}</td>
+                    <td style="text-align:right;color:var(--muted);">
+                      <span class="team-inline" style="justify-content:flex-end;"><span>${esc(e.runnerUp)}</span> ${flagHtml(e.runnerUp)}</span>
+                    </td>
+                  </tr>
+                `).join("")}
               </tbody>
             </table>
           </div>
