@@ -318,8 +318,8 @@ with tabs[1]:
         with c7:
             sede["highlight"] = st.text_input("Destaque / Tag", str(sede.get("highlight", sede.get("tag", "")) or ""), key=f"s_hl_{s_idx}")
 
-        st.markdown("**Agenda de partidas desta sede**")
-        match_cols = ["date", "time", "stage", "time_1", "time_2", "status"]
+        st.markdown("**Agenda de partidas desta sede** *(Placar e Link de narração são opcionais)*")
+        match_cols = ["date", "time", "stage", "time_1", "time_2", "score", "status", "coverage_url"]
         match_rows = []
         for m in sede.get("matches", []) or []:
             if not isinstance(m, dict):
@@ -343,11 +343,13 @@ with tabs[1]:
                 "stage": "" if m.get("stage") is None else str(m.get("stage")),
                 "time_1": t1,
                 "time_2": t2,
+                "score": "" if m.get("score") is None else str(m.get("score")),
                 "status": status_val,
+                "coverage_url": "" if m.get("coverage_url") is None else str(m.get("coverage_url")),
             })
 
         df_matches = pd.DataFrame(
-            match_rows or [{"date": "", "time": "", "stage": "", "time_1": "", "time_2": "", "status": "A definir"}],
+            match_rows or [{"date": "", "time": "", "stage": "", "time_1": "", "time_2": "", "score": "", "status": "A definir", "coverage_url": ""}],
             columns=match_cols,
         ).astype(str)
 
@@ -363,23 +365,32 @@ with tabs[1]:
                 "stage": st.column_config.TextColumn("Fase / Grupo"),
                 "time_1": st.column_config.TextColumn("Mandante"),
                 "time_2": st.column_config.TextColumn("Visitante"),
+                "score": st.column_config.TextColumn("Placar (opc.)", help="Ex.: 2 x 0 ou 1 (4) x (3) 1"),
                 "status": st.column_config.SelectboxColumn(
                     "Status",
                     options=["Confirmado", "A definir", "Mata-mata"],
                 ),
+                "coverage_url": st.column_config.TextColumn("Link narração (opc.)", help="URL http(s) da página de narração"),
             },
         )
         new_matches = []
         for _, row in edited_matches.iterrows():
             if not any(str(row.get(k, "")).strip() for k in ["date", "time_1", "time_2", "stage"]):
                 continue
-            new_matches.append({
+            item: dict[str, Any] = {
                 "date": str(row.get("date", "")).strip(),
                 "time": str(row.get("time", "")).strip(),
                 "stage": str(row.get("stage", "")).strip(),
                 "sides": [str(row.get("time_1", "")).strip(), str(row.get("time_2", "")).strip()],
                 "status": str(row.get("status", "A definir")).strip(),
-            })
+            }
+            score_val = str(row.get("score", "")).strip()
+            cov_val = str(row.get("coverage_url", "")).strip()
+            if score_val:
+                item["score"] = score_val
+            if cov_val:
+                item["coverage_url"] = cov_val
+            new_matches.append(item)
         sede["matches"] = new_matches
 
         if st.button("🗑️ Remover esta sede", key=f"del_sede_{s_idx}"):
@@ -487,10 +498,7 @@ with tabs[2]:
                 column_config={
                     "num": st.column_config.TextColumn("Nº"),
                     "name": st.column_config.TextColumn("Jogadora"),
-                    "pos": st.column_config.SelectboxColumn(
-                        "Posição",
-                        options=valid_positions,
-                    ),
+                    "pos": st.column_config.SelectboxColumn("Posição", options=valid_positions),
                     "club": st.column_config.TextColumn("Clube"),
                     "cups": st.column_config.TextColumn("Experiência"),
                 },
@@ -713,10 +721,7 @@ with tabs[5]:
         column_config={
             "rank": st.column_config.NumberColumn("Pos.", min_value=1, step=1),
             "team": st.column_config.TextColumn("Seleção"),
-            "confed": st.column_config.SelectboxColumn(
-                "Confed.",
-                options=valid_confeds,
-            ),
+            "confed": st.column_config.SelectboxColumn("Confed.", options=valid_confeds),
             "points": st.column_config.NumberColumn("Pontos", format="%.2f"),
             "diff": st.column_config.NumberColumn("Var.", format="%.1f"),
             "group": st.column_config.TextColumn("Grupo 2027"),
