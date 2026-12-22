@@ -199,13 +199,8 @@
       color: #fff;
     }
 
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
     .card {
       background: var(--panel);
@@ -302,9 +297,7 @@
       margin-top: 3px;
     }
 
-    .brasil-meta strong {
-      color: var(--text);
-    }
+    .brasil-meta strong { color: var(--text); }
 
     .btn-primary {
       background: var(--brand);
@@ -318,9 +311,7 @@
       transition: background 0.15s ease;
     }
 
-    .btn-primary:hover {
-      background: var(--brand-strong);
-    }
+    .btn-primary:hover { background: var(--brand-strong); }
 
     .btn-ghost {
       background: var(--panel-2);
@@ -331,6 +322,62 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(148, 173, 204, 0.4);
+    }
+
+    .opening-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 183, 39, 0.35);
+      white-space: nowrap;
+      margin-left: 4px;
+    }
+
+    .coverage-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #34d399;
+      background: var(--brand-soft);
+      border: 1px solid rgba(14, 166, 107, 0.35);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .coverage-link:hover {
+      background: rgba(14, 166, 107, 0.25);
+      border-color: var(--brand);
+    }
+
+    .actions-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .kpi-grid-3 {
@@ -362,9 +409,7 @@
       color: var(--amber);
     }
 
-    .kpi-box .val.green {
-      color: #34d399;
-    }
+    .kpi-box .val.green { color: #34d399; }
 
     .opening-card {
       display: flex;
@@ -443,14 +488,8 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .venue-card:hover {
-      border-color: rgba(148, 173, 204, 0.35);
-    }
-
-    .venue-card.active {
-      background: rgba(14, 166, 107, 0.10);
-      border-color: var(--brand);
-    }
+    .venue-card:hover { border-color: rgba(148, 173, 204, 0.35); }
+    .venue-card.active { background: rgba(14, 166, 107, 0.10); border-color: var(--brand); }
 
     .venue-header-card {
       background: var(--panel-2);
@@ -465,11 +504,7 @@
       margin-bottom: 16px;
     }
 
-    .venue-stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .venue-stats { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .venue-stat-box {
       background: var(--panel);
@@ -495,16 +530,9 @@
       color: var(--text);
     }
 
-    .venue-stat-box .val.green {
-      color: #34d399;
-    }
+    .venue-stat-box .val.green { color: #34d399; }
 
-    .group-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .group-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 
     .group-btn {
       background: var(--panel-2);
@@ -517,11 +545,7 @@
       cursor: pointer;
     }
 
-    .group-btn.active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-    }
+    .group-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
     .teams-grid {
       display: grid;
@@ -544,10 +568,7 @@
       gap: 8px;
     }
 
-    .team-card.active {
-      background: rgba(14, 166, 107, 0.10);
-      border-color: var(--brand);
-    }
+    .team-card.active { background: rgba(14, 166, 107, 0.10); border-color: var(--brand); }
 
     .team-code {
       font-size: 0.72rem;
@@ -573,11 +594,7 @@
       margin-bottom: 16px;
     }
 
-    .pos-filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .pos-filters { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .pos-btn {
       background: var(--panel-2);
@@ -590,11 +607,7 @@
       cursor: pointer;
     }
 
-    .pos-btn.active {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #0b111a;
-    }
+    .pos-btn.active { background: var(--amber); border-color: var(--amber); color: #0b111a; }
 
     .players-grid {
       display: grid;
@@ -613,12 +626,7 @@
       gap: 10px;
     }
 
-    .player-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .player-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
     .avatar-circle {
       width: 46px;
@@ -662,12 +670,7 @@
     .pos-badge.gol { color: var(--amber); border-color: rgba(245, 183, 39, 0.35); background: var(--amber-soft); }
     .pos-badge.ata { color: #34d399; border-color: rgba(14, 166, 107, 0.35); background: var(--brand-soft); }
 
-    .champ-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .champ-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 
     .champ-card {
       background: var(--panel-2);
@@ -685,12 +688,7 @@
       margin-bottom: 10px;
     }
 
-    .champ-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .champ-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .rank-chip {
       background: var(--panel);
@@ -702,27 +700,10 @@
       font-weight: 800;
     }
 
-    .champ-trophies {
-      color: var(--amber);
-      font-size: 0.92rem;
-      letter-spacing: 1px;
-    }
-
-    .champ-years {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .champ-years strong {
-      color: var(--text);
-    }
-
-    .champ-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .champ-trophies { color: var(--amber); font-size: 0.92rem; letter-spacing: 1px; }
+    .champ-years { font-size: 0.8rem; color: var(--muted); }
+    .champ-years strong { color: var(--text); }
+    .champ-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .champ-bar-track {
       height: 5px;
@@ -732,15 +713,8 @@
       overflow: hidden;
     }
 
-    .champ-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--brand);
-    }
-
-    .champ-bar-fill.gold {
-      background: var(--amber);
-    }
+    .champ-bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+    .champ-bar-fill.gold { background: var(--amber); }
 
     .ranking-top {
       display: flex;
@@ -763,22 +737,10 @@
       font-weight: 700;
     }
 
-    .brasil-chip .rank-num {
-      color: #34d399;
-      font-weight: 800;
-    }
+    .brasil-chip .rank-num { color: #34d399; font-weight: 800; }
+    .brasil-chip .pts { color: var(--muted); font-weight: 600; }
 
-    .brasil-chip .pts {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .confed-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .confed-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 
     .confed-btn {
       background: var(--panel-2);
@@ -792,16 +754,8 @@
       transition: all 0.15s ease;
     }
 
-    .confed-btn:hover {
-      color: var(--text);
-      border-color: rgba(148, 173, 204, 0.35);
-    }
-
-    .confed-btn.active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-    }
+    .confed-btn:hover { color: var(--text); border-color: rgba(148, 173, 204, 0.35); }
+    .confed-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
     .group-pill {
       display: inline-block;
@@ -815,15 +769,9 @@
       white-space: nowrap;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 
     th {
       text-align: left;
@@ -841,9 +789,7 @@
       vertical-align: middle;
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+    tr:last-child td { border-bottom: none; }
 
     .pill {
       display: inline-block;
@@ -854,72 +800,16 @@
       white-space: nowrap;
     }
 
-    .pill.ok {
-      background: var(--brand-soft);
-      color: #34d399;
-      border: 1px solid rgba(14, 166, 107, 0.35);
-    }
+    .pill.ok { background: var(--brand-soft); color: #34d399; border: 1px solid rgba(14, 166, 107, 0.35); }
+    .pill.knockout { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 183, 39, 0.35); }
+    .pill.pending { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
 
-    .pill.knockout {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid rgba(245, 183, 39, 0.35);
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 
-    .pill.pending {
-      background: var(--panel-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .subcard {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-    }
-
-    .subcard h4 {
-      font-size: 0.88rem;
-      color: #34d399;
-      margin-bottom: 6px;
-    }
-
-    .subcard ul {
-      padding-left: 18px;
-      font-size: 0.86rem;
-      color: var(--text);
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-
-    select {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.86rem;
-      min-width: 200px;
-    }
+    .subcard { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px; }
+    .subcard h4 { font-size: 0.88rem; color: #34d399; margin-bottom: 6px; }
+    .subcard ul { padding-left: 18px; font-size: 0.86rem; color: var(--text); }
 
     .diff-up { color: #f87171; font-weight: 700; }
     .diff-down { color: #f87171; font-weight: 700; }
@@ -947,44 +837,18 @@
     }
 
     @media (max-width: 980px) {
-      .venues-grid, .teams-grid, .players-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .venues-grid, .teams-grid, .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
-      .kpi-grid-3, .grid-2, .grid-3, .venues-grid, .teams-grid, .players-grid {
-        grid-template-columns: 1fr;
-      }
-      .wrap {
-        padding: 10px;
-      }
-      .topbar {
-        padding: 14px;
-        gap: 12px;
-      }
-      .brand-block {
-        width: 100%;
-        align-items: center;
-        gap: 12px;
-      }
-      .logo-wrap {
-        width: 48px;
-        height: 58px;
-      }
-      .topbar h1 {
-        font-size: 1.02rem;
-        line-height: 1.2;
-      }
-      .kpis-top {
-        width: 100%;
-        gap: 6px;
-      }
-      .kpi-pill {
-        flex: 1 1 auto;
-        justify-content: center;
-        padding: 6px 10px;
-      }
+      .kpi-grid-3, .grid-2, .grid-3, .venues-grid, .teams-grid, .players-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 10px; }
+      .topbar { padding: 14px; gap: 12px; }
+      .brand-block { width: 100%; align-items: center; gap: 12px; }
+      .logo-wrap { width: 48px; height: 58px; }
+      .topbar h1 { font-size: 1.02rem; line-height: 1.2; }
+      .kpis-top { width: 100%; gap: 6px; }
+      .kpi-pill { flex: 1 1 auto; justify-content: center; padding: 6px 10px; }
     }
   </style>
 </head>
@@ -1108,104 +972,66 @@
         .replace(/"/g, "&quot;");
     }
 
+    function safeUrl(raw) {
+      const val = String(raw || "").trim();
+      if (!val) return "";
+      if (/^https?:\/\//i.test(val)) return val;
+      return "";
+    }
+
+    function coverageHtml(rawUrl) {
+      const url = safeUrl(rawUrl);
+      if (!url) return "";
+      return `<a class="coverage-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Narração ↗</a>`;
+    }
+
+    function scoreHtml(rawScore) {
+      const score = String(rawScore || "").trim();
+      if (!score) return "";
+      return `<span class="score-chip">${esc(score)}</span>`;
+    }
+
     const FLAG_CODES = {
-      "brasil": "br",
-      "bra": "br",
-      "nova zelândia": "nz",
-      "nova zelandia": "nz",
-      "nzl": "nz",
-      "coreia do norte": "kp",
-      "prk": "kp",
-      "estados unidos": "us",
-      "usa": "us",
-      "espanha": "es",
-      "esp": "es",
-      "alemanha": "de",
-      "ger": "de",
-      "frança": "fr",
-      "franca": "fr",
-      "fra": "fr",
-      "suécia": "se",
-      "suecia": "se",
-      "swe": "se",
-      "japão": "jp",
-      "japao": "jp",
-      "jpn": "jp",
-      "noruega": "no",
-      "nor": "no",
-      "canadá": "ca",
-      "canada": "ca",
-      "can": "ca",
-      "austrália": "au",
-      "australia": "au",
-      "aus": "au",
-      "países baixos": "nl",
-      "paises baixos": "nl",
-      "holanda": "nl",
-      "ned": "nl",
-      "inglaterra": "gb-eng",
-      "eng": "gb-eng",
-      "itália": "it",
-      "italia": "it",
-      "ita": "it",
-      "colômbia": "co",
-      "colombia": "co",
-      "col": "co",
-      "argentina": "ar",
-      "arg": "ar",
-      "méxico": "mx",
-      "mexico": "mx",
-      "mex": "mx",
-      "china": "cn",
-      "chn": "cn",
-      "coreia do sul": "kr",
-      "kor": "kr",
-      "áfrica do sul": "za",
-      "africa do sul": "za",
-      "rsa": "za",
-      "nigéria": "ng",
-      "nigeria": "ng",
-      "nga": "ng",
-      "marrocos": "ma",
-      "mar": "ma",
-      "dinamarca": "dk",
-      "den": "dk",
-      "suíça": "ch",
-      "suica": "ch",
-      "sui": "ch",
-      "portugal": "pt",
-      "por": "pt",
-      "irlanda": "ie",
-      "irl": "ie",
-      "islândia": "is",
-      "islandia": "is",
-      "isl": "is",
-      "filipinas": "ph",
-      "phi": "ph",
-      "vietnã": "vn",
-      "vietna": "vn",
-      "vie": "vn",
-      "zâmbia": "zm",
-      "zambia": "zm",
-      "zam": "zm"
+      "brasil": "br", "bra": "br",
+      "nova zelândia": "nz", "nova zelandia": "nz", "nzl": "nz",
+      "coreia do norte": "kp", "prk": "kp",
+      "estados unidos": "us", "usa": "us",
+      "espanha": "es", "esp": "es",
+      "alemanha": "de", "ger": "de",
+      "frança": "fr", "franca": "fr", "fra": "fr",
+      "suécia": "se", "suecia": "se", "swe": "se",
+      "japão": "jp", "japao": "jp", "jpn": "jp",
+      "noruega": "no", "nor": "no",
+      "canadá": "ca", "canada": "ca", "can": "ca",
+      "austrália": "au", "australia": "au", "aus": "au",
+      "países baixos": "nl", "paises baixos": "nl", "holanda": "nl", "ned": "nl",
+      "inglaterra": "gb-eng", "eng": "gb-eng",
+      "itália": "it", "italia": "it", "ita": "it",
+      "colômbia": "co", "colombia": "co", "col": "co",
+      "argentina": "ar", "arg": "ar",
+      "méxico": "mx", "mexico": "mx", "mex": "mx",
+      "china": "cn", "chn": "cn",
+      "coreia do sul": "kr", "kor": "kr",
+      "áfrica do sul": "za", "africa do sul": "za", "rsa": "za",
+      "nigéria": "ng", "nigeria": "ng", "nga": "ng",
+      "marrocos": "ma", "mar": "ma",
+      "dinamarca": "dk", "den": "dk",
+      "suíça": "ch", "suica": "ch", "sui": "ch",
+      "portugal": "pt", "por": "pt",
+      "irlanda": "ie", "irl": "ie",
+      "islândia": "is", "islandia": "is", "isl": "is",
+      "filipinas": "ph", "phi": "ph",
+      "vietnã": "vn", "vietna": "vn", "vie": "vn",
+      "zâmbia": "zm", "zambia": "zm", "zam": "zm"
     };
 
     function flagHtml(name, isHero = false) {
       const key = String(name || "").trim().toLowerCase();
-      if (
-        !key ||
-        key === "aut/slv" ||
-        key === "a definir" ||
-        key.includes("grupo ") ||
-        key.includes("vencedor ") ||
-        key.includes("áustria ou el salvador")
-      ) {
+      if (!key || key === "aut/slv" || key === "a definir" || key.includes("grupo ") || key.includes("vencedor ") || key.includes("áustria ou el salvador")) {
         return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
       }
       const code = FLAG_CODES[key];
-      if (!code) {
-        return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
-      }
+      if (!code) return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
       const width = isHero ? 80 : 40;
       return `<img class="flag-img" src="https://flagcdn.com/w${width}/${code}.png" alt="${esc(name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'🏳️'}))" />`;
     }
@@ -1235,11 +1061,7 @@
         ...base,
         ...remote,
         meta: { ...(base.meta || {}), ...(remote.meta || {}) },
-        brasil_info: {
-          ...(base.brasil_info || {}),
-          ...(remote.brasil_cenario || {}),
-          ...(remote.brasil_info || {})
-        },
+        brasil_info: { ...(base.brasil_info || {}), ...(remote.brasil_cenario || {}), ...(remote.brasil_info || {}) },
         regras: { ...(base.regras || {}), ...(remote.regras || {}) },
         grupos: Array.isArray(remote.grupos) && remote.grupos.length ? remote.grupos : base.grupos,
         sedes: Array.isArray(remote.sedes) && remote.sedes.length ? remote.sedes : base.sedes,
@@ -1311,6 +1133,8 @@
               time: m.time || "",
               stage: m.stage || "",
               sides,
+              score: m.score || "",
+              coverage_url: m.coverage_url || "",
               venueIdx,
               venue: `${sede.city || ""} (${sede.uf || ""}) • ${sede.stadium || ""}`,
               status: m.status || "A definir"
@@ -1328,6 +1152,8 @@
         date: "24/06/2027",
         time: "17:00",
         sides: ["Brasil", "Nova Zelândia"],
+        score: "",
+        coverage_url: "",
         venueIdx: 0,
         venue: "Rio de Janeiro (RJ) • Estádio do Maracanã"
       };
@@ -1367,10 +1193,14 @@
               <span class="team-inline">${flagHtml(homeSide)} <span>${esc(homeSide)}</span></span>
               <span class="vs">x</span>
               <span class="team-inline">${flagHtml(awaySide)} <span>${esc(awaySide)}</span></span>
+              ${scoreHtml(abertura.score)}
             </div>
             <div class="opening-venue">${esc(abertura.venue)}</div>
           </div>
-          <button class="btn-ghost" type="button" onclick="selectVenueAndOpenTab(${Number(abertura.venueIdx || 0)})">Ver sede</button>
+          <div class="opening-actions">
+            ${coverageHtml(abertura.coverage_url)}
+            <button class="btn-ghost" type="button" onclick="selectVenueAndOpenTab(${Number(abertura.venueIdx || 0)})">Ver sede</button>
+          </div>
         </div>
 
         <div class="card">
@@ -1381,7 +1211,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Data / Hora</th><th>Confronto</th><th>Sede / Estádio</th><th>Status</th></tr>
+                <tr><th>Data / Hora</th><th>Confronto</th><th>Sede / Estádio</th><th>Status / Narração</th></tr>
               </thead>
               <tbody>
                 ${jogos.map((j) => {
@@ -1395,9 +1225,15 @@
                         <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
                         <span style="color:var(--muted);margin:0 4px;">x</span>
                         <span class="team-inline">${flagHtml(t2)} <strong>${esc(t2)}</strong></span>
+                        ${scoreHtml(j.score)}
                       </td>
                       <td style="color:var(--muted)">${esc(j.venue)}</td>
-                      <td><span class="pill ${ok ? "ok" : "pending"}">${esc(j.status)}</span></td>
+                      <td>
+                        <span class="actions-cell">
+                          <span class="pill ${ok ? "ok" : "pending"}">${esc(j.status)}</span>
+                          ${coverageHtml(j.coverage_url)}
+                        </span>
+                      </td>
                     </tr>`;
                 }).join("")}
               </tbody>
@@ -1493,7 +1329,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Data / Hora</th><th>Fase / Grupo</th><th>Confronto</th><th>Status</th></tr>
+                <tr><th>Data / Hora</th><th>Fase / Grupo</th><th>Confronto</th><th>Status / Narração</th></tr>
               </thead>
               <tbody>
                 ${matches.map((m) => {
@@ -1512,8 +1348,14 @@
                         <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
                         <span style="color:var(--muted);margin:0 4px;">x</span>
                         <span class="team-inline">${flagHtml(t2)} <strong>${esc(t2)}</strong></span>
+                        ${scoreHtml(m.score)}
                       </td>
-                      <td><span class="pill ${pillClass}">${esc(statusTxt)}</span></td>
+                      <td>
+                        <span class="actions-cell">
+                          <span class="pill ${pillClass}">${esc(statusTxt)}</span>
+                          ${coverageHtml(m.coverage_url)}
+                        </span>
+                      </td>
                     </tr>
                   `;
                 }).join("")}
