@@ -992,42 +992,89 @@
     }
 
     const FLAG_CODES = {
+      // Seleções principais e siglas
       "brasil": "br", "bra": "br",
-      "nova zelândia": "nz", "nova zelandia": "nz", "nzl": "nz",
+      "nova zelandia": "nz", "nzl": "nz",
       "coreia do norte": "kp", "prk": "kp",
       "estados unidos": "us", "usa": "us",
       "espanha": "es", "esp": "es",
       "alemanha": "de", "ger": "de",
-      "frança": "fr", "franca": "fr", "fra": "fr",
-      "suécia": "se", "suecia": "se", "swe": "se",
-      "japão": "jp", "japao": "jp", "jpn": "jp",
+      "franca": "fr", "fra": "fr",
+      "suecia": "se", "swe": "se",
+      "japao": "jp", "jpn": "jp",
       "noruega": "no", "nor": "no",
-      "canadá": "ca", "canada": "ca", "can": "ca",
-      "austrália": "au", "australia": "au", "aus": "au",
-      "países baixos": "nl", "paises baixos": "nl", "holanda": "nl", "ned": "nl",
+      "canada": "ca", "can": "ca",
+      "australia": "au", "aus": "au",
+      "paises baixos": "nl", "holanda": "nl", "ned": "nl",
       "inglaterra": "gb-eng", "eng": "gb-eng",
-      "itália": "it", "italia": "it", "ita": "it",
-      "colômbia": "co", "colombia": "co", "col": "co",
+      "italia": "it", "ita": "it",
+      "colombia": "co", "col": "co",
       "argentina": "ar", "arg": "ar",
-      "méxico": "mx", "mexico": "mx", "mex": "mx",
+      "mexico": "mx", "mex": "mx",
       "china": "cn", "chn": "cn",
       "coreia do sul": "kr", "kor": "kr",
-      "áfrica do sul": "za", "africa do sul": "za", "rsa": "za",
-      "nigéria": "ng", "nigeria": "ng", "nga": "ng",
+      "africa do sul": "za", "rsa": "za",
+      "nigeria": "ng", "nga": "ng",
       "marrocos": "ma", "mar": "ma",
       "dinamarca": "dk", "den": "dk",
-      "suíça": "ch", "suica": "ch", "sui": "ch",
+      "suica": "ch", "sui": "ch",
       "portugal": "pt", "por": "pt",
       "irlanda": "ie", "irl": "ie",
-      "islândia": "is", "islandia": "is", "isl": "is",
+      "islandia": "is", "isl": "is",
       "filipinas": "ph", "phi": "ph",
-      "vietnã": "vn", "vietna": "vn", "vie": "vn",
-      "zâmbia": "zm", "zambia": "zm", "zam": "zm"
+      "vietna": "vn", "vie": "vn",
+      "zambia": "zm", "zam": "zm",
+
+      // Candidatos frequentes de repescagem / extensões
+      "austria": "at", "aut": "at",
+      "el salvador": "sv", "slv": "sv",
+      "chile": "cl", "chi": "cl",
+      "camaroes": "cm", "cmr": "cm",
+      "haiti": "ht", "hai": "ht",
+      "papua nova guine": "pg", "png": "pg",
+      "paraguai": "py", "par": "py",
+      "venezuela": "ve", "ven": "ve",
+      "peru": "pe", "per": "pe",
+      "uruguai": "uy", "uru": "uy",
+      "equador": "ec", "ecu": "ec",
+      "costa rica": "cr", "crc": "cr",
+      "jamaica": "jm", "jam": "jm",
+      "panama": "pa", "pan": "pa",
+      "eslovaquia": "sk", "svk": "sk",
+      "eslovenia": "si", "svn": "si",
+      "polonia": "pl", "pol": "pl",
+      "ucrania": "ua", "ukr": "ua",
+      "belgica": "be", "bel": "be",
+      "gales": "gb-wls", "wal": "gb-wls",
+      "escocia": "gb-sct", "sco": "gb-sct",
+      "irlanda do norte": "gb-nir", "nir": "gb-nir",
+      "gana": "gh", "gha": "gh",
+      "senegal": "sn", "sen": "sn",
+      "botsuana": "bw", "bot": "bw",
+      "taipé chinesa": "tw", "taipe chinesa": "tw", "tpe": "tw",
+      "tailandia": "th", "tha": "th",
+      "india": "in", "ind": "in",
+      "uzbequistao": "uz", "uzb": "uz"
     };
 
+    function normalizeCountryKey(name) {
+      return String(name || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
     function flagHtml(name, isHero = false) {
-      const key = String(name || "").trim().toLowerCase();
-      if (!key || key === "aut/slv" || key === "a definir" || key.includes("grupo ") || key.includes("vencedor ") || key.includes("áustria ou el salvador")) {
+      const key = normalizeCountryKey(name);
+      if (
+        !key ||
+        key === "aut/slv" ||
+        key === "a definir" ||
+        key.includes("grupo ") ||
+        key.includes("vencedor ") ||
+        key.includes("austria ou el salvador")
+      ) {
         return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
       }
       const code = FLAG_CODES[key];
@@ -1642,171 +1689,4 @@
                     </div>
                     <div class="champ-badges">
                       <span class="pill knockout">${titles} ${titles === 1 ? "Título" : "Títulos"}</span>
-                      <span class="pill pending">${runnersUp} ${runnersUp === 1 ? "Vice" : "Vices"}</span>
-                    </div>
-                  </div>
-                  <div class="champ-bar-track">
-                    <div class="champ-bar-fill ${isLeader ? "gold" : ""}" style="width:${pct}%"></div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-
-          <div class="section-head">
-            <h3><span style="color:var(--amber);margin-right:6px;">●</span>Todas as finais da Copa do Mundo Feminina</h3>
-            <span style="font-size:0.78rem;color:#34d399;font-weight:600;">Brasil 2027 é a 10ª edição</span>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Ano</th>
-                  <th>País-sede</th>
-                  <th>Campeã</th>
-                  <th style="text-align:center;">Placar</th>
-                  <th style="text-align:right;">Vice-campeã</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${edicoes.map((e) => `
-                  <tr>
-                    <td><strong>${esc(e.year)}</strong></td>
-                    <td style="color:var(--muted)">${esc(e.host)}</td>
-                    <td><span class="team-inline">${flagHtml(e.champion)} <strong>${esc(e.champion)}</strong></span></td>
-                    <td style="text-align:center;color:var(--amber);font-weight:700;">${esc(e.score)}</td>
-                    <td style="text-align:right;color:var(--muted);">
-                      <span class="team-inline" style="justify-content:flex-end;"><span>${esc(e.runnerUp)}</span> ${flagHtml(e.runnerUp)}</span>
-                    </td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRanking() {
-      const el = document.getElementById("tab-ranking");
-      const meta = DADOS.meta || {};
-      const list = DADOS.fifa_ranking || [];
-      const brasilRow = list.find((r) => String(r.team || "").trim().toLowerCase() === "brasil") || {
-        rank: 7,
-        points: 1971.41
-      };
-
-      const confeds = ["Copa 2027", "Todas", "UEFA", "CONCACAF", "AFC", "CONMEBOL", "CAF", "OFC"];
-
-      const rows = list.filter((r) => {
-        const conf = String(r.confed || "").trim().toUpperCase();
-        const grp = String(r.group || "").trim();
-        if (selectedConfedFilter === "Copa 2027") {
-          return Boolean(grp) && grp !== "—" && !grp.toLowerCase().includes("fora");
-        }
-        if (selectedConfedFilter === "Todas") return true;
-        return conf === selectedConfedFilter;
-      });
-
-      el.innerHTML = `
-        <div class="card">
-          <div class="ranking-top">
-            <div>
-              <h3 style="font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:800;">
-                <span style="color:#60a5fa;margin-right:6px;">●</span>Ranking mundial feminino FIFA
-              </h3>
-              <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">
-                Atualização oficial de ${esc(meta.ranking_ref || "07/12/2026")} • Fonte: <span style="color:#34d399;">inside.fifa.com</span>
-              </div>
-            </div>
-            <div class="brasil-chip">
-              ${flagHtml("Brasil")}
-              <span>Brasil</span>
-              <span class="rank-num">#${esc(brasilRow.rank || 7)}</span>
-              <span class="pts">• ${formatPoints(brasilRow.points)} pts</span>
-            </div>
-          </div>
-
-          <div class="confed-pills">
-            ${confeds.map((c) => `
-              <button type="button" class="confed-btn ${selectedConfedFilter === c ? "active" : ""}" data-confed="${esc(c)}">${esc(c)}</button>
-            `).join("")}
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Pos.</th>
-                  <th>Seleção</th>
-                  <th>Confed.</th>
-                  <th>Grupo 2027</th>
-                  <th style="text-align:right;">Var.</th>
-                  <th style="text-align:right;">Pontos</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows.length ? rows.map((r) => {
-                  const diff = formatDiff(r.diff);
-                  const grp = String(r.group || "—");
-                  const isCopaGroup = grp.toLowerCase().startsWith("grupo ");
-                  return `
-                    <tr>
-                      <td style="color:var(--amber);font-weight:800;">#${esc(r.rank)}</td>
-                      <td><span class="team-inline">${flagHtml(r.team)} <strong>${esc(r.team)}</strong></span></td>
-                      <td style="color:var(--muted)">${esc(r.confed || "—")}</td>
-                      <td>${isCopaGroup ? `<span class="group-pill">${esc(grp)}</span>` : `<span style="color:var(--muted)">${esc(grp)}</span>`}</td>
-                      <td style="text-align:right;" class="${diff.cls}">${diff.text}</td>
-                      <td style="text-align:right;font-weight:800;">${formatPoints(r.points)}</td>
-                    </tr>
-                  `;
-                }).join("") : `<tr><td colspan="6" style="color:var(--muted);text-align:center;">Sem seleções para o filtro selecionado.</td></tr>`}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      el.querySelectorAll("[data-confed]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedConfedFilter = btn.dataset.confed;
-          renderRanking();
-          sendHeight();
-        });
-      });
-    }
-
-    function sendHeight() {
-      const h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
-      window.parent?.postMessage({ type: "COPA_2027_RESIZE", height: h }, "*");
-    }
-
-    function setupResize() {
-      if ("ResizeObserver" in window) {
-        new ResizeObserver(() => sendHeight()).observe(document.documentElement);
-      }
-      window.addEventListener("load", sendHeight);
-      setTimeout(sendHeight, 250);
-    }
-
-    async function init() {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openTab(btn.dataset.tab));
-      });
-      await loadData();
-      document.getElementById("hero-title").textContent = DADOS.meta?.torneio || DEFAULT_DATA.meta.torneio;
-      document.getElementById("hero-sub").textContent = `${DADOS.meta?.sede || "Brasil"} • ${DADOS.meta?.periodo || DEFAULT_DATA.meta.periodo}`;
-      renderBrasil();
-      renderSedes();
-      renderSelecoes();
-      renderRegras();
-      renderCampeas();
-      renderRanking();
-      setupResize();
-    }
-
-    document.addEventListener("DOMContentLoaded", init);
-  </script>
-</body>
-</html>
+                      <span class="pill pending">${runnersUp} ${runnersUp ===
