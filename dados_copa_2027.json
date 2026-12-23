@@ -2091,7 +2091,7 @@
             "1º Grupo A",
             "2º Grupo B"
           ],
-          "status": "Mata-mata"
+          "status": "A definir"
         },
         {
           "date": "17/07/2027",
@@ -2101,7 +2101,7 @@
             "Vencedor O5",
             "Vencedor O6"
           ],
-          "status": "Mata-mata"
+          "status": "A definir"
         },
         {
           "date": "25/07/2027",
@@ -2111,7 +2111,7 @@
             "Vencedor SF1",
             "Vencedor SF2"
           ],
-          "status": "Confirmado"
+          "status": "A definir"
         }
       ]
     },
