@@ -74,12 +74,7 @@
 
     .brand-block > div:last-child { min-width: 0; }
 
-    .logo-wrap {
-      position: relative;
-      width: 56px;
-      height: 68px;
-      flex-shrink: 0;
-    }
+    .logo-wrap { position: relative; width: 56px; height: 68px; flex-shrink: 0; }
 
     .logo-box {
       width: 100%;
@@ -133,15 +128,7 @@
       flex-wrap: wrap;
     }
 
-    .dot-live {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; flex-shrink: 0; }
     .kpis-top { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .kpi-pill {
@@ -161,14 +148,7 @@
     .kpi-pill.accent strong { color: #34d399; }
     .kpi-pill.gold strong { color: var(--amber); }
 
-    /* Abas com scroll real + reticências/indicadores ABAIXO */
-    .tabs-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-      min-width: 0;
-    }
+    .tabs-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
 
     .tabs {
       display: flex;
@@ -182,10 +162,7 @@
     }
 
     .tabs::-webkit-scrollbar { height: 6px; }
-    .tabs::-webkit-scrollbar-thumb {
-      background: rgba(148, 173, 204, 0.35);
-      border-radius: 999px;
-    }
+    .tabs::-webkit-scrollbar-thumb { background: rgba(148, 173, 204, 0.35); border-radius: 999px; }
 
     .tab-btn {
       background: var(--panel);
@@ -207,13 +184,7 @@
     .tab-btn:hover { color: var(--text); border-color: rgba(148, 173, 204, 0.35); }
     .tab-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
-    .tabs-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 2px 0;
-    }
+    .tabs-dots { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 2px 0; }
 
     .tab-dot {
       width: 7px;
@@ -226,10 +197,7 @@
       transition: width 0.15s ease, background 0.15s ease;
     }
 
-    .tab-dot.active {
-      width: 20px;
-      background: var(--amber);
-    }
+    .tab-dot.active { width: 20px; background: var(--amber); }
 
     .panel { display: none; }
     .panel.active { display: block; }
@@ -244,7 +212,6 @@
       min-width: 0;
     }
 
-    /* Mantém os estilos restantes do widget e responsividade */
     .brasil-hero {
       border-color: rgba(14, 166, 107, 0.35);
       background: linear-gradient(180deg, rgba(14, 166, 107, 0.08) 0%, var(--panel) 55%);
@@ -252,7 +219,7 @@
 
     .brasil-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
     .brasil-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brasil-title-row h2 { font-size: 1.15rem; font-weight: 800; text-transform: uppercase; }
+    .brasil-title-row h2 { font-size: 1.15rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
     .brasil-meta { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
     .brasil-meta strong { color: var(--text); }
 
@@ -260,12 +227,13 @@
       width: 44px; height: 32px; border-radius: 8px; background: var(--panel-2);
       border: 1px solid rgba(255, 255, 255, 0.18); display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
     }
-    .flag-img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; vertical-align: middle; display: inline-block; }
-    .flag-badge .flag-img { width: 44px; height: 32px; border-radius: 0; }
-    .flag-emoji { font-size: 0.95rem; line-height: 1; }
+
+    .flag-img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; vertical-align: middle; display: inline-block; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .flag-badge .flag-img { width: 44px; height: 32px; border-radius: 0; border: none; }
+    .flag-emoji { font-size: 0.95rem; line-height: 1; vertical-align: middle; }
     .team-inline { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
-    .matchup-inline { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .score-num { font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; }
+    .matchup-inline { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; vertical-align: middle; }
+    .score-num { font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; padding: 0 2px; }
     .score-sep { color: var(--muted); font-size: 0.85em; font-weight: 700; }
 
     .tag-host {
@@ -273,40 +241,100 @@
       font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
 
-    .btn-primary { background: var(--brand); color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--brand); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: var(--brand-strong); }
     .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 8px 13px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .opening-actions, .actions-cell { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .score-chip { display: inline-block; padding: 3px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: 800; background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 183, 39, 0.35); margin-left: 4px; }
-    .coverage-link { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: #34d399; background: var(--brand-soft); border: 1px solid rgba(14, 166, 107, 0.35); text-decoration: none; }
+    .score-chip { display: inline-block; padding: 3px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: 800; background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 183, 39, 0.35); white-space: nowrap; margin-left: 4px; }
+    .coverage-link { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: #34d399; background: var(--brand-soft); border: 1px solid rgba(14, 166, 107, 0.35); text-decoration: none; white-space: nowrap; }
 
     .kpi-grid-3, .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .kpi-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px; text-align: center; }
-    .kpi-box .lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .kpi-box .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
     .kpi-box .val { font-size: 1.05rem; font-weight: 800; margin-top: 4px; color: var(--amber); }
     .kpi-box .val.green { color: #34d399; }
 
     .opening-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .opening-tag { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 183, 39, 0.35); font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 7px; text-transform: uppercase; }
+    .opening-tag { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 183, 39, 0.35); font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 7px; text-transform: uppercase; letter-spacing: 0.03em; }
     .opening-match { font-size: 1.15rem; font-weight: 800; margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .opening-venue { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .section-head h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 800; }
 
+    .venues-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .venue-card { text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
+    .venue-card.active { background: rgba(14, 166, 107, 0.10); border-color: var(--brand); }
+    .venue-header-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .venue-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .venue-stat-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; text-align: center; min-width: 104px; }
+    .venue-stat-box .lbl { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .venue-stat-box .val { font-size: 1rem; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .venue-stat-box .val.green { color: #34d399; }
+
+    .group-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .group-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .group-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .teams-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .team-card { text-align: left; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .team-card.active { background: rgba(14, 166, 107, 0.10); border-color: var(--brand); }
+    .team-code { font-size: 0.72rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+    .team-hero { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .pos-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pos-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 6px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .pos-btn.active { background: var(--amber); border-color: var(--amber); color: #0b111a; }
+    .players-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .player-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .player-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .avatar-circle { width: 46px; height: 46px; border-radius: 50%; background: rgba(14, 166, 107, 0.14); border: 1px solid rgba(14, 166, 107, 0.35); color: #34d399; display: grid; place-items: center; font-weight: 800; font-size: 0.88rem; flex-shrink: 0; position: relative; }
+    .avatar-num { position: absolute; bottom: -3px; left: -3px; background: #070b12; border: 1px solid var(--border); color: var(--text); font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
+    .pos-badge { font-size: 0.7rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); white-space: nowrap; }
+    .pos-badge.gol { color: var(--amber); border-color: rgba(245, 183, 39, 0.35); background: var(--amber-soft); }
+    .pos-badge.ata { color: #34d399; border-color: rgba(14, 166, 107, 0.35); background: var(--brand-soft); }
+
+    .champ-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .champ-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .champ-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .champ-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .rank-chip { background: var(--panel); border: 1px solid var(--border); color: var(--muted); border-radius: 7px; padding: 3px 8px; font-size: 0.78rem; font-weight: 800; }
+    .champ-trophies { color: var(--amber); font-size: 0.92rem; letter-spacing: 1px; }
+    .champ-years { font-size: 0.8rem; color: var(--muted); }
+    .champ-years strong { color: var(--text); }
+    .champ-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .champ-bar-track { height: 5px; width: 100%; border-radius: 999px; background: rgba(148, 173, 204, 0.14); overflow: hidden; }
+    .champ-bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+    .champ-bar-fill.gold { background: var(--amber); }
+
+    .ranking-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .brasil-chip { background: rgba(14, 166, 107, 0.10); border: 1px solid rgba(14, 166, 107, 0.45); border-radius: 10px; padding: 7px 13px; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+    .brasil-chip .rank-num { color: #34d399; font-weight: 800; }
+    .brasil-chip .pts { color: var(--muted); font-weight: 600; }
+    .confed-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .confed-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); border-radius: 10px; padding: 7px 13px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .confed-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .group-pill { display: inline-block; padding: 3px 9px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; background: var(--brand-soft); color: #34d399; border: 1px solid rgba(14, 166, 107, 0.35); white-space: nowrap; }
+
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th { text-align: left; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
     td { padding: 12px; border-bottom: 1px solid rgba(148, 173, 204, 0.09); vertical-align: middle; }
-    .subcard { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px; }
+    tr:last-child td { border-bottom: none; }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
     .pill.ok { background: var(--brand-soft); color: #34d399; border: 1px solid rgba(14, 166, 107, 0.35); }
+    .pill.knockout { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 183, 39, 0.35); }
     .pill.pending { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
+    .subcard { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px; }
+    .subcard h4 { font-size: 0.88rem; color: #34d399; margin-bottom: 6px; }
+    .diff-down { color: #f87171; font-weight: 700; }
+    .diff-pos { color: #34d399; font-weight: 700; }
+    .diff-eq { color: var(--muted); }
     .footer-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.76rem; color: var(--muted); padding: 4px 2px; }
     .status-chip { background: var(--panel); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; color: var(--muted); font-weight: 600; }
 
+    @media (max-width: 980px) { .venues-grid, .teams-grid, .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 900px) { .kpi-grid-3, .grid-3 { grid-template-columns: 1fr; } }
     @media (max-width: 760px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .venues-grid, .teams-grid, .players-grid { grid-template-columns: 1fr; }
       .wrap { padding: 10px; }
       .topbar { padding: 14px; gap: 12px; }
       .brand-block { width: 100%; flex: 1 1 100%; align-items: center; gap: 12px; }
@@ -377,7 +405,178 @@
   </div>
 
   <script>
+    const JSON_URL = "https://raw.githubusercontent.com/paolivsantos/copa-feminina-2027/main/dados_copa_2027.json";
+    const FALLBACK_URL = "../dados_copa_2027.json";
     const TAB_KEYS = ["brasil", "sedes", "selecoes", "regras", "campeas", "ranking"];
+
+    const DEFAULT_DATA = {
+      meta: {
+        torneio: "Guia Interativo: Copa do Mundo Feminina 2027",
+        sede: "Brasil",
+        periodo: "24 de junho a 25 de julho de 2027",
+        ranking_ref: "07/12/2026",
+        ranking_proxima: "08/03/2027"
+      },
+      brasil_info: {
+        grupo: "Grupo A • País-sede",
+        tecnico: "Arthur Elias",
+        ranking: "#7 FIFA",
+        participacoes: "10ª (100%)",
+        melhor_marca: "Vice (2007)",
+        primeiro_lugar: "Enfrenta o 2º colocado do Grupo B em 11/07/2027 (17:00), no Estádio do Maracanã (Rio de Janeiro).",
+        segundo_lugar: "Enfrenta o 1º colocado do Grupo B em 11/07/2027 (21:00), na Arena Castelão (Fortaleza)."
+      },
+      regras: {
+        grupos_titulo: "8 grupos de 4 seleções",
+        grupos_texto: "Cada seleção disputa 3 jogos em turno único dentro da chave. Vitória vale 3 pontos e empate 1 ponto. As 2 melhores de cada grupo avançam às oitavas.",
+        mata_mata_titulo: "16 classificadas • Jogo único",
+        mata_mata_texto: "Oitavas, quartas, semifinais, disputa de 3º lugar e final em partida única. Em caso de empate no tempo normal, há prorrogação (2x15 min) e pênaltis.",
+        elenco_titulo: "23 jogadoras por seleção",
+        elenco_texto: "Cada país inscreve 23 atletas (sendo 3 goleiras). São permitidas até 5 substituições em 3 paradas no tempo normal, mais 1 extra na prorrogação.",
+        desempate: [
+          "Maior número de pontos: conquistados em todos os jogos do grupo.",
+          "Melhor saldo de gols: em todas as partidas da chave.",
+          "Maior número de gols marcados: em todas as partidas do grupo.",
+          "Confronto direto: (pontos, saldo e gols apenas entre as equipas empatadas).",
+          "Fair Play: menor pontuação disciplinar (cartões amarelos e vermelhos).",
+          "Sorteio: realizado pela FIFA caso persista a igualdade absoluta."
+        ],
+        arbitragem: [
+          "VAR & Impedimento Semiautomático: rastreamento óptico de alta precisão e anúncio das decisões da arbitragem no sistema de som dos estádios.",
+          "Substituição por Concussão: 1 troca adicional permanente em caso de suspeita de traumatismo craniano, sem descontar das 5 substituições regulares.",
+          "Acréscimos Rigorosos: compensação integral de tempo perdido com comemorações, atendimento médico, substituições e checagens de VAR."
+        ]
+      },
+      grupos: [],
+      sedes: [],
+      campeoes: [],
+      edicoes: [],
+      fifa_ranking: []
+    };
+
+    let DADOS = structuredClone(DEFAULT_DATA);
+    let selectedVenueIndex = 0;
+    let selectedGroupIndex = 0;
+    let selectedTeamIndex = 0;
+    let selectedPosFilter = "Todas";
+    let selectedConfedFilter = "Copa 2027";
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function safeUrl(raw) {
+      const val = String(raw || "").trim();
+      return /^https?:\/\//i.test(val) ? val : "";
+    }
+
+    function coverageHtml(rawUrl) {
+      const url = safeUrl(rawUrl);
+      return url ? `<a class="coverage-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Narração ↗</a>` : "";
+    }
+
+    function scoreHtml(rawScore) {
+      const score = String(rawScore || "").trim();
+      return score ? `<span class="score-chip">${esc(score)}</span>` : "";
+    }
+
+    function parseScoreSides(rawScore) {
+      const s = String(rawScore || "").trim();
+      if (!s) return null;
+      const match = s.match(/^(.+?)\s*(?:x|X|×|–|-)\s*(.+)$/);
+      if (!match) return null;
+      return match[1].trim() && match[2].trim() ? [match[1].trim(), match[2].trim()] : null;
+    }
+
+    function matchupHtml(t1, t2, rawScore, isHero = false) {
+      const sidesScore = parseScoreSides(rawScore);
+      const cls = isHero ? "opening-match" : "matchup-inline";
+      if (sidesScore) {
+        return `<span class="${cls}"><span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span><span class="score-num">${esc(sidesScore[0])}</span><span class="score-sep">x</span><span class="score-num">${esc(sidesScore[1])}</span><span class="team-inline"><strong>${esc(t2)}</strong> ${flagHtml(t2)}</span></span>`;
+      }
+      return `<span class="${cls}"><span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span><span class="score-sep">x</span><span class="team-inline"><strong>${esc(t2)}</strong> ${flagHtml(t2)}</span>${scoreHtml(rawScore)}</span>`;
+    }
+
+    const FLAG_CODES = {
+      "brasil": "br", "bra": "br", "nova zelandia": "nz", "nzl": "nz", "coreia do norte": "kp", "prk": "kp",
+      "estados unidos": "us", "usa": "us", "espanha": "es", "esp": "es", "alemanha": "de", "ger": "de",
+      "franca": "fr", "fra": "fr", "suecia": "se", "swe": "se", "japao": "jp", "jpn": "jp",
+      "noruega": "no", "nor": "no", "canada": "ca", "can": "ca", "australia": "au", "aus": "au",
+      "paises baixos": "nl", "holanda": "nl", "ned": "nl", "inglaterra": "gb-eng", "eng": "gb-eng",
+      "italia": "it", "ita": "it", "colombia": "co", "col": "co", "argentina": "ar", "arg": "ar",
+      "mexico": "mx", "mex": "mx", "china": "cn", "chn": "cn", "coreia do sul": "kr", "kor": "kr",
+      "africa do sul": "za", "rsa": "za", "nigeria": "ng", "nga": "ng", "marrocos": "ma", "mar": "ma",
+      "dinamarca": "dk", "den": "dk", "suica": "ch", "sui": "ch", "portugal": "pt", "por": "pt",
+      "irlanda": "ie", "irl": "ie", "islandia": "is", "isl": "is", "filipinas": "ph", "phi": "ph",
+      "vietna": "vn", "vie": "vn", "zambia": "zm", "zam": "zm", "austria": "at", "aut": "at",
+      "el salvador": "sv", "slv": "sv", "chile": "cl", "chi": "cl", "camaroes": "cm", "cmr": "cm",
+      "haiti": "ht", "hai": "ht", "papua nova guine": "pg", "png": "pg", "paraguai": "py", "par": "py",
+      "venezuela": "ve", "ven": "ve", "peru": "pe", "per": "pe", "uruguai": "uy", "uru": "uy",
+      "equador": "ec", "ecu": "ec", "costa rica": "cr", "crc": "cr", "jamaica": "jm", "jam": "jm",
+      "panama": "pa", "pan": "pa", "eslovaquia": "sk", "svk": "sk", "eslovenia": "si", "svn": "si",
+      "polonia": "pl", "pol": "pl", "ucrania": "ua", "ukr": "ua", "belgica": "be", "bel": "be",
+      "gales": "gb-wls", "wal": "gb-wls", "escocia": "gb-sct", "sco": "gb-sct", "irlanda do norte": "gb-nir", "nir": "gb-nir",
+      "gana": "gh", "gha": "gh", "senegal": "sn", "sen": "sn", "botsuana": "bw", "bot": "bw",
+      "taipe chinesa": "tw", "tpe": "tw", "tailandia": "th", "tha": "th", "india": "in", "ind": "in",
+      "uzbequistao": "uz", "uzb": "uz"
+    };
+
+    function normalizeCountryKey(name) {
+      return String(name || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function flagHtml(name, isHero = false) {
+      const key = normalizeCountryKey(name);
+      if (!key || key === "aut/slv" || key === "a definir" || key.includes("grupo ") || key.includes("vencedor ") || key.includes("austria ou el salvador")) {
+        return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
+      }
+      const code = FLAG_CODES[key];
+      if (!code) return `<span class="flag-emoji" aria-hidden="true">🏳️</span>`;
+      return `<img class="flag-img" src="https://flagcdn.com/w${isHero ? 80 : 40}/${code}.png" alt="${esc(name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'🏳️'}))" />`;
+    }
+
+    function initials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "JG";
+      return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function formatPoints(val) {
+      const n = Number(val);
+      return Number.isFinite(n) ? n.toFixed(2) : esc(val ?? "—");
+    }
+
+    function formatDiff(val) {
+      const n = Number(val || 0);
+      if (!Number.isFinite(n) || n === 0) return { text: "0.0", cls: "diff-eq" };
+      return n > 0 ? { text: `+${n.toFixed(1)}`, cls: "diff-pos" } : { text: n.toFixed(1), cls: "diff-down" };
+    }
+
+    function mergeData(base, remote) {
+      if (!remote || typeof remote !== "object") return base;
+      return {
+        ...base, ...remote,
+        meta: { ...(base.meta || {}), ...(remote.meta || {}) },
+        brasil_info: { ...(base.brasil_info || {}), ...(remote.brasil_cenario || {}), ...(remote.brasil_info || {}) },
+        regras: { ...(base.regras || {}), ...(remote.regras || {}) },
+        grupos: Array.isArray(remote.grupos) && remote.grupos.length ? remote.grupos : base.grupos,
+        sedes: Array.isArray(remote.sedes) && remote.sedes.length ? remote.sedes : base.sedes,
+        campeoes: Array.isArray(remote.campeoes) && remote.campeoes.length ? remote.campeoes : base.campeoes,
+        edicoes: Array.isArray(remote.edicoes) && remote.edicoes.length ? remote.edicoes : base.edicoes,
+        fifa_ranking: Array.isArray(remote.fifa_ranking) && remote.fifa_ranking.length ? remote.fifa_ranking : base.fifa_ranking
+      };
+    }
+
+    async function loadData() {
+      for (const url of [`${JSON_URL}?t=${Date.now()}`, FALLBACK_URL]) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          DADOS = mergeData(DEFAULT_DATA, await res.json());
+          return;
+        } catch (e) { console.warn("Falha ao carregar JSON:", url, e); }
+      }
+    }
 
     function buildTabDots() {
       const dots = document.getElementById("tabs-dots");
@@ -387,24 +586,19 @@
       ).join("");
       dots.querySelectorAll("[data-tab-dot]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const targetBtn = document.querySelector(`.tab-btn[data-tab="${btn.dataset.tabDot}"]`);
-          targetBtn?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+          document.querySelector(`.tab-btn[data-tab="${btn.dataset.tabDot}"]`)?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
           openTab(btn.dataset.tabDot);
         });
       });
     }
 
     function syncTabDots(activeTab) {
-      document.querySelectorAll(".tab-dot").forEach((dot) => {
-        dot.classList.toggle("active", dot.dataset.tabDot === activeTab);
-      });
+      document.querySelectorAll(".tab-dot").forEach((dot) => dot.classList.toggle("active", dot.dataset.tabDot === activeTab));
     }
 
     function sendHeight() {
       const wrap = document.querySelector(".wrap");
-      const h = wrap
-        ? Math.ceil(wrap.getBoundingClientRect().height + 12)
-        : Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+      const h = wrap ? Math.ceil(wrap.getBoundingClientRect().height + 12) : Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
       window.parent?.postMessage({ type: "COPA_2027_RESIZE", height: h }, "*");
     }
 
@@ -412,24 +606,228 @@
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
       syncTabDots(tabName);
-      requestAnimationFrame(() => {
-        sendHeight();
-        setTimeout(sendHeight, 120);
-      });
+      requestAnimationFrame(() => { sendHeight(); setTimeout(sendHeight, 120); });
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      buildTabDots();
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openTab(btn.dataset.tab));
-      });
-      const wrap = document.querySelector(".wrap");
-      if ("ResizeObserver" in window && wrap) {
-        new ResizeObserver(() => sendHeight()).observe(wrap);
+    function selectVenueAndOpenTab(venueIndex) {
+      if (venueIndex >= 0 && venueIndex < (DADOS.sedes || []).length) { selectedVenueIndex = venueIndex; renderSedes(); }
+      openTab("sedes");
+    }
+
+    function openBrasilSquad() {
+      const grupos = DADOS.grupos || [];
+      for (let g = 0; g < grupos.length; g++) {
+        const tIdx = (grupos[g].teams || []).findIndex((t) => String(t.name || "").trim().toLowerCase() === "brasil");
+        if (tIdx >= 0) { selectedGroupIndex = g; selectedTeamIndex = tIdx; selectedPosFilter = "Todas"; renderSelecoes(); break; }
       }
+      openTab("selecoes");
+    }
+
+    function renderBrasil() {
+      const el = document.getElementById("tab-brasil");
+      const info = DADOS.brasil_info || {};
+      const jogos = [];
+      (DADOS.sedes || []).forEach((sede, venueIdx) => {
+        (sede.matches || []).forEach((m) => {
+          const sides = Array.isArray(m.sides) ? m.sides : [];
+          if (sides.some((s) => String(s).trim().toLowerCase() === "brasil")) {
+            jogos.push({ date: m.date || "", time: m.time || "", sides, score: m.score || "", coverage_url: m.coverage_url || "", venueIdx, venue: `${sede.city || ""} (${sede.uf || ""}) • ${sede.stadium || ""}`, status: m.status || "A definir" });
+          }
+        });
+      });
+      jogos.sort((a, b) => String(a.date).split("/").reverse().join("-").localeCompare(String(b.date).split("/").reverse().join("-")) || String(a.time).localeCompare(String(b.time)));
+      const abertura = jogos[0] || { date: "24/06/2027", time: "17:00", sides: ["Brasil", "Nova Zelândia"], score: "", coverage_url: "", venueIdx: 0, venue: "Rio de Janeiro (RJ) • Estádio do Maracanã" };
+
+      el.innerHTML = `
+        <div class="card brasil-hero">
+          <div class="brasil-top">
+            <div>
+              <div class="brasil-title-row"><div class="flag-badge">${flagHtml("Brasil", true)}</div><h2>Brasil na Copa 2027</h2><span class="tag-host">${esc(info.grupo || "Grupo A • País-sede")}</span></div>
+              <div class="brasil-meta">${esc(info.ranking || "#7 FIFA")} • Técnico: <strong>${esc(info.tecnico || "Arthur Elias")}</strong> • ${esc(info.participacoes || "10ª participação (100%)")}</div>
+            </div>
+            <button class="btn-primary" type="button" onclick="openBrasilSquad()">Ver elenco do Brasil</button>
+          </div>
+          <div class="kpi-grid-3">
+            <div class="kpi-box"><div class="lbl">Ranking</div><div class="val">${esc(info.ranking || "#7 FIFA")}</div></div>
+            <div class="kpi-box"><div class="lbl">Participações</div><div class="val" style="color:var(--text)">${esc(info.participacoes || "10ª (100%)")}</div></div>
+            <div class="kpi-box"><div class="lbl">Melhor marca</div><div class="val green">${esc(info.melhor_marca || "Vice (2007)")}</div></div>
+          </div>
+        </div>
+        <div class="card opening-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="opening-tag">Jogo de abertura</span><span style="font-size:0.84rem;color:var(--muted)">${esc(abertura.date)} • ${esc(abertura.time)} (BRT)</span></div>
+            ${matchupHtml(abertura.sides[0] || "Brasil", abertura.sides[1] || "A definir", abertura.score, true)}
+            <div class="opening-venue">${esc(abertura.venue)}</div>
+          </div>
+          <div class="opening-actions">${coverageHtml(abertura.coverage_url)}<button class="btn-ghost" type="button" onclick="selectVenueAndOpenTab(${Number(abertura.venueIdx || 0)})">Ver sede</button></div>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>Jogos do Brasil — Fase de grupos</h3><span style="font-size:0.78rem;color:var(--muted)">Horário de Brasília</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Data / Hora</th><th>Confronto</th><th>Sede / Estádio</th><th>Status / Narração</th></tr></thead><tbody>
+            ${jogos.map((j) => {
+              const ok = String(j.status).toLowerCase().includes("confirm");
+              return `<tr><td><strong>${esc(j.date)}</strong> <span style="color:var(--muted)">• ${esc(j.time)}</span></td><td>${matchupHtml(j.sides[0] || "", j.sides[1] || "", j.score, false)}</td><td style="color:var(--muted)">${esc(j.venue)}</td><td><span class="actions-cell"><span class="pill ${ok ? "ok" : "pending"}">${esc(j.status)}</span>${coverageHtml(j.coverage_url)}</span></td></tr>`;
+            }).join("")}
+          </tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>Cenário de classificação nas oitavas</h3></div>
+          <div class="grid-2">
+            <div class="subcard" style="border-left:3px solid var(--brand);"><h4 style="color:#34d399;text-transform:uppercase;font-size:0.76rem;">Se passar em 1º do Grupo A</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(info.primeiro_lugar || "")}</p></div>
+            <div class="subcard" style="border-left:3px solid var(--amber);"><h4 style="color:var(--amber);text-transform:uppercase;font-size:0.76rem;">Se passar em 2º do Grupo A</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(info.segundo_lugar || "")}</p></div>
+          </div>
+        </div>`;
+    }
+
+    function renderSedes() {
+      const el = document.getElementById("tab-sedes");
+      const sedes = DADOS.sedes || [];
+      if (!sedes.length) { el.innerHTML = `<div class="card"><p style="color:var(--muted)">Sem sedes no JSON.</p></div>`; return; }
+      if (selectedVenueIndex >= sedes.length) selectedVenueIndex = 0;
+      const s = sedes[selectedVenueIndex];
+      const matches = s.matches || [];
+      const totalJogos = s.totalMatches || matches.length || 8;
+      const highlightText = s.highlight || s.tag || "";
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="section-head"><h3>Selecione a cidade-sede</h3><span style="font-size:0.78rem;color:var(--muted)">${sedes.length} estádios</span></div>
+          <div class="venues-grid">${sedes.map((venue, i) => `<button type="button" class="venue-card ${i === selectedVenueIndex ? "active" : ""}" data-venue-idx="${i}"><div style="display:flex;justify-content:space-between;gap:8px;"><strong>${esc(venue.city)}</strong><span class="pill ok" style="padding:2px 8px;font-size:0.72rem;">${esc(venue.totalMatches || (venue.matches || []).length || 8)} jogos</span></div><div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${esc(venue.stadium || "")}</div></button>`).join("")}</div>
+          <div class="venue-header-card">
+            <div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><h2 style="font-size:1.15rem;font-weight:800;text-transform:uppercase;">${esc(s.city)} (${esc(s.uf || "")})</h2>${highlightText ? `<span class="opening-tag">${esc(highlightText)}</span>` : ""}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;"><strong>${esc(s.stadium || "")}</strong></div></div>
+            <div class="venue-stats"><div class="venue-stat-box"><div class="lbl">Capacidade</div><div class="val">${esc(s.capacity || "—")}</div></div><div class="venue-stat-box"><div class="lbl">Total</div><div class="val green">${esc(totalJogos)} jogos</div></div></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Data / Hora</th><th>Fase / Grupo</th><th>Confronto</th><th>Status / Narração</th></tr></thead><tbody>
+            ${matches.map((m) => {
+              const sides = Array.isArray(m.sides) ? m.sides : String(m.sides || "").split(" x ");
+              const st = String(m.status || "A definir");
+              const cls = st.toLowerCase().includes("mata") ? "knockout" : (st.toLowerCase().includes("confirm") ? "ok" : "pending");
+              return `<tr><td><strong>${esc(m.date || "")}</strong> <span style="color:var(--muted)">• ${esc(m.time || "")}</span></td><td style="color:var(--muted)">${esc(m.stage || "")}</td><td>${matchupHtml((sides[0] || "").trim(), (sides[1] || "").trim(), m.score, false)}</td><td><span class="actions-cell"><span class="pill ${cls}">${esc(st)}</span>${coverageHtml(m.coverage_url)}</span></td></tr>`;
+            }).join("")}
+          </tbody></table></div>
+        </div>`;
+      el.querySelectorAll("[data-venue-idx]").forEach((btn) => btn.addEventListener("click", () => { selectedVenueIndex = Number(btn.dataset.venueIdx); renderSedes(); sendHeight(); }));
+    }
+
+    function renderSelecoes() {
+      const el = document.getElementById("tab-selecoes");
+      const grupos = DADOS.grupos || [];
+      if (!grupos.length) { el.innerHTML = `<div class="card"><p style="color:var(--muted)">Sem grupos no JSON.</p></div>`; return; }
+      if (selectedGroupIndex >= grupos.length) selectedGroupIndex = 0;
+      const grupo = grupos[selectedGroupIndex];
+      const teams = grupo.teams || [];
+      if (selectedTeamIndex >= teams.length) selectedTeamIndex = 0;
+      const team = teams[selectedTeamIndex] || {};
+      const positions = ["Todas", "GOL", "DEF", "MEI", "ATA"];
+      const filteredPlayers = (team.players || []).filter((p) => {
+        if (selectedPosFilter === "Todas") return true;
+        const pos = String(p.pos || "").toUpperCase();
+        return selectedPosFilter === "DEF" ? ["DEF", "ZAG", "LAT"].includes(pos) : pos === selectedPosFilter;
+      });
+      const groupBadge = (grupo.label || `Grupo ${String.fromCharCode(65 + selectedGroupIndex)}`).split("•")[0].trim();
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="group-pills">${grupos.map((g, i) => `<button type="button" class="group-btn ${i === selectedGroupIndex ? "active" : ""}" data-group-idx="${i}">${esc((g.label || `Grupo ${String.fromCharCode(65 + i)}`).split("•")[0].trim())}</button>`).join("")}</div>
+          <div class="teams-grid">${teams.map((t, i) => `<button type="button" class="team-card ${i === selectedTeamIndex ? "active" : ""}" data-team-idx="${i}"><div style="display:flex;gap:9px;min-width:0;">${flagHtml(t.name)}<div style="min-width:0;"><div style="font-weight:800;font-size:0.9rem;">${esc(t.name)}</div><div style="font-size:0.75rem;color:var(--muted);">${esc(t.slot || t.ranking || "Seleção")}</div></div></div><span class="team-code">${esc(t.code || "")}</span></button>`).join("")}</div>
+          <div class="team-hero">
+            <div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><div class="flag-badge">${flagHtml(team.name, true)}</div><h2 style="font-size:1.15rem;font-weight:800;text-transform:uppercase;">${esc(team.name || "Seleção")}</h2><span class="tag-host">${esc(groupBadge)}</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">${esc(team.confed || "FIFA")} • Técnica(o): <strong>${esc(team.coach || "—")}</strong></div></div>
+            <div class="venue-stats"><div class="venue-stat-box"><div class="lbl">Ranking</div><div class="val" style="color:var(--amber)">${esc(team.ranking || "—")}</div></div><div class="venue-stat-box"><div class="lbl">Copas</div><div class="val">${esc(team.appearances || "—")}</div></div><div class="venue-stat-box"><div class="lbl">Melhor marca</div><div class="val green">${esc(team.bestResult || "—")}</div></div></div>
+          </div>
+          <div class="section-head"><h3>Fichas das jogadoras</h3><div class="pos-filters">${positions.map((pos) => `<button type="button" class="pos-btn ${selectedPosFilter === pos ? "active" : ""}" data-pos="${pos}">${pos}</button>`).join("")}</div></div>
+          <div class="players-grid">${filteredPlayers.length ? filteredPlayers.map((p) => {
+            const pos = String(p.pos || "").toUpperCase();
+            return `<div class="player-card"><div class="player-left"><div class="avatar-circle">${esc(initials(p.name))}<span class="avatar-num">${esc(p.num ?? "—")}</span></div><div style="min-width:0;"><div style="font-weight:800;font-size:0.92rem;">${esc(p.name)}</div><div style="font-size:0.78rem;color:#34d399;">• ${esc(p.club || "—")}</div><div style="font-size:0.74rem;color:var(--muted);">Experiência: ${esc(p.cups || "—")}</div></div></div><span class="pos-badge ${pos === "GOL" ? "gol" : (pos === "ATA" ? "ata" : "")}">${esc(pos || "JOG")}</span></div>`;
+          }).join("") : `<div class="subcard" style="grid-column:1/-1;"><p style="color:var(--muted)">Nenhuma jogadora cadastrada para este filtro.</p></div>`}</div>
+        </div>`;
+      el.querySelectorAll("[data-group-idx]").forEach((btn) => btn.addEventListener("click", () => { selectedGroupIndex = Number(btn.dataset.groupIdx); selectedTeamIndex = 0; selectedPosFilter = "Todas"; renderSelecoes(); sendHeight(); }));
+      el.querySelectorAll("[data-team-idx]").forEach((btn) => btn.addEventListener("click", () => { selectedTeamIndex = Number(btn.dataset.teamIdx); selectedPosFilter = "Todas"; renderSelecoes(); sendHeight(); }));
+      el.querySelectorAll("[data-pos]").forEach((btn) => btn.addEventListener("click", () => { selectedPosFilter = btn.dataset.pos; renderSelecoes(); sendHeight(); }));
+    }
+
+    function renderRegras() {
+      const r = DADOS.regras || {};
+      const norm = (items, fallback) => (!Array.isArray(items) || !items.length) ? fallback : items.map((i) => typeof i === "string" ? [i.split(":")[0], i.split(":").slice(1).join(":").trim()] : [i.title || "", i.desc || ""]);
+      const desempate = norm(r.desempate, [["Pontos", ""], ["Saldo de gols", ""]]);
+      const arbitragem = norm(r.arbitragem, [["VAR", ""]]);
+
+      document.getElementById("tab-regras").innerHTML = `
+        <div class="card">
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="subcard"><h4>Fase 1 • Grupos</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.grupos_texto || "")}</p></div>
+            <div class="subcard"><h4>Fase 2 • Mata-mata</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.mata_mata_texto || "")}</p></div>
+            <div class="subcard"><h4>Elencos</h4><p style="font-size:0.86rem;color:var(--muted)">${esc(r.elenco_texto || "")}</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="subcard"><h4>Critérios de desempate</h4><ol style="padding-left:18px;font-size:0.86rem;color:var(--muted)">${desempate.map(([t, d]) => `<li><strong>${esc(t)}</strong> ${esc(d)}</li>`).join("")}</ol></div>
+            <div class="subcard"><h4>Tecnologia &amp; arbitragem</h4><ul style="padding-left:18px;font-size:0.86rem;color:var(--muted)">${arbitragem.map(([t, d]) => `<li><strong>${esc(t)}:</strong> ${esc(d)}</li>`).join("")}</ul></div>
+          </div>
+        </div>`;
+    }
+
+    function renderCampeas() {
+      const campeoes = DADOS.campeoes || [];
+      const edicoes = DADOS.edicoes || [];
+      const maxTitles = Math.max(1, ...campeoes.map((c) => Number(c.titles || 0)));
+
+      document.getElementById("tab-campeas").innerHTML = `
+        <div class="card">
+          <div class="champ-list">${campeoes.map((c, idx) => {
+            const titles = Number(c.titles || 0);
+            const pct = Math.max(8, Math.round((titles / maxTitles) * 100));
+            return `<div class="champ-card"><div class="champ-top"><div class="champ-left"><span class="rank-chip">#${idx + 1}</span><span class="team-inline">${flagHtml(c.country)} <strong>${esc(c.country)}</strong></span>${c.years ? `<span class="champ-years">Anos: <strong>${esc(c.years)}</strong></span>` : ""}</div><div class="champ-badges"><span class="pill knockout">${titles} Títulos</span><span class="pill pending">${Number(c.runnersUp || 0)} Vices</span></div></div><div class="champ-bar-track"><div class="champ-bar-fill ${idx === 0 ? "gold" : ""}" style="width:${pct}%"></div></div></div>`;
+          }).join("")}</div>
+          <div class="table-wrap"><table><thead><tr><th>Ano</th><th>Sede</th><th>Campeã</th><th style="text-align:center;">Placar</th><th style="text-align:right;">Vice</th></tr></thead><tbody>
+            ${edicoes.map((e) => `<tr><td><strong>${esc(e.year)}</strong></td><td style="color:var(--muted)">${esc(e.host)}</td><td>${flagHtml(e.champion)} <strong>${esc(e.champion)}</strong></td><td style="text-align:center;color:var(--amber);font-weight:700;">${esc(e.score)}</td><td style="text-align:right;">${esc(e.runnerUp)} ${flagHtml(e.runnerUp)}</td></tr>`).join("")}
+          </tbody></table></div>
+        </div>`;
+    }
+
+    function renderRanking() {
+      const el = document.getElementById("tab-ranking");
+      const meta = DADOS.meta || {};
+      const list = DADOS.fifa_ranking || [];
+      const brasilRow = list.find((r) => String(r.team || "").trim().toLowerCase() === "brasil") || { rank: 7, points: 1971.41 };
+      const confeds = ["Copa 2027", "Todas", "UEFA", "CONCACAF", "AFC", "CONMEBOL", "CAF", "OFC"];
+      const rows = list.filter((r) => {
+        const grp = String(r.group || "").trim();
+        if (selectedConfedFilter === "Copa 2027") return Boolean(grp) && grp !== "—" && !grp.toLowerCase().includes("fora");
+        if (selectedConfedFilter === "Todas") return true;
+        return String(r.confed || "").trim().toUpperCase() === selectedConfedFilter;
+      });
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="ranking-top">
+            <div><h3>Ranking mundial feminino FIFA</h3><div style="font-size:0.8rem;color:var(--muted);">Ref: ${esc(meta.ranking_ref || "07/12/2026")}</div></div>
+            <div class="brasil-chip">${flagHtml("Brasil")}<span>Brasil</span><span class="rank-num">#${esc(brasilRow.rank || 7)}</span><span class="pts">• ${formatPoints(brasilRow.points)} pts</span></div>
+          </div>
+          <div class="confed-pills">${confeds.map((c) => `<button type="button" class="confed-btn ${selectedConfedFilter === c ? "active" : ""}" data-confed="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+          <div class="table-wrap"><table><thead><tr><th>Pos.</th><th>Seleção</th><th>Confed.</th><th>Grupo 2027</th><th style="text-align:right;">Var.</th><th style="text-align:right;">Pontos</th></tr></thead><tbody>
+            ${rows.map((r) => {
+              const diff = formatDiff(r.diff);
+              const grp = String(r.group || "—");
+              return `<tr><td style="color:var(--amber);font-weight:800;">#${esc(r.rank)}</td><td>${flagHtml(r.team)} <strong>${esc(r.team)}</strong></td><td style="color:var(--muted)">${esc(r.confed || "—")}</td><td>${grp.toLowerCase().startsWith("grupo ") ? `<span class="group-pill">${esc(grp)}</span>` : esc(grp)}</td><td style="text-align:right;" class="${diff.cls}">${diff.text}</td><td style="text-align:right;font-weight:800;">${formatPoints(r.points)}</td></tr>`;
+            }).join("")}
+          </tbody></table></div>
+        </div>`;
+      el.querySelectorAll("[data-confed]").forEach((btn) => btn.addEventListener("click", () => { selectedConfedFilter = btn.dataset.confed; renderRanking(); sendHeight(); }));
+    }
+
+    async function init() {
+      buildTabDots();
+      document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
+      await loadData();
+      document.getElementById("hero-title").textContent = DADOS.meta?.torneio || DEFAULT_DATA.meta.torneio;
+      document.getElementById("hero-sub").textContent = `${DADOS.meta?.sede || "Brasil"} • ${DADOS.meta?.periodo || DEFAULT_DATA.meta.periodo}`;
+      renderBrasil(); renderSedes(); renderSelecoes(); renderRegras(); renderCampeas(); renderRanking();
+      const wrap = document.querySelector(".wrap");
+      if ("ResizeObserver" in window && wrap) new ResizeObserver(() => sendHeight()).observe(wrap);
       window.addEventListener("load", sendHeight);
       setTimeout(sendHeight, 250);
-    });
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
   </script>
 </body>
 </html>
