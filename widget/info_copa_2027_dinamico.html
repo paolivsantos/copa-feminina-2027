@@ -33,11 +33,14 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      overflow-x: hidden;
+      overflow-x: clip;
+      width: 100%;
     }
 
     .wrap {
+      width: 100%;
       max-width: 1100px;
+      min-width: 0;
       margin: 0 auto;
       padding: 16px;
     }
@@ -62,12 +65,18 @@
       gap: 14px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
+      min-width: 0;
     }
 
     .brand-block {
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .brand-block > div:last-child {
       min-width: 0;
     }
 
@@ -116,6 +125,7 @@
       font-weight: 800;
       letter-spacing: 0.01em;
       text-transform: uppercase;
+      overflow-wrap: anywhere;
     }
 
     .topbar .sub {
@@ -134,6 +144,7 @@
       border-radius: 50%;
       background: #10b981;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .kpis-top {
@@ -153,6 +164,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .kpi-pill strong {
@@ -163,13 +175,57 @@
     .kpi-pill.accent strong { color: #34d399; }
     .kpi-pill.gold strong { color: var(--amber); }
 
+    .tabs-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
     .tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: thin;
+      padding-bottom: 4px;
+      padding-right: 40px;
+      margin-bottom: 0;
+      width: 100%;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 36px), transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 36px), transparent 100%);
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs.at-end {
+      mask-image: none;
+      -webkit-mask-image: none;
+      padding-right: 0;
+    }
+
+    .tabs-more {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px 0 24px;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      background: linear-gradient(90deg, transparent 0%, var(--bg) 55%);
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .tabs-more.hidden {
+      opacity: 0;
     }
 
     .tab-btn {
@@ -185,6 +241,7 @@
       align-items: center;
       gap: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }
 
@@ -209,6 +266,7 @@
       padding: 18px 20px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .brasil-hero {
@@ -460,12 +518,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .opening-match span.vs {
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
     }
 
     .opening-venue {
@@ -790,7 +842,7 @@
       white-space: nowrap;
     }
 
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 
@@ -861,15 +913,19 @@
       .venues-grid, .teams-grid, .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    @media (max-width: 900px) {
+      .kpi-grid-3, .grid-3 { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 760px) {
-      .kpi-grid-3, .grid-2, .grid-3, .venues-grid, .teams-grid, .players-grid { grid-template-columns: 1fr; }
+      .grid-2, .venues-grid, .teams-grid, .players-grid { grid-template-columns: 1fr; }
       .wrap { padding: 10px; }
       .topbar { padding: 14px; gap: 12px; }
-      .brand-block { width: 100%; align-items: center; gap: 12px; }
+      .brand-block { width: 100%; flex: 1 1 100%; align-items: center; gap: 12px; }
       .logo-wrap { width: 48px; height: 58px; }
-      .topbar h1 { font-size: 1.02rem; line-height: 1.2; }
+      .topbar h1 { font-size: 1rem; line-height: 1.2; }
       .kpis-top { width: 100%; gap: 6px; }
-      .kpi-pill { flex: 1 1 auto; justify-content: center; padding: 6px 10px; }
+      .kpi-pill { flex: 1 1 calc(33.333% - 6px); justify-content: center; padding: 6px 8px; font-size: 0.76rem; }
     }
   </style>
 </head>
@@ -905,14 +961,17 @@
       </div>
     </header>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="brasil">Brasil na Copa</button>
-      <button class="tab-btn" data-tab="sedes">Sedes &amp; Jogos</button>
-      <button class="tab-btn" data-tab="selecoes">Seleções &amp; Elencos</button>
-      <button class="tab-btn" data-tab="regras">Regras &amp; Formato</button>
-      <button class="tab-btn" data-tab="campeas">Quadro de Campeãs</button>
-      <button class="tab-btn" data-tab="ranking">Ranking FIFA</button>
-    </nav>
+    <div class="tabs-wrap">
+      <nav class="tabs" role="tablist" id="tabs-nav">
+        <button class="tab-btn active" data-tab="brasil">Brasil na Copa</button>
+        <button class="tab-btn" data-tab="sedes">Sedes &amp; Jogos</button>
+        <button class="tab-btn" data-tab="selecoes">Seleções &amp; Elencos</button>
+        <button class="tab-btn" data-tab="regras">Regras &amp; Formato</button>
+        <button class="tab-btn" data-tab="campeas">Quadro de Campeãs</button>
+        <button class="tab-btn" data-tab="ranking">Ranking FIFA</button>
+      </nav>
+      <span class="tabs-more" id="tabs-more" aria-hidden="true">•••</span>
+    </div>
 
     <main>
       <section id="tab-brasil" class="panel active"></section>
@@ -1081,7 +1140,6 @@
       "filipinas": "ph", "phi": "ph",
       "vietna": "vn", "vie": "vn",
       "zambia": "zm", "zam": "zm",
-
       "austria": "at", "aut": "at",
       "el salvador": "sv", "slv": "sv",
       "chile": "cl", "chi": "cl",
@@ -1191,10 +1249,24 @@
       chip.textContent = "Fonte: inside.fifa.com";
     }
 
+    function syncTabsOverflow() {
+      const nav = document.getElementById("tabs-nav");
+      const more = document.getElementById("tabs-more");
+      if (!nav || !more) return;
+      const hasOverflow = nav.scrollWidth > nav.clientWidth + 4;
+      const atEnd = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 6;
+      nav.classList.toggle("at-end", !hasOverflow || atEnd);
+      more.classList.toggle("hidden", !hasOverflow || atEnd);
+    }
+
     function openTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
-      sendHeight();
+      syncTabsOverflow();
+      requestAnimationFrame(() => {
+        sendHeight();
+        setTimeout(sendHeight, 120);
+      });
     }
 
     function selectVenueAndOpenTab(venueIndex) {
@@ -1866,16 +1938,34 @@
     }
 
     function sendHeight() {
-      const h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+      const wrap = document.querySelector(".wrap");
+      const h = wrap
+        ? Math.ceil(wrap.getBoundingClientRect().height + 12)
+        : Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
       window.parent?.postMessage({ type: "COPA_2027_RESIZE", height: h }, "*");
     }
 
     function setupResize() {
-      if ("ResizeObserver" in window) {
-        new ResizeObserver(() => sendHeight()).observe(document.documentElement);
+      const wrap = document.querySelector(".wrap");
+      if ("ResizeObserver" in window && wrap) {
+        new ResizeObserver(() => sendHeight()).observe(wrap);
       }
-      window.addEventListener("load", sendHeight);
-      setTimeout(sendHeight, 250);
+      const nav = document.getElementById("tabs-nav");
+      if (nav) {
+        nav.addEventListener("scroll", syncTabsOverflow, { passive: true });
+      }
+      window.addEventListener("resize", () => {
+        syncTabsOverflow();
+        sendHeight();
+      });
+      window.addEventListener("load", () => {
+        syncTabsOverflow();
+        sendHeight();
+      });
+      setTimeout(() => {
+        syncTabsOverflow();
+        sendHeight();
+      }, 250);
     }
 
     async function init() {
@@ -1891,6 +1981,7 @@
       renderRegras();
       renderCampeas();
       renderRanking();
+      syncTabsOverflow();
       setupResize();
     }
 
