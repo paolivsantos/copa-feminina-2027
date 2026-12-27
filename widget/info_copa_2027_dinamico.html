@@ -274,6 +274,27 @@
       vertical-align: middle;
     }
 
+    .matchup-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      vertical-align: middle;
+    }
+
+    .score-num {
+      font-weight: 800;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+      padding: 0 2px;
+    }
+
+    .score-sep {
+      color: var(--muted);
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+
     .brasil-title-row h2 {
       font-size: 1.15rem;
       font-weight: 800;
@@ -991,8 +1012,44 @@
       return `<span class="score-chip">${esc(score)}</span>`;
     }
 
+    function parseScoreSides(rawScore) {
+      const s = String(rawScore || "").trim();
+      if (!s) return null;
+      const match = s.match(/^(.+?)\s*(?:x|X|×|–|-)\s*(.+)$/);
+      if (!match) return null;
+      const left = match[1].trim();
+      const right = match[2].trim();
+      if (!left || !right) return null;
+      return [left, right];
+    }
+
+    function matchupHtml(t1, t2, rawScore, isHero = false) {
+      const sidesScore = parseScoreSides(rawScore);
+      const cls = isHero ? "opening-match" : "matchup-inline";
+
+      if (sidesScore) {
+        return `
+          <span class="${cls}">
+            <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
+            <span class="score-num">${esc(sidesScore[0])}</span>
+            <span class="score-sep">x</span>
+            <span class="score-num">${esc(sidesScore[1])}</span>
+            <span class="team-inline"><strong>${esc(t2)}</strong> ${flagHtml(t2)}</span>
+          </span>
+        `;
+      }
+
+      return `
+        <span class="${cls}">
+          <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
+          <span class="score-sep">x</span>
+          <span class="team-inline"><strong>${esc(t2)}</strong> ${flagHtml(t2)}</span>
+          ${scoreHtml(rawScore)}
+        </span>
+      `;
+    }
+
     const FLAG_CODES = {
-      // Seleções principais e siglas
       "brasil": "br", "bra": "br",
       "nova zelandia": "nz", "nzl": "nz",
       "coreia do norte": "kp", "prk": "kp",
@@ -1025,7 +1082,6 @@
       "vietna": "vn", "vie": "vn",
       "zambia": "zm", "zam": "zm",
 
-      // Candidatos frequentes de repescagem / extensões
       "austria": "at", "aut": "at",
       "el salvador": "sv", "slv": "sv",
       "chile": "cl", "chi": "cl",
@@ -1051,7 +1107,7 @@
       "gana": "gh", "gha": "gh",
       "senegal": "sn", "sen": "sn",
       "botsuana": "bw", "bot": "bw",
-      "taipé chinesa": "tw", "taipe chinesa": "tw", "tpe": "tw",
+      "taipe chinesa": "tw", "tpe": "tw",
       "tailandia": "th", "tha": "th",
       "india": "in", "ind": "in",
       "uzbequistao": "uz", "uzb": "uz"
@@ -1236,12 +1292,7 @@
               <span class="opening-tag">Jogo de abertura</span>
               <span style="font-size:0.84rem;color:var(--muted)">${esc(abertura.date)} • ${esc(abertura.time)} (BRT)</span>
             </div>
-            <div class="opening-match">
-              <span class="team-inline">${flagHtml(homeSide)} <span>${esc(homeSide)}</span></span>
-              <span class="vs">x</span>
-              <span class="team-inline">${flagHtml(awaySide)} <span>${esc(awaySide)}</span></span>
-              ${scoreHtml(abertura.score)}
-            </div>
+            ${matchupHtml(homeSide, awaySide, abertura.score, true)}
             <div class="opening-venue">${esc(abertura.venue)}</div>
           </div>
           <div class="opening-actions">
@@ -1268,12 +1319,7 @@
                   return `
                     <tr>
                       <td><strong>${esc(j.date)}</strong> <span style="color:var(--muted)">• ${esc(j.time)}</span></td>
-                      <td>
-                        <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
-                        <span style="color:var(--muted);margin:0 4px;">x</span>
-                        <span class="team-inline">${flagHtml(t2)} <strong>${esc(t2)}</strong></span>
-                        ${scoreHtml(j.score)}
-                      </td>
+                      <td>${matchupHtml(t1, t2, j.score, false)}</td>
                       <td style="color:var(--muted)">${esc(j.venue)}</td>
                       <td>
                         <span class="actions-cell">
@@ -1391,12 +1437,7 @@
                     <tr>
                       <td><strong>${esc(m.date || "")}</strong> <span style="color:var(--muted)">• ${esc(m.time || "")}</span></td>
                       <td style="color:var(--muted)">${esc(m.stage || "")}</td>
-                      <td>
-                        <span class="team-inline">${flagHtml(t1)} <strong>${esc(t1)}</strong></span>
-                        <span style="color:var(--muted);margin:0 4px;">x</span>
-                        <span class="team-inline">${flagHtml(t2)} <strong>${esc(t2)}</strong></span>
-                        ${scoreHtml(m.score)}
-                      </td>
+                      <td>${matchupHtml(t1, t2, m.score, false)}</td>
                       <td>
                         <span class="actions-cell">
                           <span class="pill ${pillClass}">${esc(statusTxt)}</span>
@@ -1689,4 +1730,171 @@
                     </div>
                     <div class="champ-badges">
                       <span class="pill knockout">${titles} ${titles === 1 ? "Título" : "Títulos"}</span>
-                      <span class="pill pending">${runnersUp} ${runnersUp ===
+                      <span class="pill pending">${runnersUp} ${runnersUp === 1 ? "Vice" : "Vices"}</span>
+                    </div>
+                  </div>
+                  <div class="champ-bar-track">
+                    <div class="champ-bar-fill ${isLeader ? "gold" : ""}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="section-head">
+            <h3><span style="color:var(--amber);margin-right:6px;">●</span>Todas as finais da Copa do Mundo Feminina</h3>
+            <span style="font-size:0.78rem;color:#34d399;font-weight:600;">Brasil 2027 é a 10ª edição</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ano</th>
+                  <th>País-sede</th>
+                  <th>Campeã</th>
+                  <th style="text-align:center;">Placar</th>
+                  <th style="text-align:right;">Vice-campeã</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${edicoes.map((e) => `
+                  <tr>
+                    <td><strong>${esc(e.year)}</strong></td>
+                    <td style="color:var(--muted)">${esc(e.host)}</td>
+                    <td><span class="team-inline">${flagHtml(e.champion)} <strong>${esc(e.champion)}</strong></span></td>
+                    <td style="text-align:center;color:var(--amber);font-weight:700;">${esc(e.score)}</td>
+                    <td style="text-align:right;color:var(--muted);">
+                      <span class="team-inline" style="justify-content:flex-end;"><span>${esc(e.runnerUp)}</span> ${flagHtml(e.runnerUp)}</span>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRanking() {
+      const el = document.getElementById("tab-ranking");
+      const meta = DADOS.meta || {};
+      const list = DADOS.fifa_ranking || [];
+      const brasilRow = list.find((r) => String(r.team || "").trim().toLowerCase() === "brasil") || {
+        rank: 7,
+        points: 1971.41
+      };
+
+      const confeds = ["Copa 2027", "Todas", "UEFA", "CONCACAF", "AFC", "CONMEBOL", "CAF", "OFC"];
+
+      const rows = list.filter((r) => {
+        const conf = String(r.confed || "").trim().toUpperCase();
+        const grp = String(r.group || "").trim();
+        if (selectedConfedFilter === "Copa 2027") {
+          return Boolean(grp) && grp !== "—" && !grp.toLowerCase().includes("fora");
+        }
+        if (selectedConfedFilter === "Todas") return true;
+        return conf === selectedConfedFilter;
+      });
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="ranking-top">
+            <div>
+              <h3 style="font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:800;">
+                <span style="color:#60a5fa;margin-right:6px;">●</span>Ranking mundial feminino FIFA
+              </h3>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">
+                Atualização oficial de ${esc(meta.ranking_ref || "07/12/2026")} • Fonte: <span style="color:#34d399;">inside.fifa.com</span>
+              </div>
+            </div>
+            <div class="brasil-chip">
+              ${flagHtml("Brasil")}
+              <span>Brasil</span>
+              <span class="rank-num">#${esc(brasilRow.rank || 7)}</span>
+              <span class="pts">• ${formatPoints(brasilRow.points)} pts</span>
+            </div>
+          </div>
+
+          <div class="confed-pills">
+            ${confeds.map((c) => `
+              <button type="button" class="confed-btn ${selectedConfedFilter === c ? "active" : ""}" data-confed="${esc(c)}">${esc(c)}</button>
+            `).join("")}
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos.</th>
+                  <th>Seleção</th>
+                  <th>Confed.</th>
+                  <th>Grupo 2027</th>
+                  <th style="text-align:right;">Var.</th>
+                  <th style="text-align:right;">Pontos</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((r) => {
+                  const diff = formatDiff(r.diff);
+                  const grp = String(r.group || "—");
+                  const isCopaGroup = grp.toLowerCase().startsWith("grupo ");
+                  return `
+                    <tr>
+                      <td style="color:var(--amber);font-weight:800;">#${esc(r.rank)}</td>
+                      <td><span class="team-inline">${flagHtml(r.team)} <strong>${esc(r.team)}</strong></span></td>
+                      <td style="color:var(--muted)">${esc(r.confed || "—")}</td>
+                      <td>${isCopaGroup ? `<span class="group-pill">${esc(grp)}</span>` : `<span style="color:var(--muted)">${esc(grp)}</span>`}</td>
+                      <td style="text-align:right;" class="${diff.cls}">${diff.text}</td>
+                      <td style="text-align:right;font-weight:800;">${formatPoints(r.points)}</td>
+                    </tr>
+                  `;
+                }).join("") : `<tr><td colspan="6" style="color:var(--muted);text-align:center;">Sem seleções para o filtro selecionado.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll("[data-confed]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedConfedFilter = btn.dataset.confed;
+          renderRanking();
+          sendHeight();
+        });
+      });
+    }
+
+    function sendHeight() {
+      const h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+      window.parent?.postMessage({ type: "COPA_2027_RESIZE", height: h }, "*");
+    }
+
+    function setupResize() {
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(() => sendHeight()).observe(document.documentElement);
+      }
+      window.addEventListener("load", sendHeight);
+      setTimeout(sendHeight, 250);
+    }
+
+    async function init() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openTab(btn.dataset.tab));
+      });
+      await loadData();
+      document.getElementById("hero-title").textContent = DADOS.meta?.torneio || DEFAULT_DATA.meta.torneio;
+      document.getElementById("hero-sub").textContent = `${DADOS.meta?.sede || "Brasil"} • ${DADOS.meta?.periodo || DEFAULT_DATA.meta.periodo}`;
+      renderBrasil();
+      renderSedes();
+      renderSelecoes();
+      renderRegras();
+      renderCampeas();
+      renderRanking();
+      setupResize();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
