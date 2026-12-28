@@ -1,10 +1,8 @@
-import base64
 import json
-from copy import deepcopy
-from pathlib import Path
-from typing import Any
+import os
+from base64 import b64decode, b64encode
+from typing import Any, Dict, List, Optional, Tuple
 
-import pandas as pd
 import requests
 import streamlit as st
 
@@ -14,19 +12,30 @@ st.set_page_config(
     layout="wide",
 )
 
-# Configurações padrão do repositório
 DEFAULT_REPO = "paolivsantos/copa-feminina-2027"
+DEFAULT_PATH = "dados_copa_2027.json"
 DEFAULT_BRANCH = "main"
-DEFAULT_JSON_PATH = "dados_copa_2027.json"
-RAW_JSON_URL = f"https://raw.githubusercontent.com/{DEFAULT_REPO}/{DEFAULT_BRANCH}/{DEFAULT_JSON_PATH}"
 
-DEFAULT_DATA: dict[str, Any] = {
+TAB_OPTIONS: List[Tuple[str, str]] = [
+    ("brasil", "Brasil na Copa"),
+    ("sedes", "Sedes & Jogos"),
+    ("selecoes", "Seleções & Elencos"),
+    ("regras", "Regras & Formato"),
+    ("campeas", "Quadro de Campeãs"),
+    ("ranking", "Ranking FIFA"),
+]
+
+DEFAULT_DATA: Dict[str, Any] = {
     "meta": {
         "torneio": "Guia Interativo: Copa do Mundo Feminina 2027",
         "sede": "Brasil",
         "periodo": "24 de junho a 25 de julho de 2027",
         "ranking_ref": "07/12/2026",
         "ranking_proxima": "08/03/2027",
+    },
+    "exibicao": {
+        "mostrar_fichas_jogadoras": False,
+        "abas_ocultas": [],
     },
     "brasil_info": {
         "grupo": "Grupo A • País-sede",
@@ -66,733 +75,429 @@ DEFAULT_DATA: dict[str, Any] = {
 }
 
 
-def merge_data(base: dict[str, Any], remote: dict[str, Any]) -> dict[str, Any]:
-    out = deepcopy(base)
-    if not isinstance(remote, dict):
-        return out
-    out.update({k: v for k, v in remote.items() if k not in {"meta", "brasil_info", "brasil_cenario", "regras"}})
-    out["meta"] = {**base.get("meta", {}), **remote.get("meta", {})}
-    out["brasil_info"] = {
-        **base.get("brasil_info", {}),
-        **remote.get("brasil_cenario", {}),
-        **remote.get("brasil_info", {}),
-    }
-    out["regras"] = {**base.get("regras", {}), **remote.get("regras", {})}
-    for key in ["grupos", "sedes", "campeoes", "edicoes", "fifa_ranking"]:
-        if isinstance(remote.get(key), list):
-            out[key] = remote[key]
-    return out
+def get_github_config() -> Tuple[str, str, str, str]:
+    secrets = st.secrets.get("github", {}) if hasattr(st, "secrets") else {}
+    token = (
+        secrets.get("token")
+        or os.getenv("GITHUB_TOKEN", "")
+        or st.session_state.get("gh_token_override", "")
+    )
+    repo = secrets.get("repo") or os.getenv("GITHUB_REPO", DEFAULT_REPO)
+    path = secrets.get("path") or os.getenv("GITHUB_PATH", DEFAULT_PATH)
+    branch = secrets.get("branch") or os.getenv("GITHUB_BRANCH", DEFAULT_BRANCH)
+    return str(token).strip(), str(repo).strip(), str(path).strip(), str(branch).strip()
 
 
-def load_initial_data() -> tuple[dict[str, Any], str]:
-    local_path = Path(DEFAULT_JSON_PATH)
-    if local_path.exists():
-        try:
-            data = json.loads(local_path.read_text(encoding="utf-8"))
-            return merge_data(DEFAULT_DATA, data), f"Arquivo local: {local_path}"
-        except Exception as exc:
-            st.warning(f"Erro ao ler {local_path}: {exc}")
+def normalize_data(raw: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    data = json.loads(json.dumps(DEFAULT_DATA))
+    if not isinstance(raw, dict):
+        return data
+
+    for key in ("meta", "brasil_info", "regras"):
+        if isinstance(raw.get(key), dict):
+            data[key].update(raw[key])
+
+    exib = raw.get("exibicao") or raw.get("ui_config") or {}
+    if isinstance(exib, dict):
+        data["exibicao"]["mostrar_fichas_jogadoras"] = bool(
+            exib.get("mostrar_fichas_jogadoras", False)
+        )
+        valid_keys = {k for k, _ in TAB_OPTIONS}
+        hidden = [
+            str(t).strip().lower()
+            for t in (exib.get("abas_ocultas") or [])
+            if str(t).strip().lower() in valid_keys
+        ]
+        data["exibicao"]["abas_ocultas"] = list(dict.fromkeys(hidden))
+
+    for key in ("grupos", "sedes", "campeoes", "edicoes", "fifa_ranking"):
+        if isinstance(raw.get(key), list):
+            data[key] = raw[key]
+
+    return data
+
+
+def load_json_from_github(
+    token: str, repo: str, path: str, branch: str
+) -> Tuple[Dict[str, Any], Optional[str], str]:
+    api_url = f"https://api.github.com/repos/{repo}/contents/{path}"
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
 
     try:
-        resp = requests.get(f"{RAW_JSON_URL}?t=1", timeout=15)
-        if resp.ok:
-            return merge_data(DEFAULT_DATA, resp.json()), f"GitHub raw: {DEFAULT_REPO}"
+        resp = requests.get(api_url, headers=headers, params={"ref": branch}, timeout=20)
+        if resp.status_code == 200:
+            payload = resp.json()
+            content = b64decode(payload["content"]).decode("utf-8")
+            return normalize_data(json.loads(content)), payload.get("sha"), "GitHub API"
     except Exception as exc:
-        st.warning(f"Não foi possível carregar do GitHub: {exc}")
+        st.warning(f"Não foi possível ler via GitHub API: {exc}")
 
-    return deepcopy(DEFAULT_DATA), "Dados padrão (fallback)"
+    raw_url = f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
+    try:
+        resp = requests.get(raw_url, timeout=20)
+        if resp.status_code == 200:
+            return normalize_data(resp.json()), None, "GitHub Raw (somente leitura)"
+    except Exception:
+        pass
+
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return normalize_data(json.load(f)), None, "Arquivo local"
+        except Exception:
+            pass
+
+    return normalize_data(None), None, "Padrão em memória"
 
 
-def push_to_github(
-    data: dict[str, Any],
+def save_json_to_github(
     token: str,
     repo: str,
-    branch: str,
     path: str,
-    message: str,
-) -> tuple[bool, str]:
+    branch: str,
+    sha: Optional[str],
+    data: Dict[str, Any],
+    commit_message: str,
+) -> Tuple[bool, str, Optional[str]]:
+    if not token:
+        return (
+            False,
+            "Token do GitHub não configurado (configure em st.secrets['github']['token'] ou na barra lateral).",
+            sha,
+        )
+
     api_url = f"https://api.github.com/repos/{repo}/contents/{path}"
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
     }
 
-    sha = None
-    get_resp = requests.get(api_url, headers=headers, params={"ref": branch}, timeout=20)
-    if get_resp.status_code == 200:
-        sha = get_resp.json().get("sha")
-    elif get_resp.status_code != 404:
-        return False, f"Erro ao consultar arquivo no GitHub ({get_resp.status_code}): {get_resp.text}"
-
-    content_bytes = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
-    payload: dict[str, Any] = {
-        "message": message,
-        "content": base64.b64encode(content_bytes).decode("ascii"),
+    encoded = b64encode(
+        json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
+    ).decode("utf-8")
+    body: Dict[str, Any] = {
+        "message": commit_message,
+        "content": encoded,
         "branch": branch,
     }
     if sha:
-        payload["sha"] = sha
+        body["sha"] = sha
 
-    put_resp = requests.put(api_url, headers=headers, json=payload, timeout=25)
-    if put_resp.status_code in (200, 201):
-        return True, "Commit realizado com sucesso no GitHub!"
-    return False, f"Erro ao salvar no GitHub ({put_resp.status_code}): {put_resp.text}"
+    resp = requests.put(api_url, headers=headers, json=body, timeout=25)
+    if resp.status_code in (200, 201):
+        new_sha = (resp.json().get("content") or {}).get("sha")
+        return True, "Publicado no GitHub com sucesso.", new_sha
+
+    return False, f"Erro ao salvar no GitHub ({resp.status_code}): {resp.text}", sha
 
 
-def normalize_list_items(items: list[Any]) -> list[dict[str, str]]:
-    rows = []
-    for item in items or []:
-        if isinstance(item, dict):
-            rows.append({
-                "titulo": "" if item.get("title") is None else str(item.get("title")).strip(),
-                "descricao": "" if item.get("desc") is None else str(item.get("desc")).strip(),
-            })
-        else:
-            text = "" if item is None else str(item)
-            if ":" in text:
-                title, desc = text.split(":", 1)
-                rows.append({"titulo": title.strip(), "descricao": desc.strip()})
+def ensure_state() -> None:
+    token, repo, path, branch = get_github_config()
+    if "copa_data" not in st.session_state:
+        data, sha, source = load_json_from_github(token, repo, path, branch)
+        st.session_state.copa_data = data
+        st.session_state.copa_sha = sha
+        st.session_state.copa_source = source
+
+
+def render_sidebar() -> Tuple[str, str, str, str]:
+    token, repo, path, branch = get_github_config()
+    with st.sidebar:
+        st.header("Conexão GitHub")
+        st.caption(f"Origem atual: **{st.session_state.get('copa_source', '—')}**")
+        st.text_input("Repositório", value=repo, disabled=True)
+        st.text_input("Arquivo JSON", value=path, disabled=True)
+        st.text_input("Branch", value=branch, disabled=True)
+
+        if not token:
+            typed_token = st.text_input(
+                "Token temporário (sessão)",
+                type="password",
+                help="Opcional caso não esteja em st.secrets['github']['token'].",
+            )
+            if typed_token:
+                st.session_state.gh_token_override = typed_token
+                token = typed_token.strip()
+
+        if st.button("Recarregar JSON do GitHub", use_container_width=True):
+            data, sha, source = load_json_from_github(token, repo, path, branch)
+            st.session_state.copa_data = data
+            st.session_state.copa_sha = sha
+            st.session_state.copa_source = source
+            st.rerun()
+
+    return token, repo, path, branch
+
+
+def tab_exibicao(data: Dict[str, Any]) -> None:
+    st.subheader("Controle de Exibição & Visibilidade")
+    st.caption("Define o que aparece no widget sem precisar editar o HTML.")
+
+    exib = data.setdefault("exibicao", {"mostrar_fichas_jogadoras": False, "abas_ocultas": []})
+    key_to_label = dict(TAB_OPTIONS)
+    label_to_key = {v: k for k, v in TAB_OPTIONS}
+
+    current_hidden_labels = [
+        key_to_label[k] for k in exib.get("abas_ocultas", []) if k in key_to_label
+    ]
+
+    with st.form("form_exibicao"):
+        mostrar_fichas = st.checkbox(
+            "Mostrar área de Fichas das Jogadoras (aba Seleções & Elencos)",
+            value=bool(exib.get("mostrar_fichas_jogadoras", False)),
+            help="Desmarque enquanto as convocações/formações oficiais não estiverem definidas.",
+        )
+
+        selected_hidden_labels = st.multiselect(
+            "Abas ocultas temporariamente",
+            options=[label for _, label in TAB_OPTIONS],
+            default=current_hidden_labels,
+            help="As abas selecionadas somem do menu e dos indicadores no widget.",
+        )
+
+        if st.form_submit_button("Aplicar na sessão", type="primary"):
+            hidden_keys = [label_to_key[lbl] for lbl in selected_hidden_labels]
+            if len(hidden_keys) >= len(TAB_OPTIONS):
+                st.error("Não é possível ocultar todas as abas. Deixe ao menos uma visível.")
             else:
-                rows.append({"titulo": text.strip(), "descricao": ""})
-    return rows or [{"titulo": "", "descricao": ""}]
+                exib["mostrar_fichas_jogadoras"] = bool(mostrar_fichas)
+                exib["abas_ocultas"] = hidden_keys
+                st.success("Configuração atualizada na sessão. Clique em 'Publicar no GitHub' para salvar.")
 
 
-def safe_int(value: Any, default: int = 0) -> int:
-    try:
-        if value is None or value == "":
-            return default
-        return int(float(value))
-    except (TypeError, ValueError):
-        return default
+def tab_meta_brasil(data: Dict[str, Any]) -> None:
+    st.subheader("Metadados & Cenário do Brasil")
+    meta = data.setdefault("meta", {})
+    brasil = data.setdefault("brasil_info", {})
+
+    with st.form("form_meta_brasil"):
+        c1, c2 = st.columns(2)
+        with c1:
+            meta["torneio"] = st.text_input("Título do guia", value=meta.get("torneio", ""))
+            meta["periodo"] = st.text_input("Período", value=meta.get("periodo", ""))
+            meta["ranking_ref"] = st.text_input("Referência do ranking", value=meta.get("ranking_ref", ""))
+        with c2:
+            brasil["grupo"] = st.text_input("Grupo do Brasil", value=brasil.get("grupo", ""))
+            brasil["tecnico"] = st.text_input("Técnico", value=brasil.get("tecnico", ""))
+            brasil["ranking"] = st.text_input("Ranking do Brasil", value=brasil.get("ranking", ""))
+
+        brasil["primeiro_lugar"] = st.text_area(
+            "Cenário 1º lugar do Grupo A",
+            value=brasil.get("primeiro_lugar", ""),
+            height=70,
+        )
+        brasil["segundo_lugar"] = st.text_area(
+            "Cenário 2º lugar do Grupo A",
+            value=brasil.get("segundo_lugar", ""),
+            height=70,
+        )
+
+        if st.form_submit_button("Salvar na sessão", type="primary"):
+            st.success("Metadados e cenário do Brasil atualizados na sessão.")
 
 
-def safe_float(value: Any, default: float = 0.0) -> float:
-    try:
-        if value is None or value == "":
-            return default
-        return float(value)
-    except (TypeError, ValueError):
-        return default
+def tab_partidas(data: Dict[str, Any]) -> None:
+    st.subheader("Partidas por Sede (Placar e Narração)")
+    sedes: List[Dict[str, Any]] = data.get("sedes", [])
+    if not sedes:
+        st.info("Nenhuma sede encontrada no JSON.")
+        return
+
+    city_names = [f"{s.get('city', 'Sede')} ({s.get('uf', '')})" for s in sedes]
+    sede_idx = st.selectbox(
+        "Escolha a sede",
+        options=range(len(sedes)),
+        format_func=lambda i: city_names[i],
+    )
+    matches = sedes[sede_idx].setdefault("matches", [])
+    if not matches:
+        st.info("Esta sede não possui partidas cadastradas.")
+        return
+
+    match_idx = st.selectbox(
+        "Escolha a partida",
+        options=range(len(matches)),
+        format_func=lambda i: (
+            f"{matches[i].get('date', '')} {matches[i].get('time', '')} — "
+            f"{' x '.join(matches[i].get('sides', ['A', 'B']))}"
+        ),
+    )
+    m = matches[match_idx]
+
+    with st.form(f"form_match_{sede_idx}_{match_idx}"):
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            sides_raw = " x ".join(m.get("sides", ["", ""]))
+            sides_txt = st.text_input("Confronto (Time A x Time B)", value=sides_raw)
+        with c2:
+            score_txt = st.text_input(
+                "Placar (opcional)",
+                value=m.get("score", ""),
+                placeholder="Ex.: 2 x 0",
+            )
+        with c3:
+            status_txt = st.text_input("Status", value=m.get("status", "A definir"))
+
+        coverage_txt = st.text_input(
+            "Link de narração / cobertura (opcional)",
+            value=m.get("coverage_url", ""),
+            placeholder="https://...",
+        )
+
+        if st.form_submit_button("Atualizar partida na sessão", type="primary"):
+            parts = [p.strip() for p in sides_txt.split(" x ")]
+            if len(parts) == 2:
+                m["sides"] = parts
+            m["score"] = score_txt.strip()
+            m["status"] = status_txt.strip()
+            m["coverage_url"] = coverage_txt.strip()
+            st.success("Partida atualizada na sessão.")
 
 
-# Estado inicial
-if "dados" not in st.session_state:
-    loaded, source = load_initial_data()
-    st.session_state["dados"] = loaded
-    st.session_state["fonte_dados"] = source
+def tab_repescagem_grupos(data: Dict[str, Any]) -> None:
+    st.subheader("Grupos & Seleções (Repescagem)")
+    grupos: List[Dict[str, Any]] = data.get("grupos", [])
+    if not grupos:
+        st.info("Nenhum grupo encontrado no JSON.")
+        return
 
-dados: dict[str, Any] = st.session_state["dados"]
+    g_idx = st.selectbox(
+        "Grupo",
+        options=range(len(grupos)),
+        format_func=lambda i: grupos[i].get("label", f"Grupo {chr(65 + i)}"),
+    )
+    teams = grupos[g_idx].setdefault("teams", [])
+    if not teams:
+        st.info("Nenhuma seleção neste grupo.")
+        return
 
-# Sidebar com controles de recarga e upload
-with st.sidebar:
-    st.title("⚽ Painel Copa 2027")
-    st.caption(f"Origem atual: **{st.session_state.get('fonte_dados', '')}**")
+    t_idx = st.selectbox(
+        "Seleção",
+        options=range(len(teams)),
+        format_func=lambda i: f"{teams[i].get('name', 'Seleção')} ({teams[i].get('code', '')})",
+    )
+    team = teams[t_idx]
 
-    if st.button("🔄 Recarregar JSON (local/GitHub)", use_container_width=True):
-        loaded, source = load_initial_data()
-        st.session_state["dados"] = loaded
-        st.session_state["fonte_dados"] = source
-        st.rerun()
+    with st.form(f"form_team_{g_idx}_{t_idx}"):
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            team["name"] = st.text_input("Nome da seleção", value=team.get("name", ""))
+        with c2:
+            team["code"] = st.text_input("Sigla (3 letras)", value=team.get("code", ""))
+        with c3:
+            team["ranking"] = st.text_input("Ranking", value=team.get("ranking", ""))
 
-    uploaded = st.file_uploader("Importar JSON manual", type=["json"])
-    if uploaded is not None:
+        team["slot"] = st.text_input("Observação / vaga", value=team.get("slot", ""))
+        if st.form_submit_button("Salvar seleção na sessão", type="primary"):
+            st.success("Seleção atualizada na sessão.")
+
+
+def tab_regras_editor(data: Dict[str, Any]) -> None:
+    st.subheader("Regras & Regulamento")
+    regras = data.setdefault("regras", {})
+
+    desempate_atual = "\n".join(str(x) for x in regras.get("desempate", []))
+    arbitragem_atual = "\n".join(str(x) for x in regras.get("arbitragem", []))
+
+    with st.form("form_regras"):
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            regras["grupos_titulo"] = st.text_input("Título fase de grupos", value=regras.get("grupos_titulo", ""))
+        with c2:
+            regras["mata_mata_titulo"] = st.text_input("Título mata-mata", value=regras.get("mata_mata_titulo", ""))
+        with c3:
+            regras["elenco_titulo"] = st.text_input("Título elencos", value=regras.get("elenco_titulo", ""))
+
+        regras["grupos_texto"] = st.text_area("Texto fase de grupos", value=regras.get("grupos_texto", ""), height=70)
+        regras["mata_mata_texto"] = st.text_area("Texto mata-mata", value=regras.get("mata_mata_texto", ""), height=70)
+        regras["elenco_texto"] = st.text_area("Texto elencos", value=regras.get("elenco_texto", ""), height=70)
+
+        desempate_txt = st.text_area("Critérios de desempate (1 por linha)", value=desempate_atual, height=130)
+        arbitragem_txt = st.text_area("Tecnologia & arbitragem (1 por linha)", value=arbitragem_atual, height=100)
+
+        if st.form_submit_button("Salvar regras na sessão", type="primary"):
+            regras["desempate"] = [ln.strip() for ln in desempate_txt.splitlines() if ln.strip()]
+            regras["arbitragem"] = [ln.strip() for ln in arbitragem_txt.splitlines() if ln.strip()]
+            st.success("Regras atualizadas na sessão.")
+
+
+def tab_json_bruto(data: Dict[str, Any]) -> None:
+    st.subheader("JSON Bruto")
+    st.caption("Edite diretamente se precisar ajustar campeãs, edições ou ranking FIFA em lote.")
+
+    raw_text = st.text_area(
+        "Conteúdo de dados_copa_2027.json",
+        value=json.dumps(data, ensure_ascii=False, indent=2),
+        height=420,
+    )
+    if st.button("Validar e aplicar JSON na sessão"):
         try:
-            st.session_state["dados"] = merge_data(DEFAULT_DATA, json.loads(uploaded.read().decode("utf-8")))
-            st.session_state["fonte_dados"] = f"Upload: {uploaded.name}"
-            st.success("JSON carregado com sucesso!")
+            parsed = json.loads(raw_text)
+            st.session_state.copa_data = normalize_data(parsed)
+            st.success("JSON válido e aplicado na sessão.")
             st.rerun()
         except Exception as exc:
             st.error(f"JSON inválido: {exc}")
 
-    st.divider()
-    st.markdown("**Resumo dos dados**")
-    st.write(f"• Sedes: **{len(dados.get('sedes', []))}**")
-    st.write(f"• Grupos: **{len(dados.get('grupos', []))}**")
-    st.write(f"• Campeãs: **{len(dados.get('campeoes', []))}**")
-    st.write(f"• Finais: **{len(dados.get('edicoes', []))}**")
-    st.write(f"• Ranking FIFA: **{len(dados.get('fifa_ranking', []))}**")
 
-st.title("Gerenciador Completo • Copa do Mundo Feminina 2027")
-st.caption("Edite todas as informações exibidas no infográfico dinâmico (`dados_copa_2027.json`).")
+def main() -> None:
+    st.title("Painel Admin • Copa do Mundo Feminina 2027")
+    ensure_state()
+    token, repo, path, branch = render_sidebar()
+    data: Dict[str, Any] = st.session_state.copa_data
 
-tabs = st.tabs([
-    "🇧🇷 Meta & Brasil",
-    "🏟️ Sedes & Jogos",
-    "👥 Seleções & Elencos",
-    "📋 Regras & Formato",
-    "🏆 Quadro de Campeãs",
-    "📈 Ranking FIFA",
-    "💾 Salvar & Publicar",
-])
+    exib = data.get("exibicao", {})
+    hidden_count = len(exib.get("abas_ocultas", []))
+    fichas_status = "Visíveis" if exib.get("mostrar_fichas_jogadoras") else "Ocultas"
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Fichas das Jogadoras", fichas_status)
+    m2.metric("Abas Ocultas", hidden_count)
+    m3.metric("Sedes Cadastradas", len(data.get("sedes", [])))
 
-# ---------------------------------------------------------
-# ABA 1: META & BRASIL
-# ---------------------------------------------------------
-with tabs[0]:
-    st.subheader("Cabeçalho / Metadados")
-    meta = dados.setdefault("meta", {})
-    c1, c2 = st.columns(2)
-    with c1:
-        meta["torneio"] = st.text_input("Título do Guia", str(meta.get("torneio", "") or ""))
-        meta["sede"] = st.text_input("País-sede", str(meta.get("sede", "") or ""))
-        meta["periodo"] = st.text_input("Período do torneio", str(meta.get("periodo", "") or ""))
-    with c2:
-        meta["ranking_ref"] = st.text_input("Data de referência do Ranking FIFA", str(meta.get("ranking_ref", "") or ""))
-        meta["ranking_proxima"] = st.text_input("Próxima atualização prevista", str(meta.get("ranking_proxima", "") or ""))
-
-    st.divider()
-    st.subheader("Card: Brasil na Copa 2027")
-    br = dados.setdefault("brasil_info", {})
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        br["grupo"] = st.text_input("Tag do Grupo", str(br.get("grupo", "") or ""))
-        br["tecnico"] = st.text_input("Técnico", str(br.get("tecnico", "") or ""))
-    with c2:
-        br["ranking"] = st.text_input("Ranking (texto)", str(br.get("ranking", "") or ""))
-        br["participacoes"] = st.text_input("Participações", str(br.get("participacoes", "") or ""))
-    with c3:
-        br["melhor_marca"] = st.text_input("Melhor marca", str(br.get("melhor_marca", "") or ""))
-
-    br["primeiro_lugar"] = st.text_area(
-        "Cenário se passar em 1º do Grupo A",
-        str(br.get("primeiro_lugar", "") or ""),
-        height=80,
-    )
-    br["segundo_lugar"] = st.text_area(
-        "Cenário se passar em 2º do Grupo A",
-        str(br.get("segundo_lugar", "") or ""),
-        height=80,
+    t_exib, t_meta, t_jogos, t_grupos, t_regras, t_json = st.tabs(
+        ["Exibição", "Brasil & Meta", "Partidas", "Grupos / Repescagem", "Regras", "JSON Bruto"]
     )
 
-# ---------------------------------------------------------
-# ABA 2: SEDES & JOGOS
-# ---------------------------------------------------------
-with tabs[1]:
-    sedes = dados.setdefault("sedes", [])
-    col_sel, col_add = st.columns([3, 1])
-    with col_sel:
-        if sedes:
-            labels = [f"{i+1}. {s.get('city', 'Cidade')} ({s.get('uf', '')}) — {s.get('stadium', '')}" for i, s in enumerate(sedes)]
-            s_idx = st.selectbox("Selecione a cidade-sede para editar", range(len(sedes)), format_func=lambda i: labels[i])
-        else:
-            s_idx = None
-    with col_add:
-        st.write("")
-        st.write("")
-        if st.button("➕ Adicionar nova sede", use_container_width=True):
-            sedes.append({
-                "city": "Nova Cidade",
-                "uf": "UF",
-                "stadium": "Estádio",
-                "capacity": "—",
-                "totalMatches": 0,
-                "stages": "",
-                "highlight": "",
-                "matches": [],
-            })
-            st.rerun()
+    with t_exib:
+        tab_exibicao(data)
+    with t_meta:
+        tab_meta_brasil(data)
+    with t_jogos:
+        tab_partidas(data)
+    with t_grupos:
+        tab_repescagem_grupos(data)
+    with t_regras:
+        tab_regras_editor(data)
+    with t_json:
+        tab_json_bruto(data)
 
-    if s_idx is not None and sedes:
-        sede = sedes[s_idx]
-        c1, c2, c3, c4 = st.columns([2, 1, 2, 1])
-        with c1:
-            sede["city"] = st.text_input("Cidade", str(sede.get("city", "") or ""), key=f"s_city_{s_idx}")
-        with c2:
-            sede["uf"] = st.text_input("UF", str(sede.get("uf", "") or ""), key=f"s_uf_{s_idx}")
-        with c3:
-            sede["stadium"] = st.text_input("Estádio", str(sede.get("stadium", "") or ""), key=f"s_stad_{s_idx}")
-        with c4:
-            sede["capacity"] = st.text_input("Capacidade", str(sede.get("capacity", "") or ""), key=f"s_cap_{s_idx}")
-
-        c5, c6, c7 = st.columns([1, 2, 2])
-        with c5:
-            sede["totalMatches"] = st.number_input(
-                "Total de jogos",
-                min_value=0,
-                value=safe_int(sede.get("totalMatches"), len(sede.get("matches", []))),
-                step=1,
-                key=f"s_tot_{s_idx}",
-            )
-        with c6:
-            sede["stages"] = st.text_input("Fases recebidas", str(sede.get("stages", "") or ""), key=f"s_stg_{s_idx}")
-        with c7:
-            sede["highlight"] = st.text_input("Destaque / Tag", str(sede.get("highlight", sede.get("tag", "")) or ""), key=f"s_hl_{s_idx}")
-
-        st.markdown("**Agenda de partidas desta sede** *(Placar e Link de narração são opcionais)*")
-        match_cols = ["date", "time", "stage", "time_1", "time_2", "score", "status", "coverage_url"]
-        match_rows = []
-        for m in sede.get("matches", []) or []:
-            if not isinstance(m, dict):
-                continue
-            sides = m.get("sides", ["", ""])
-            if isinstance(sides, str):
-                parts = [p.strip() for p in sides.split(" x ")]
-                t1 = parts[0] if len(parts) > 0 else ""
-                t2 = parts[1] if len(parts) > 1 else ""
-            elif isinstance(sides, list):
-                t1 = "" if len(sides) < 1 or sides[0] is None else str(sides[0])
-                t2 = "" if len(sides) < 2 or sides[1] is None else str(sides[1])
-            else:
-                t1, t2 = "", ""
-            status_val = str(m.get("status") or "A definir")
-            if status_val not in ["Confirmado", "A definir", "Mata-mata"]:
-                status_val = "A definir"
-            match_rows.append({
-                "date": "" if m.get("date") is None else str(m.get("date")),
-                "time": "" if m.get("time") is None else str(m.get("time")),
-                "stage": "" if m.get("stage") is None else str(m.get("stage")),
-                "time_1": t1,
-                "time_2": t2,
-                "score": "" if m.get("score") is None else str(m.get("score")),
-                "status": status_val,
-                "coverage_url": "" if m.get("coverage_url") is None else str(m.get("coverage_url")),
-            })
-
-        df_matches = pd.DataFrame(
-            match_rows or [{"date": "", "time": "", "stage": "", "time_1": "", "time_2": "", "score": "", "status": "A definir", "coverage_url": ""}],
-            columns=match_cols,
-        ).astype(str)
-
-        edited_matches = st.data_editor(
-            df_matches,
-            num_rows="dynamic",
-            use_container_width=True,
-            hide_index=True,
-            key=f"editor_matches_{s_idx}",
-            column_config={
-                "date": st.column_config.TextColumn("Data"),
-                "time": st.column_config.TextColumn("Hora"),
-                "stage": st.column_config.TextColumn("Fase / Grupo"),
-                "time_1": st.column_config.TextColumn("Mandante"),
-                "time_2": st.column_config.TextColumn("Visitante"),
-                "score": st.column_config.TextColumn("Placar (opc.)", help="Ex.: 2 x 0 ou 1 (4) x (3) 1"),
-                "status": st.column_config.SelectboxColumn(
-                    "Status",
-                    options=["Confirmado", "A definir", "Mata-mata"],
-                ),
-                "coverage_url": st.column_config.TextColumn("Link narração (opc.)", help="URL http(s) da página de narração"),
-            },
+    st.divider()
+    c_msg, c_btn = st.columns([3, 1])
+    with c_msg:
+        commit_msg = st.text_input(
+            "Mensagem do commit",
+            value="chore: atualiza dados e exibicao da copa 2027",
         )
-        new_matches = []
-        for _, row in edited_matches.iterrows():
-            if not any(str(row.get(k, "")).strip() for k in ["date", "time_1", "time_2", "stage"]):
-                continue
-            item: dict[str, Any] = {
-                "date": str(row.get("date", "")).strip(),
-                "time": str(row.get("time", "")).strip(),
-                "stage": str(row.get("stage", "")).strip(),
-                "sides": [str(row.get("time_1", "")).strip(), str(row.get("time_2", "")).strip()],
-                "status": str(row.get("status", "A definir")).strip(),
-            }
-            score_val = str(row.get("score", "")).strip()
-            cov_val = str(row.get("coverage_url", "")).strip()
-            if score_val:
-                item["score"] = score_val
-            if cov_val:
-                item["coverage_url"] = cov_val
-            new_matches.append(item)
-        sede["matches"] = new_matches
-
-        if st.button("🗑️ Remover esta sede", key=f"del_sede_{s_idx}"):
-            sedes.pop(s_idx)
-            st.rerun()
-
-# ---------------------------------------------------------
-# ABA 3: SELEÇÕES & ELENCOS
-# ---------------------------------------------------------
-with tabs[2]:
-    grupos = dados.setdefault("grupos", [])
-    col_g, col_add_g = st.columns([3, 1])
-    with col_g:
-        if grupos:
-            g_labels = [g.get("label", f"Grupo {chr(65+i)}") for i, g in enumerate(grupos)]
-            g_idx = st.selectbox("Grupo", range(len(grupos)), format_func=lambda i: g_labels[i])
-        else:
-            g_idx = None
-    with col_add_g:
+    with c_btn:
         st.write("")
-        st.write("")
-        if st.button("➕ Adicionar grupo", use_container_width=True):
-            grupos.append({"label": f"Grupo {chr(65+len(grupos))}", "teams": []})
-            st.rerun()
-
-    if g_idx is not None and grupos:
-        grupo = grupos[g_idx]
-        grupo["label"] = st.text_input("Rótulo do Grupo", str(grupo.get("label", "") or ""), key=f"g_lbl_{g_idx}")
-        teams = grupo.setdefault("teams", [])
-
-        col_t, col_add_t = st.columns([3, 1])
-        with col_t:
-            if teams:
-                t_labels = [f"{t.get('name', 'Seleção')} ({t.get('code', '')})" for t in teams]
-                t_idx = st.selectbox("Seleção", range(len(teams)), format_func=lambda i: t_labels[i], key=f"sel_t_{g_idx}")
-            else:
-                t_idx = None
-        with col_add_t:
-            st.write("")
-            st.write("")
-            if st.button("➕ Adicionar seleção", use_container_width=True, key=f"add_t_{g_idx}"):
-                teams.append({
-                    "name": "Nova Seleção",
-                    "code": "NEW",
-                    "confed": "FIFA",
-                    "coach": "—",
-                    "ranking": "—",
-                    "appearances": "—",
-                    "bestResult": "—",
-                    "players": [],
-                })
-                st.rerun()
-
-        if t_idx is not None and teams:
-            team = teams[t_idx]
-            c1, c2, c3, c4 = st.columns([2, 1, 2, 2])
-            with c1:
-                team["name"] = st.text_input("Nome da seleção", str(team.get("name", "") or ""), key=f"t_name_{g_idx}_{t_idx}")
-            with c2:
-                team["code"] = st.text_input("Sigla", str(team.get("code", "") or ""), key=f"t_code_{g_idx}_{t_idx}")
-            with c3:
-                team["confed"] = st.text_input("Confederação", str(team.get("confed", "") or ""), key=f"t_conf_{g_idx}_{t_idx}")
-            with c4:
-                team["coach"] = st.text_input("Técnica(o)", str(team.get("coach", "") or ""), key=f"t_coach_{g_idx}_{t_idx}")
-
-            c5, c6, c7, c8 = st.columns(4)
-            with c5:
-                team["ranking"] = st.text_input("Ranking", str(team.get("ranking", "") or ""), key=f"t_rank_{g_idx}_{t_idx}")
-            with c6:
-                team["appearances"] = st.text_input("Copas", str(team.get("appearances", "") or ""), key=f"t_app_{g_idx}_{t_idx}")
-            with c7:
-                team["bestResult"] = st.text_input("Melhor marca", str(team.get("bestResult", "") or ""), key=f"t_best_{g_idx}_{t_idx}")
-            with c8:
-                team["slot"] = st.text_input("Subtítulo / Slot", str(team.get("slot", team.get("note", "")) or ""), key=f"t_slot_{g_idx}_{t_idx}")
-
-            st.markdown("**Elenco / Fichas das jogadoras**")
-            player_cols = ["num", "name", "pos", "club", "cups"]
-            valid_positions = ["GOL", "DEF", "ZAG", "LAT", "MEI", "ATA"]
-            p_rows = []
-            for p in team.get("players", []) or []:
-                if not isinstance(p, dict):
-                    continue
-                pos_val = str(p.get("pos") or "MEI").upper().strip()
-                if pos_val not in valid_positions:
-                    pos_val = "MEI"
-                p_rows.append({
-                    "num": "" if p.get("num") is None else str(p.get("num")),
-                    "name": "" if p.get("name") is None else str(p.get("name")),
-                    "pos": pos_val,
-                    "club": "" if p.get("club") is None else str(p.get("club")),
-                    "cups": "" if p.get("cups") is None else str(p.get("cups")),
-                })
-
-            df_players = pd.DataFrame(
-                p_rows or [{"num": "", "name": "", "pos": "MEI", "club": "", "cups": ""}],
-                columns=player_cols,
-            ).astype(str)
-
-            edited_players = st.data_editor(
-                df_players,
-                num_rows="dynamic",
-                use_container_width=True,
-                hide_index=True,
-                key=f"editor_players_{g_idx}_{t_idx}",
-                column_config={
-                    "num": st.column_config.TextColumn("Nº"),
-                    "name": st.column_config.TextColumn("Jogadora"),
-                    "pos": st.column_config.SelectboxColumn("Posição", options=valid_positions),
-                    "club": st.column_config.TextColumn("Clube"),
-                    "cups": st.column_config.TextColumn("Experiência"),
-                },
-            )
-            new_players = []
-            for _, row in edited_players.iterrows():
-                if not str(row.get("name", "")).strip():
-                    continue
-                new_players.append({
-                    "num": str(row.get("num", "")).strip(),
-                    "name": str(row.get("name", "")).strip(),
-                    "pos": str(row.get("pos", "")).strip(),
-                    "club": str(row.get("club", "")).strip(),
-                    "cups": str(row.get("cups", "")).strip(),
-                })
-            team["players"] = new_players
-
-            if st.button("🗑️ Remover esta seleção", key=f"del_t_{g_idx}_{t_idx}"):
-                teams.pop(t_idx)
-                st.rerun()
-
-# ---------------------------------------------------------
-# ABA 4: REGRAS & FORMATO
-# ---------------------------------------------------------
-with tabs[3]:
-    regras = dados.setdefault("regras", {})
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.markdown("**Fase 1 • Grupos**")
-        regras["grupos_titulo"] = st.text_input("Título", str(regras.get("grupos_titulo", "") or ""), key="r_g_t")
-        regras["grupos_texto"] = st.text_area("Texto", str(regras.get("grupos_texto", "") or ""), height=110, key="r_g_x")
-    with c2:
-        st.markdown("**Fase 2 • Mata-mata**")
-        regras["mata_mata_titulo"] = st.text_input("Título", str(regras.get("mata_mata_titulo", "") or ""), key="r_m_t")
-        regras["mata_mata_texto"] = st.text_area("Texto", str(regras.get("mata_mata_texto", "") or ""), height=110, key="r_m_x")
-    with c3:
-        st.markdown("**Elencos & Substituições**")
-        regras["elenco_titulo"] = st.text_input("Título", str(regras.get("elenco_titulo", "") or ""), key="r_e_t")
-        regras["elenco_texto"] = st.text_area("Texto", str(regras.get("elenco_texto", "") or ""), height=110, key="r_e_x")
-
-    st.divider()
-    col_d, col_a = st.columns(2)
-    with col_d:
-        st.markdown("**Critérios de desempate na fase de grupos**")
-        df_des = pd.DataFrame(normalize_list_items(regras.get("desempate", [])), columns=["titulo", "descricao"]).astype(str)
-        ed_des = st.data_editor(
-            df_des,
-            num_rows="dynamic",
-            use_container_width=True,
-            hide_index=True,
-            key="editor_desempate",
-            column_config={
-                "titulo": st.column_config.TextColumn("Critério (negrito)"),
-                "descricao": st.column_config.TextColumn("Descrição"),
-            },
-        )
-        regras["desempate"] = [
-            f"{str(r['titulo']).strip()}: {str(r['descricao']).strip()}" if str(r.get("descricao", "")).strip() else str(r.get("titulo", "")).strip()
-            for _, r in ed_des.iterrows()
-            if str(r.get("titulo", "")).strip()
-        ]
-
-    with col_a:
-        st.markdown("**Tecnologia & arbitragem**")
-        df_arb = pd.DataFrame(normalize_list_items(regras.get("arbitragem", [])), columns=["titulo", "descricao"]).astype(str)
-        ed_arb = st.data_editor(
-            df_arb,
-            num_rows="dynamic",
-            use_container_width=True,
-            hide_index=True,
-            key="editor_arbitragem",
-            column_config={
-                "titulo": st.column_config.TextColumn("Item (negrito)"),
-                "descricao": st.column_config.TextColumn("Descrição"),
-            },
-        )
-        regras["arbitragem"] = [
-            f"{str(r['titulo']).strip()}: {str(r['descricao']).strip()}" if str(r.get("descricao", "")).strip() else str(r.get("titulo", "")).strip()
-            for _, r in ed_arb.iterrows()
-            if str(r.get("titulo", "")).strip()
-        ]
-
-# ---------------------------------------------------------
-# ABA 5: QUADRO DE CAMPEÃS
-# ---------------------------------------------------------
-with tabs[4]:
-    st.subheader("Ranking histórico de títulos")
-    camp_rows = []
-    for c in dados.get("campeoes", []) or []:
-        if not isinstance(c, dict):
-            continue
-        camp_rows.append({
-            "country": "" if c.get("country") is None else str(c.get("country")),
-            "titles": safe_int(c.get("titles"), 0),
-            "years": "" if c.get("years") is None else str(c.get("years")),
-            "runnersUp": safe_int(c.get("runnersUp"), 0),
-            "appearances": safe_int(c.get("appearances"), 0),
-        })
-
-    df_camp = pd.DataFrame(
-        camp_rows or [{"country": "", "titles": 0, "years": "", "runnersUp": 0, "appearances": 0}],
-        columns=["country", "titles", "years", "runnersUp", "appearances"],
-    )
-    df_camp["country"] = df_camp["country"].astype(str)
-    df_camp["years"] = df_camp["years"].astype(str)
-    df_camp["titles"] = pd.to_numeric(df_camp["titles"], errors="coerce").fillna(0).astype(int)
-    df_camp["runnersUp"] = pd.to_numeric(df_camp["runnersUp"], errors="coerce").fillna(0).astype(int)
-    df_camp["appearances"] = pd.to_numeric(df_camp["appearances"], errors="coerce").fillna(0).astype(int)
-
-    ed_camp = st.data_editor(
-        df_camp,
-        num_rows="dynamic",
-        use_container_width=True,
-        hide_index=True,
-        key="editor_campeoes",
-        column_config={
-            "country": st.column_config.TextColumn("Seleção"),
-            "titles": st.column_config.NumberColumn("Títulos", min_value=0, step=1),
-            "years": st.column_config.TextColumn("Anos dos títulos"),
-            "runnersUp": st.column_config.NumberColumn("Vices", min_value=0, step=1),
-            "appearances": st.column_config.NumberColumn("Participações", min_value=0, step=1),
-        },
-    )
-    dados["campeoes"] = [
-        {
-            "country": str(r.get("country", "")).strip(),
-            "titles": safe_int(r.get("titles"), 0),
-            "years": str(r.get("years", "")).strip(),
-            "runnersUp": safe_int(r.get("runnersUp"), 0),
-            "appearances": safe_int(r.get("appearances"), 0),
-        }
-        for _, r in ed_camp.iterrows()
-        if str(r.get("country", "")).strip()
-    ]
-
-    st.divider()
-    st.subheader("Todas as finais da Copa do Mundo Feminina")
-    ed_rows = []
-    for e in dados.get("edicoes", []) or []:
-        if not isinstance(e, dict):
-            continue
-        ed_rows.append({
-            "year": "" if e.get("year") is None else str(e.get("year")),
-            "host": "" if e.get("host") is None else str(e.get("host")),
-            "champion": "" if e.get("champion") is None else str(e.get("champion")),
-            "score": "" if e.get("score") is None else str(e.get("score")),
-            "runnerUp": "" if e.get("runnerUp") is None else str(e.get("runnerUp")),
-        })
-
-    df_ed = pd.DataFrame(
-        ed_rows or [{"year": "", "host": "", "champion": "", "score": "", "runnerUp": ""}],
-        columns=["year", "host", "champion", "score", "runnerUp"],
-    ).astype(str)
-
-    ed_ed = st.data_editor(
-        df_ed,
-        num_rows="dynamic",
-        use_container_width=True,
-        hide_index=True,
-        key="editor_edicoes",
-        column_config={
-            "year": st.column_config.TextColumn("Ano"),
-            "host": st.column_config.TextColumn("País-sede"),
-            "champion": st.column_config.TextColumn("Campeã"),
-            "score": st.column_config.TextColumn("Placar"),
-            "runnerUp": st.column_config.TextColumn("Vice-campeã"),
-        },
-    )
-    dados["edicoes"] = [
-        {
-            "year": str(r.get("year", "")).strip(),
-            "host": str(r.get("host", "")).strip(),
-            "champion": str(r.get("champion", "")).strip(),
-            "score": str(r.get("score", "")).strip(),
-            "runnerUp": str(r.get("runnerUp", "")).strip(),
-        }
-        for _, r in ed_ed.iterrows()
-        if str(r.get("year", "")).strip() or str(r.get("champion", "")).strip()
-    ]
-
-# ---------------------------------------------------------
-# ABA 6: RANKING FIFA
-# ---------------------------------------------------------
-with tabs[5]:
-    st.subheader("Tabela do Ranking Mundial Feminino FIFA")
-    valid_confeds = ["UEFA", "CONCACAF", "AFC", "CONMEBOL", "CAF", "OFC"]
-    rank_rows = []
-    for r in dados.get("fifa_ranking", []) or []:
-        if not isinstance(r, dict):
-            continue
-        conf = str(r.get("confed") or "UEFA").upper().strip()
-        if conf not in valid_confeds:
-            conf = "UEFA"
-        rank_rows.append({
-            "rank": safe_int(r.get("rank"), 1),
-            "team": "" if r.get("team") is None else str(r.get("team")),
-            "confed": conf,
-            "points": safe_float(r.get("points"), 0.0),
-            "diff": safe_float(r.get("diff"), 0.0),
-            "group": "" if r.get("group") is None else str(r.get("group")),
-        })
-
-    df_rank = pd.DataFrame(
-        rank_rows or [{"rank": 1, "team": "", "confed": "UEFA", "points": 0.0, "diff": 0.0, "group": ""}],
-        columns=["rank", "team", "confed", "points", "diff", "group"],
-    )
-    df_rank["rank"] = pd.to_numeric(df_rank["rank"], errors="coerce").fillna(1).astype(int)
-    df_rank["team"] = df_rank["team"].astype(str)
-    df_rank["confed"] = df_rank["confed"].astype(str)
-    df_rank["points"] = pd.to_numeric(df_rank["points"], errors="coerce").fillna(0.0).astype(float)
-    df_rank["diff"] = pd.to_numeric(df_rank["diff"], errors="coerce").fillna(0.0).astype(float)
-    df_rank["group"] = df_rank["group"].astype(str)
-
-    ed_rank = st.data_editor(
-        df_rank,
-        num_rows="dynamic",
-        use_container_width=True,
-        hide_index=True,
-        key="editor_ranking",
-        column_config={
-            "rank": st.column_config.NumberColumn("Pos.", min_value=1, step=1),
-            "team": st.column_config.TextColumn("Seleção"),
-            "confed": st.column_config.SelectboxColumn("Confed.", options=valid_confeds),
-            "points": st.column_config.NumberColumn("Pontos", format="%.2f"),
-            "diff": st.column_config.NumberColumn("Var.", format="%.1f"),
-            "group": st.column_config.TextColumn("Grupo 2027"),
-        },
-    )
-    dados["fifa_ranking"] = [
-        {
-            "rank": safe_int(r.get("rank"), 0),
-            "team": str(r.get("team", "")).strip(),
-            "confed": str(r.get("confed", "")).strip(),
-            "points": safe_float(r.get("points"), 0.0),
-            "diff": safe_float(r.get("diff"), 0.0),
-            "group": str(r.get("group", "")).strip(),
-        }
-        for _, r in ed_rank.iterrows()
-        if str(r.get("team", "")).strip()
-    ]
-
-# ---------------------------------------------------------
-# ABA 7: SALVAR & PUBLICAR
-# ---------------------------------------------------------
-with tabs[6]:
-    st.subheader("Exportar JSON ou publicar direto no GitHub")
-    json_str = json.dumps(dados, ensure_ascii=False, indent=2)
-
-    col_dl, col_local = st.columns(2)
-    with col_dl:
-        st.download_button(
-            "⬇️ Baixar dados_copa_2027.json",
-            data=json_str.encode("utf-8"),
-            file_name="dados_copa_2027.json",
-            mime="application/json",
-            use_container_width=True,
-        )
-    with col_local:
-        if st.button("💾 Salvar localmente (dados_copa_2027.json)", use_container_width=True):
-            Path(DEFAULT_JSON_PATH).write_text(json_str, encoding="utf-8")
-            st.success("Arquivo dados_copa_2027.json salvo localmente!")
-
-    st.divider()
-    st.markdown("**Publicar direto na API do GitHub**")
-    gh_token = st.text_input(
-        "GitHub Token (ou configure `GITHUB_TOKEN` em `st.secrets`)",
-        value=st.secrets.get("GITHUB_TOKEN", "") if hasattr(st, "secrets") else "",
-        type="password",
-    )
-    c1, c2, c3 = st.columns([2, 1, 2])
-    with c1:
-        gh_repo = st.text_input("Repositório", value=DEFAULT_REPO)
-    with c2:
-        gh_branch = st.text_input("Branch", value=DEFAULT_BRANCH)
-    with c3:
-        gh_path = st.text_input("Caminho do arquivo", value=DEFAULT_JSON_PATH)
-    gh_msg = st.text_input("Mensagem do commit", value="chore: atualiza dados_copa_2027.json via Streamlit")
-
-    if st.button("🚀 Publicar no GitHub", type="primary", use_container_width=True):
-        if not gh_token.strip():
-            st.error("Informe um GitHub Token com permissão de escrita no repositório.")
-        else:
-            ok, msg = push_to_github(
-                dados,
-                gh_token.strip(),
-                gh_repo.strip(),
-                gh_branch.strip(),
-                gh_path.strip(),
-                gh_msg.strip(),
+        if st.button("Publicar no GitHub", type="primary", use_container_width=True):
+            ok, msg, new_sha = save_json_to_github(
+                token=token,
+                repo=repo,
+                path=path,
+                branch=branch,
+                sha=st.session_state.copa_sha,
+                data=data,
+                commit_message=commit_msg.strip() or "chore: atualiza dados_copa_2027.json",
             )
             if ok:
+                st.session_state.copa_sha = new_sha
                 st.success(msg)
             else:
                 st.error(msg)
 
-    with st.expander("Pré-visualização do JSON completo"):
-        st.code(json_str, language="json")
+
+if __name__ == "__main__":
+    main()
